@@ -25,7 +25,7 @@
   <h1>🔗 網址 QR Code 產生器</h1>
 
   <div class="card">
-    <input type="text" id="text" placeholder="貼上網址，例如 https://example.com" value="https://www.google.com">
+    <input type="text" id="text" placeholder="貼上網址，例如 https://example.com" value="https://github.com">
     <div class="quick">
       <button onclick="paste()">📋 貼上網址</button>
       <button onclick="setText('')">🧹 清除</button>
@@ -72,6 +72,7 @@
     a.download = 'qrcode.png'; a.href = c.toDataURL(); a.click();
   }
   document.getElementById('text').addEventListener('input', make);
+  if (location.protocol.startsWith('http')) document.getElementById('text').value = location.href.split('#')[0];
   make();
 </script>
 </body>
