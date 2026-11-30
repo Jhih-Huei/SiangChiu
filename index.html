@@ -3,77 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>網址 QR Code 產生器 🔗</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<title>我的網頁</title>
 <style>
-  body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; background: #fff8e7; margin: 0; padding: 20px; text-align: center; color: #333; }
-  h1 { font-size: 2.4em; color: #ff6b6b; margin: 10px 0; }
-  .card { background: #fff; max-width: 520px; margin: 0 auto 20px; padding: 24px; border-radius: 24px; box-shadow: 0 6px 0 #ffd166; }
-  input[type=text] { width: 90%; font-size: 1.6em; padding: 14px; border: 4px solid #4ecdc4; border-radius: 16px; }
-  button { font-size: 1.5em; padding: 14px 26px; margin: 10px 6px; border: none; border-radius: 16px; cursor: pointer; color: #fff; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
-  button:active { transform: translateY(4px); box-shadow: none; }
-  .go { background: #ff6b6b; } .save { background: #4ecdc4; }
-  .quick button { background: #a78bfa; font-size: 1.3em; }
-  .colors { font-size: 1.4em; margin: 10px 0; }
-  .colors span { display: inline-block; width: 44px; height: 44px; border-radius: 50%; margin: 4px; cursor: pointer; border: 4px solid #fff; box-shadow: 0 0 0 2px #ccc; vertical-align: middle; }
-  .colors span.on { box-shadow: 0 0 0 4px #333; }
-  #qr { display: inline-block; padding: 16px; background: #fff; border-radius: 16px; margin-top: 10px; }
-  .tip { font-size: 1.2em; line-height: 1.8; text-align: left; }
+  body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #f7f7f7; color: #333; line-height: 1.8; }
+  header { background: #4ecdc4; color: #fff; text-align: center; padding: 40px 20px; }
+  header h1 { margin: 0; font-size: 2.2em; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px; }
+  section { background: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  h2 { margin-top: 0; color: #ff6b6b; }
+  footer { text-align: center; color: #999; padding: 20px; font-size: .9em; }
 </style>
 </head>
 <body>
-  <h1>🔗 網址 QR Code 產生器</h1>
+  <!-- ✏️ 從這裡開始編輯你的網頁內容 -->
+  <header>
+    <h1>我的網頁標題</h1>
+    <p>一句簡短的介紹</p>
+  </header>
 
-  <div class="card">
-    <input type="text" id="text" placeholder="貼上網址，例如 https://example.com" value="https://github.com">
-    <div class="quick">
-      <button onclick="paste()">📋 貼上網址</button>
-      <button onclick="setText('')">🧹 清除</button>
-    </div>
-    <div class="colors">顏色：
-      <span style="background:#000" onclick="pick(this,'#000000')" class="on"></span>
-      <span style="background:#e63946" onclick="pick(this,'#e63946')"></span>
-      <span style="background:#1d4ed8" onclick="pick(this,'#1d4ed8')"></span>
-      <span style="background:#15803d" onclick="pick(this,'#15803d')"></span>
-      <span style="background:#7c3aed" onclick="pick(this,'#7c3aed')"></span>
-    </div>
-    <button class="go" onclick="make()">✨ 產生 QR Code</button>
-    <div id="url" style="word-break:break-all;color:#666;margin-top:8px"></div><div id="qr"></div><br>
-    <button class="save" onclick="save()">💾 存成圖片</button>
-  </div>
+  <main>
+    <section>
+      <h2>關於</h2>
+      <p>在這裡寫你的內容。</p>
+    </section>
 
-  <div class="card tip">
-    <b>📖 使用說明</b><br>
-    1️⃣ 貼上或輸入網址（沒寫 https:// 會自動補上）<br>
-    2️⃣ 選顏色，按「產生」<br>
-    3️⃣ 按「存成圖片」下載 PNG，或直接用手機相機掃描
-  </div>
+    <section>
+      <h2>聯絡方式</h2>
+      <p>Email：your@email.com</p>
+    </section>
+  </main>
+  <!-- ✏️ 編輯到這裡 -->
 
-<script>
-  let color = '#000000';
-  function setText(t) { document.getElementById('text').value = t; make(); }
-  async function paste() { try { setText((await navigator.clipboard.readText()).trim()); } catch (e) { alert('無法讀取剪貼簿，請手動貼上'); } }
-  function pick(el, c) {
-    document.querySelectorAll('.colors span').forEach(s => s.classList.remove('on'));
-    el.classList.add('on'); color = c; make();
-  }
-  function make() {
-    const box = document.getElementById('qr');
-    box.innerHTML = '';
-    let t = document.getElementById('text').value.trim();
-    if (!t) { document.getElementById('url').textContent = '請輸入網址'; return; }
-    if (!/^[a-z][a-z0-9+.-]*:/i.test(t)) t = 'https://' + t;
-    document.getElementById('url').textContent = t;
-    new QRCode(box, { text: t, width: 260, height: 260, colorDark: color, colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
-  }
-  function save() {
-    const c = document.querySelector('#qr canvas'); if (!c) return;
-    const a = document.createElement('a');
-    a.download = 'qrcode.png'; a.href = c.toDataURL(); a.click();
-  }
-  document.getElementById('text').addEventListener('input', make);
-  if (location.protocol.startsWith('http')) document.getElementById('text').value = location.href.split('#')[0];
-  make();
-</script>
+  <footer><a href="qr.html">產生本頁 QR Code</a></footer>
 </body>
 </html>
