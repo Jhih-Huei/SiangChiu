@@ -3,37 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的網頁</title>
+<title>SiangChiu 互動樂園</title>
 <style>
-  body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #f7f7f7; color: #333; line-height: 1.8; }
-  header { background: #4ecdc4; color: #fff; text-align: center; padding: 40px 20px; }
-  header h1 { margin: 0; font-size: 2.2em; }
-  main { max-width: 720px; margin: 0 auto; padding: 20px; }
-  section { background: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-  h2 { margin-top: 0; color: #ff6b6b; }
-  footer { text-align: center; color: #999; padding: 20px; font-size: .9em; }
+  body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #f4f6fb; color: #242938; line-height: 1.75; }
+  header { background: linear-gradient(135deg, #1b3260 0%, #2b5499 100%); color: #fff; text-align: center; padding: 38px 20px; border-bottom: 5px solid #f5c542; }
+  header h1 { margin: 0 0 8px; font-size: 2.1em; letter-spacing: 1px; }
+  header p { margin: 0; opacity: 0.92; font-size: 1.05em; }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 18px 40px; }
+  .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .app-card { background: #fff; border-radius: 16px; padding: 22px 24px; box-shadow: 0 4px 14px rgba(18, 30, 62, 0.08); border: 2px solid #e4e9f5; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .app-card.featured { background: linear-gradient(155deg, #192b52 0%, #101d3a 100%); color: #fffdf5; border: 4px solid #f5c542; box-shadow: 0 6px 0 #131120; }
+  .app-card h2 { margin: 0 0 6px; font-size: 1.35em; color: #ff6b6b; }
+  .app-card.featured h2 { color: #f5c542; }
+  .app-card p { margin: 0; font-size: 0.98em; }
+  .tag { display: inline-block; font-size: 0.8em; font-weight: 800; padding: 3px 10px; border-radius: 99px; background: #f5c542; color: #1a1829; margin-bottom: 8px; }
+  .enter-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 1.08em; padding: 12px 20px; border-radius: 10px; background: #2ea85a; color: #fff; border: 3px solid #131120; box-shadow: 0 4px 0 #131120; transition: transform 0.08s ease; }
+  .enter-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #131120; }
+  .enter-btn.secondary { background: #4ecdc4; color: #132226; border-color: #132226; box-shadow: 0 3px 0 #132226; }
+  section.info { background: #fff; border-radius: 16px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,.05); border: 1px solid #e7ebf3; }
+  section.info h2 { margin-top: 0; color: #2b5499; font-size: 1.2em; }
+  footer { text-align: center; color: #7a8396; padding: 18px; font-size: .92em; }
+  footer a { color: #2b5499; font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
-  <!-- ✏️ 從這裡開始編輯你的網頁內容 -->
   <header>
-    <h1>我的網頁標題</h1>
-    <p>一句簡短的介紹</p>
+    <h1>✨ SiangChiu 互動樂園</h1>
+    <p>掃描 QR Code 即可在 iPad、手機、電腦一同遊玩與學習</p>
   </header>
 
   <main>
-    <section>
-      <h2>關於</h2>
-      <p>在這裡寫你的內容。</p>
-    </section>
+    <div class="portal-grid">
+      <article class="app-card featured">
+        <div>
+          <span class="tag">🎮 Beta 版上線</span>
+          <h2>⚔️ 小一勇者卡牌大冒險</h2>
+          <p>日式 RPG 像素風學習遊戲！支援 1～50 號座號、四位數密碼登入、國／英／數／自然四大關卡、卡牌回合制戰鬥與紙娃娃換裝系統。</p>
+        </div>
+        <a class="enter-btn" href="game/index.html" id="link-enter-game">⚔️ 進入遊戲開始冒險</a>
+      </article>
 
-    <section>
-      <h2>聯絡方式</h2>
-      <p>Email：your@email.com</p>
+      <article class="app-card">
+        <div>
+          <span class="tag" style="background:#e0f7f5;color:#145c57;">🔗 小工具</span>
+          <h2>網址 QR Code 產生器</h2>
+          <p>快速產生本網站或遊戲專屬的 QR Code 圖片，方便投影或列印給全班掃描進入。</p>
+        </div>
+        <a class="enter-btn secondary" href="qr.html" id="link-qr-tool">📱 開啟 QR Code 產生器</a>
+      </article>
+    </div>
+
+    <section class="info">
+      <h2>📌 更多功能預留區</h2>
+      <p>這個主頁保留擴充空間，之後會陸續加入更多學習小遊戲與互動工具！</p>
     </section>
   </main>
-  <!-- ✏️ 編輯到這裡 -->
 
-  <footer><a href="qr.html">產生本頁 QR Code</a></footer>
+  <footer><a href="qr.html">產生本頁或遊戲 QR Code</a></footer>
 </body>
 </html>

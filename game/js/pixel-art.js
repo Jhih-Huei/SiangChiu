@@ -1,0 +1,1173 @@
+// ============================================================
+// 日式 RPG 像素美術與紙娃娃分層引擎 (Pixel Art & Paper-Doll Engine)
+// 採用 24x24 / 16x16 點陣網格 + 清晰深色描邊 + image-rendering: pixelated
+// ============================================================
+(function () {
+  const OUTLINE = "#1a1829";
+
+  const HAIR_PALETTES = {
+    brown: { base: "#7c4a2d", hi: "#a86b43", dark: "#4e2d1a" },
+    black: { base: "#2f3547", hi: "#525b76", dark: "#191c28" },
+    gold:  { base: "#e5a935", hi: "#ffe07d", dark: "#a86e14" },
+    blue:  { base: "#2d68b8", hi: "#5ba0f2", dark: "#1b3f75" }
+  };
+
+  function setupCanvas(canvas, gridW, gridH) {
+    canvas.width = gridW;
+    canvas.height = gridH;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, gridW, gridH);
+    return ctx;
+  }
+
+  function r(ctx, x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  function p(ctx, x, y, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, 1, 1);
+  }
+
+  function drawGrid(ctx, ox, oy, rows, palette) {
+    for (let y = 0; y < rows.length; y++) {
+      const row = rows[y];
+      for (let x = 0; x < row.length; x++) {
+        const ch = row[x];
+        if (ch === "." || ch === " ") continue;
+        const col = palette[ch];
+        if (col) {
+          ctx.fillStyle = col;
+          ctx.fillRect(ox + x, oy + y, 1, 1);
+        }
+      }
+    }
+  }
+
+  // ------------------------------------------------------------
+  // 1. 紙娃娃勇者圖層 (24x24)
+  // ------------------------------------------------------------
+  function drawCapeLayer(ctx, capeId) {
+    if (!capeId || capeId === "none") return;
+    if (capeId === "red_cape") {
+      drawGrid(ctx, 5, 13, [
+        "..oooooooooo..",
+        ".orrrrrrrrrro.",
+        ".orRRRRRRRRro.",
+        "orrrrrrrrrrrro",
+        "orrddrrrrddrro",
+        "orrrrrrrrrrrro",
+        "oooorrrrrroooo",
+        "...oooooooo..."
+      ], { o: OUTLINE, r: "#d9383a", R: "#ff6b6b", d: "#9c1f24" });
+    } else if (capeId === "star_cape") {
+      drawGrid(ctx, 5, 13, [
+        "..oooooooooo..",
+        ".obbbbbbbbbbo.",
+        ".obbbYbbYbbbo.",
+        "obbbbbbbbbbbbo",
+        "obYbbbbbbbbYbo",
+        "obbbbYbbYbbbbo",
+        "oooobbbbbboooo",
+        "...oooooooo..."
+      ], { o: OUTLINE, b: "#264694", Y: "#ffe066" });
+    } else if (capeId === "gold_wings") {
+      drawGrid(ctx, 1, 9, [
+        ".ooo................ooo.",
+        "oYYYo..............oYYYo",
+        "oYWWYo............oYWWYo",
+        "oYYYYYo..oooooo..oYYYYYo",
+        ".oYYYggooYYYYYYooggYYYo.",
+        "..oYYggYYYYYYYYYYggYYo..",
+        "...ooggYYYYYYYYYYggoo...",
+        "....oooYYYYYYYYYYooo....",
+        "......oooooooooooo......"
+      ], { o: OUTLINE, Y: "#ffd147", W: "#fff8cc", g: "#d99216" });
+    }
+  }
+
+  function drawHeroBase(ctx, appearance) {
+    const gender = (appearance && appearance.gender) || "boy";
+    const hairKey = (appearance && appearance.hairColor) || "brown";
+    const hair = HAIR_PALETTES[hairKey] || HAIR_PALETTES.brown;
+
+    // 雙腳與靴子
+    drawGrid(ctx, 8, 19, [
+      "ooo..ooo",
+      "obboobbo",
+      "oBBoBBBo",
+      "oooooooo"
+    ], { o: OUTLINE, b: "#6e4228", B: "#965c38" });
+
+    // 女生雙馬尾後層
+    if (gender === "girl") {
+      drawGrid(ctx, 4, 8, [
+        ".oo..........oo.",
+        "oHho........ohHo",
+        "ohho........ohho",
+        "odho........ohdo",
+        ".oo..........oo."
+      ], { o: OUTLINE, h: hair.base, H: hair.hi, d: hair.dark });
+    }
+
+    // 頭部外框 + 皮膚 + 眼睛 + 可愛腮紅
+    drawGrid(ctx, 6, 4, [
+      "..oooooooo..",
+      ".oHHHHHHHHo.",
+      "oHhhhhhhhhHo",
+      "ohhhsssshhho",
+      "ohssssssssho",
+      "osssssssssso",
+      "ossEssssEsso",
+      "ossKssssKsso",
+      "osppssssppso",
+      ".osssssssso.",
+      "..oooooooo.."
+    ], {
+      o: OUTLINE,
+      h: hair.base,
+      H: hair.hi,
+      s: "#ffdbb5",
+      E: "#1a1829",
+      K: "#3b5998",
+      p: "#ff99a8"
+    });
+
+    // 眼睛亮點
+    p(ctx, 9, 10, "#ffffff");
+    p(ctx, 14, 10, "#ffffff");
+
+    // 瀏海小層次
+    r(ctx, 8, 6, 8, 2, hair.base);
+    p(ctx, 9, 6, hair.hi);
+    p(ctx, 13, 6, hair.hi);
+    p(ctx, 11, 8, hair.base);
+    if (gender === "girl") {
+      p(ctx, 7, 10, hair.base);
+      p(ctx, 16, 10, hair.base);
+    }
+
+    // 基礎身體與雙手
+    drawGrid(ctx, 6, 14, [
+      "..oooooooo..",
+      ".ossbbbbssso".slice(0, 12),
+      "osssbbbbssso",
+      "osooobbbooso",
+      ".ooobbbbooo.",
+      "...oooooo..."
+    ], { o: OUTLINE, s: "#ffdbb5", b: "#3c8dbc" });
+  }
+
+  function drawArmorLayer(ctx, armorId) {
+    const id = armorId || "cloth_tunic";
+    if (id === "cloth_tunic") {
+      drawGrid(ctx, 7, 14, [
+        ".oooooooo.",
+        "otttttttto",
+        "otTTttTTto",
+        "otbbYYbbto",
+        "otttttttto",
+        ".oooooooo."
+      ], { o: OUTLINE, t: "#3b82c4", T: "#6ab0f3", b: "#704225", Y: "#ffd147" });
+    } else if (id === "leather_vest") {
+      drawGrid(ctx, 7, 14, [
+        ".oooooooo.",
+        "oggggggggo",
+        "ogLLbbLLgo",
+        "ogbbYYbbgo",
+        "ogLLLLLLgo",
+        ".oooooooo."
+      ], { o: OUTLINE, g: "#3f9c54", L: "#8f5633", b: "#542f18", Y: "#ffd147" });
+    } else if (id === "silver_armor") {
+      drawGrid(ctx, 7, 14, [
+        ".oooooooo.",
+        "oSSWWWWSSo",
+        "oSSsBBsSSo",
+        "oSSsYYsSSo",
+        "oSSssssSSo",
+        ".oooooooo."
+      ], { o: OUTLINE, S: "#b8c7d9", W: "#eef5fc", s: "#7a8da6", B: "#3170c9", Y: "#ffd147" });
+    } else if (id === "star_robe") {
+      drawGrid(ctx, 7, 14, [
+        ".oooooooo.",
+        "oPPYYYYPPo",
+        "oPpPPPPpPo",
+        "oPPYPPYPPo",
+        "oYYYYYYYYo",
+        ".oooooooo."
+      ], { o: OUTLINE, P: "#30499b", p: "#5374d6", Y: "#ffe066" });
+    } else if (id === "dragon_armor") {
+      drawGrid(ctx, 7, 14, [
+        ".oooooooo.",
+        "oRRYYYYRRo",
+        "oRrrYYrrRo",
+        "oRRYYYYRRo",
+        "oYrrrrrrYo",
+        ".oooooooo."
+      ], { o: OUTLINE, R: "#c92a2a", r: "#871414", Y: "#ffd43b" });
+    }
+  }
+
+  function drawHelmetLayer(ctx, helmetId) {
+    if (!helmetId || helmetId === "none") return;
+    if (helmetId === "red_bandana") {
+      drawGrid(ctx, 6, 5, [
+        ".oooooooooo.",
+        "orrrrrrrrrro",
+        "orrrYYYYrrro",
+        ".oooooooooo."
+      ], { o: OUTLINE, r: "#e03131", Y: "#ffd43b" });
+    } else if (helmetId === "straw_hat") {
+      drawGrid(ctx, 4, 2, [
+        "....oooooooo....",
+        "...oyYYYYYYyo...",
+        "..oyYYYYYYYYyo..",
+        "ooorrrrrrrrrrooo",
+        "oyYYYYYYYYYYYYyo",
+        "oooooooooooooooo"
+      ], { o: OUTLINE, Y: "#f7d060", y: "#d49b27", r: "#e03131" });
+    } else if (helmetId === "iron_helm") {
+      drawGrid(ctx, 5, 2, [
+        "....oooooo....",
+        "..ooSWWWWS oo.".replace(" ", ""),
+        ".oSSWWWWWWSSo.",
+        ".oSSssYYssSSo.",
+        "ooSSssssssSSoo",
+        "oSSooooooooSSo"
+      ], { o: OUTLINE, S: "#9fb0c4", W: "#e9f2fb", s: "#67788e", Y: "#ffd43b" });
+    } else if (helmetId === "wizard_hat") {
+      drawGrid(ctx, 4, 0, [
+        ".......ooo......",
+        "......oPPPo.....",
+        ".....oPPYPPo....",
+        "....oPPPPPPPo...",
+        "...oPPPPPPPPPo..",
+        ".ooYYYYYYYYYYoo.",
+        "oPPPPPPPPPPPPPPo",
+        "oooooooooooooooo"
+      ], { o: OUTLINE, P: "#2d4ea8", Y: "#ffe066" });
+    } else if (helmetId === "gold_crown") {
+      drawGrid(ctx, 6, 1, [
+        ".oo..oo..oo.",
+        "oYYooYYooYYo",
+        "oYYYYYYYYYYo",
+        "oYRYYBBYYRYo",
+        "oYYYYYYYYYYo",
+        ".oooooooooo."
+      ], { o: OUTLINE, Y: "#ffd43b", R: "#fa5252", B: "#339af0" });
+    }
+  }
+
+  function drawShieldLayer(ctx, shieldId) {
+    if (!shieldId || shieldId === "none") return;
+    if (shieldId === "wood_shield") {
+      drawGrid(ctx, 1, 13, [
+        ".ooooo.",
+        "obBBBbo",
+        "obBYBbo",
+        "obBBBbo",
+        "obbbbbo",
+        ".obbbo.",
+        "..ooo.."
+      ], { o: OUTLINE, b: "#704225", B: "#a6683c", Y: "#d9b675" });
+    } else if (shieldId === "iron_shield") {
+      drawGrid(ctx, 1, 13, [
+        ".ooooo.",
+        "oSWWWSo",
+        "oSBBBS o".replace(" ", ""),
+        "oSBYBSo",
+        "oSsssSo",
+        ".oSSSo.",
+        "..ooo.."
+      ], { o: OUTLINE, S: "#a5b6ca", W: "#eef5fc", s: "#6e8096", B: "#2b6cb0", Y: "#ffd43b" });
+    } else if (shieldId === "holy_shield") {
+      drawGrid(ctx, 1, 12, [
+        ".ooooo.",
+        "oYYYYYo",
+        "oYWWWY o".replace(" ", ""),
+        "oYWYWYo",
+        "oYWWWY o".replace(" ", ""),
+        "oYYYYYo",
+        ".oYYYo.",
+        "..ooo.."
+      ], { o: OUTLINE, Y: "#ffd43b", W: "#ffffff" });
+    } else if (shieldId === "rainbow_shield") {
+      drawGrid(ctx, 1, 12, [
+        ".ooooo.",
+        "oYYYYYo",
+        "oYRRRYo",
+        "oYGGGYo",
+        "oYBBBYo",
+        "oYYYYYo",
+        ".oYYYo.",
+        "..ooo.."
+      ], { o: OUTLINE, Y: "#ffe066", R: "#ff6b6b", G: "#51cf66", B: "#339af0" });
+    }
+  }
+
+  function drawWeaponLayer(ctx, weaponId) {
+    const id = weaponId || "wood_sword";
+    if (id === "wood_sword") {
+      drawGrid(ctx, 17, 7, [
+        "...oo.",
+        "..oBbo",
+        "..oBbo",
+        ".oBbo.",
+        ".oBbo.",
+        "oBbo..",
+        "ooYYo.",
+        ".obbo.",
+        "..oo.."
+      ], { o: OUTLINE, B: "#ba7d4c", b: "#7a4a24", Y: "#ffd43b" });
+    } else if (id === "iron_sword") {
+      drawGrid(ctx, 17, 6, [
+        "....oo",
+        "...oWS",
+        "..oWSo",
+        ".oWSo.",
+        ".oWSo.",
+        "oWSo..",
+        "oYYoo.",
+        "obYo..",
+        ".oo..."
+      ], { o: OUTLINE, W: "#f1f6fc", S: "#9cb0c9", Y: "#ffd43b", b: "#7a4a24" });
+    } else if (id === "flame_sword") {
+      drawGrid(ctx, 17, 5, [
+        "...ooo",
+        "..oFYo",
+        "..oRYo",
+        ".oFRYo",
+        ".oRYo.",
+        "oFRo..",
+        "oYYoo.",
+        "oRbo..",
+        ".oo..."
+      ], { o: OUTLINE, F: "#ff922b", R: "#f03e3e", Y: "#fff3bf", b: "#5c2b16" });
+    } else if (id === "thunder_wand") {
+      drawGrid(ctx, 17, 5, [
+        "..ooo.",
+        ".oYYYo",
+        "oYWWYo",
+        ".oYYYo",
+        "..oBo.",
+        ".oBo..",
+        ".oBo..",
+        "oBo...",
+        "oo...."
+      ], { o: OUTLINE, Y: "#ffd43b", W: "#ffffff", B: "#339af0" });
+    } else if (id === "star_blade") {
+      drawGrid(ctx, 16, 4, [
+        "....ooo",
+        "...oCWo",
+        "..oCWYo",
+        ".oCWYo.",
+        ".oCWYo.",
+        "oCWYo..",
+        "oYYYoo.",
+        "oBYYo..",
+        ".ooo..."
+      ], { o: OUTLINE, C: "#4dabf7", W: "#ffffff", Y: "#ffe066", B: "#228be6" });
+    }
+  }
+
+  function drawHero(canvas, appearance, equipment) {
+    const ctx = setupCanvas(canvas, 24, 24);
+    const eq = equipment || {};
+    drawCapeLayer(ctx, eq.cape);
+    drawHeroBase(ctx, appearance);
+    drawArmorLayer(ctx, eq.armor);
+    drawHelmetLayer(ctx, eq.helmet);
+    drawShieldLayer(ctx, eq.shield);
+    drawWeaponLayer(ctx, eq.weapon);
+  }
+
+  // ------------------------------------------------------------
+  // 2. 裝備小圖示 (16x16)
+  // ------------------------------------------------------------
+  function drawItemIcon(canvas, itemId) {
+    const ctx = setupCanvas(canvas, 16, 16);
+    const icons = {
+      wood_sword: {
+        pal: { o: OUTLINE, B: "#ba7d4c", b: "#7a4a24", Y: "#ffd43b" },
+        rows: [
+          "...........ooo..",
+          "..........oBBo..",
+          ".........oBBbo..",
+          "........oBBbo...",
+          ".......oBBbo....",
+          "......oBBbo.....",
+          ".....oBBbo......",
+          "....oBBbo.......",
+          "..ooYBo.........",
+          ".oYYYo..........",
+          "..oBYo..........",
+          ".oBbo...........",
+          "oBbo............",
+          "ooo............."
+        ]
+      },
+      iron_sword: {
+        pal: { o: OUTLINE, W: "#f1f6fc", S: "#9cb0c9", Y: "#ffd43b", b: "#7a4a24" },
+        rows: [
+          "...........ooo..",
+          "..........oWWo..",
+          ".........oWWSo..",
+          "........oWWSo...",
+          ".......oWWSo....",
+          "......oWWSo.....",
+          ".....oWWSo......",
+          "....oWWSo.......",
+          "..ooYWo.........",
+          ".oYYYo..........",
+          "..oSYo..........",
+          ".obbo...........",
+          "oYYo............",
+          "ooo............."
+        ]
+      },
+      flame_sword: {
+        pal: { o: OUTLINE, F: "#ff922b", R: "#fa5252", Y: "#fff3bf", b: "#5c2b16" },
+        rows: [
+          "..........oooo..",
+          ".........oFYYo..",
+          "........oFFRYo..",
+          ".......oFFRYo...",
+          "......oFFRYo....",
+          ".....oFFRYo.....",
+          "....oFFRYo......",
+          "...oFRRYo.......",
+          "..oYYYRo........",
+          ".oYYRYo.........",
+          "..oRYo..........",
+          ".obbo...........",
+          "oYYo............",
+          "ooo............."
+        ]
+      },
+      thunder_wand: {
+        pal: { o: OUTLINE, Y: "#ffd43b", W: "#ffffff", B: "#339af0", b: "#6c4a2b" },
+        rows: [
+          "........ooooo...",
+          ".......oYYYYYo..",
+          "......oYYWWWYYo.",
+          "......oYWWWWWYo.",
+          "......oYYWWWYYo.",
+          ".......oYYYYYo..",
+          "......oBooooo...",
+          ".....oBbo.......",
+          "....oBbo........",
+          "...oBbo.........",
+          "..oBbo..........",
+          ".oBbo...........",
+          "oYYo............",
+          "ooo............."
+        ]
+      },
+      star_blade: {
+        pal: { o: OUTLINE, C: "#4dabf7", W: "#ffffff", Y: "#ffe066", B: "#1c7ed6" },
+        rows: [
+          "..........oooo..",
+          ".........oCWWo..",
+          "........oCWWYo..",
+          ".......oCWWYo...",
+          "......oCWWYo....",
+          ".....oCWWYo.....",
+          "....oCWWYo......",
+          "...oCWWYo.......",
+          ".ooYYYCo........",
+          "oYYYYYo.........",
+          ".ooBYo..........",
+          ".oBBo...........",
+          "oYYo............",
+          "ooo............."
+        ]
+      },
+      wood_shield: {
+        pal: { o: OUTLINE, b: "#704225", B: "#a6683c", Y: "#ffd43b" },
+        rows: [
+          "...oooooooooo...",
+          "..oBBBBBBBBBB o.".replace(" ", ""),
+          "..oBbbbbbbbbBo..",
+          "..oBbBBBBBBbBo..",
+          "..oBbBBYYBBbBo..",
+          "..oBbBBYYBBbBo..",
+          "..oBbBBBBBBbBo..",
+          "..oBbbbbbbbbBo..",
+          "...oBBBBBBBBo...",
+          "....oBBBBBB o...".replace(" ", ""),
+          ".....oBBBBo.....",
+          "......oBBo......",
+          ".......oo......."
+        ]
+      },
+      iron_shield: {
+        pal: { o: OUTLINE, S: "#a5b6ca", W: "#eef5fc", B: "#228be6", Y: "#ffd43b" },
+        rows: [
+          "...oooooooooo...",
+          "..oWWWWWWWWWWo..",
+          "..oWSSSSSSSSWo..",
+          "..oWSBBBBBB SWo.".replace(" ", ""),
+          "..oWSBBYYBBSWo..",
+          "..oWSBBYYBBSWo..",
+          "..oWSBBBBBB SWo.".replace(" ", ""),
+          "..oWSSSSSSSSWo..",
+          "...oSSSSSSSSo...",
+          "....oSSSSSSo....",
+          ".....oSSSSo.....",
+          "......oSSo......",
+          ".......oo......."
+        ]
+      },
+      holy_shield: {
+        pal: { o: OUTLINE, Y: "#ffd43b", W: "#ffffff", B: "#74c0fc" },
+        rows: [
+          "...oooooooooo...",
+          "..oYYYYYYYYYYo..",
+          "..oYWWWWWWWWYo..",
+          "..oYWWBYYBWWYo..",
+          "..oYWYYYYYYWYo..",
+          "..oYWYYYYYYWYo..",
+          "..oYWWBYYBWWYo..",
+          "..oYWWWWWWWWYo..",
+          "...oYYYYYYYYo...",
+          "....oYYYYYYo....",
+          ".....oYYYYo.....",
+          "......oYYo......",
+          ".......oo......."
+        ]
+      },
+      rainbow_shield: {
+        pal: { o: OUTLINE, Y: "#ffe066", R: "#ff6b6b", G: "#51cf66", B: "#339af0", P: "#cc5de8" },
+        rows: [
+          "...oooooooooo...",
+          "..oYYYYYYYYYYo..",
+          "..oYRRRRRRRRYo..",
+          "..oYGGGGGGGGYo..",
+          "..oYBBBBBBBBYo..",
+          "..oYPPPPPPPPYo..",
+          "..oYRRRRRRRRYo..",
+          "..oYGGGGGGGGYo..",
+          "...oYYYYYYYYo...",
+          "....oYYYYYYo....",
+          ".....oYYYYo.....",
+          "......oYYo......",
+          ".......oo......."
+        ]
+      },
+      cloth_tunic: {
+        pal: { o: OUTLINE, t: "#3b82c4", T: "#74c0fc", b: "#704225", Y: "#ffd43b" },
+        rows: [
+          "....ooo..ooo....",
+          "..ooTTTooTTToo..",
+          ".oTTTttttttTTTo.",
+          ".oTTttttttttTTo.",
+          ".oooottttttoooo.",
+          "....otttttto....",
+          "....obbbbYYo....",
+          "....otttttto....",
+          "....otttttto....",
+          "...oottttttoo...",
+          "...oooooooooo..."
+        ]
+      },
+      leather_vest: {
+        pal: { o: OUTLINE, g: "#3f9c54", L: "#9c5e35", b: "#5c341a", Y: "#ffd43b" },
+        rows: [
+          "....ooo..ooo....",
+          "..oogggoogggoo..",
+          ".ogggLLLLLLgggo.",
+          ".oggLLLLLLLLggo.",
+          ".ooooLLLLLLoooo.",
+          "....oLLLLLLo....",
+          "....obbYYbbo....",
+          "....oLLLLLLo....",
+          "....oLLLLLLo....",
+          "...ooLLLLLLoo...",
+          "...oooooooooo..."
+        ]
+      },
+      silver_armor: {
+        pal: { o: OUTLINE, S: "#b8c7d9", W: "#eef5fc", s: "#7a8da6", B: "#3170c9", Y: "#ffd43b" },
+        rows: [
+          "....ooo..ooo....",
+          "..ooWWWooWWWoo..",
+          ".oWWWSSSSSSWWWo.",
+          ".oWWSSBBBBSSWWo.",
+          ".ooooSSYYSSoooo.",
+          "....oSSSSSSo....",
+          "....osssssso....",
+          "....oSSSSSSo....",
+          "....oSssssSo....",
+          "...ooSSSSSSoo...",
+          "...oooooooooo..."
+        ]
+      },
+      star_robe: {
+        pal: { o: OUTLINE, P: "#30499b", p: "#5374d6", Y: "#ffe066" },
+        rows: [
+          "....ooo..ooo....",
+          "..ooYYYooYYYoo..",
+          ".oYYPPPPPPPPYYo.",
+          ".oYPPpPPPPpPPYo.",
+          ".ooooPPYYPPoooo.",
+          "....oPPPPPPo....",
+          "....oPpPPpPo....",
+          "...oPPYPPYPPo...",
+          "...oPPPPPPPPo...",
+          "..ooYYYYYYYYoo..",
+          "..oooooooooooo.."
+        ]
+      },
+      dragon_armor: {
+        pal: { o: OUTLINE, R: "#d9383a", r: "#871414", Y: "#ffd43b" },
+        rows: [
+          "....ooo..ooo....",
+          "..ooYYYooYYYoo..",
+          ".oYYRRRRRRRRYYo.",
+          ".oYRRrrYYrrRRYo.",
+          ".ooooRRYYRRoooo.",
+          "....oRRRRRRo....",
+          "....oYYYYYYo....",
+          "....oRrrrrRo....",
+          "....oRRRRRRo....",
+          "...ooYYYYYYoo...",
+          "...oooooooooo..."
+        ]
+      },
+      red_bandana: {
+        pal: { o: OUTLINE, r: "#e03131", R: "#ff6b6b", Y: "#ffd43b" },
+        rows: [
+          "................",
+          "................",
+          "....oooooooo....",
+          "..oorRRRRRRroo..",
+          ".orRRRRYYRRRRro.",
+          ".orrrrrYYrrrrro.",
+          "..oooooooooooo..",
+          "..........orro..",
+          "...........orro.",
+          "............oo.."
+        ]
+      },
+      straw_hat: {
+        pal: { o: OUTLINE, Y: "#f7d060", y: "#d49b27", r: "#e03131" },
+        rows: [
+          "................",
+          "....oooooooo....",
+          "...oyYYYYYYyo...",
+          "..oyYYYYYYYYyo..",
+          "..oyYYYYYYYYyo..",
+          ".oorrrrrrrrrroo.",
+          "oyYYYYYYYYYYYYyo",
+          "oooooooooooooooo"
+        ]
+      },
+      iron_helm: {
+        pal: { o: OUTLINE, S: "#9fb0c4", W: "#eef5fc", s: "#67788e", Y: "#ffd43b" },
+        rows: [
+          "....oooooooo....",
+          "..ooSWWWWWWS oo.".replace(" ", ""),
+          ".oSSWWWWWWWWSSo.",
+          ".oSSssYYYYssSSo.",
+          ".oSSssssssssSSo.",
+          ".oSSooooooooSSo.",
+          ".oSSo......oSSo.",
+          "..oo........oo.."
+        ]
+      },
+      wizard_hat: {
+        pal: { o: OUTLINE, P: "#2d4ea8", p: "#4c6ef5", Y: "#ffe066" },
+        rows: [
+          ".......ooo......",
+          "......oPPPo.....",
+          ".....oPPYPPo....",
+          "....oPPpPpPPo...",
+          "...oPPPPPPPPPo..",
+          "..oPPPPYPPPPPPo.",
+          ".ooYYYYYYYYYYoo.",
+          "oPPPPPPPPPPPPPPo",
+          "oooooooooooooooo"
+        ]
+      },
+      gold_crown: {
+        pal: { o: OUTLINE, Y: "#ffd43b", W: "#fff3bf", R: "#fa5252", B: "#339af0" },
+        rows: [
+          "................",
+          ".oo...ooo...oo..",
+          "oYYo.oYWYo.oYYo.",
+          "oYYYooYYYooYYYo.",
+          "oYYYYYYYYYYYYYo.",
+          "oYYRYYBBBYYRYYo.",
+          "oYYYYYYYYYYYYYo.",
+          ".ooooooooooooo.."
+        ]
+      },
+      red_cape: {
+        pal: { o: OUTLINE, r: "#d9383a", R: "#ff6b6b", Y: "#ffd43b" },
+        rows: [
+          "...oooooooooo...",
+          "..oYYrrrrrrYYo..",
+          "..orRRRRRRRRro..",
+          ".orrrrrrrrrrrro.",
+          ".orrRRrrrrRRrro.",
+          ".orrrrrrrrrrrro.",
+          "orrrrrrrrrrrrrro",
+          "oooorrrrrrrroooo",
+          "...oooooooooo..."
+        ]
+      },
+      star_cape: {
+        pal: { o: OUTLINE, b: "#264694", B: "#4c6ef5", Y: "#ffe066" },
+        rows: [
+          "...oooooooooo...",
+          "..oYYbbbbbbYYo..",
+          "..obBBBBBBBBbo..",
+          ".obbbYbbbbYbbbo.",
+          ".obbbbbbbbbbbbo.",
+          ".obYbbbbbbbbYbo.",
+          "obbbbbYbbYbbbbbo",
+          "oooobbbbbbbboooo",
+          "...oooooooooo..."
+        ]
+      },
+      gold_wings: {
+        pal: { o: OUTLINE, Y: "#ffd43b", W: "#fff9db", g: "#d99216" },
+        rows: [
+          ".ooo........ooo.",
+          "oYYYo......oYYYo",
+          "oYWWYo....oYWWYo",
+          "oYYYYYo..oYYYYYo",
+          ".oYYYggooYYggYo.",
+          "..oYYggYYggYYo..",
+          "...ooggYYggoo...",
+          "....oooooooo...."
+        ]
+      }
+    };
+
+    const def = icons[itemId];
+    if (!def) {
+      // 空白「無裝備」圖示
+      drawGrid(ctx, 3, 3, [
+        "..oooooo..",
+        ".o......o.",
+        "o..oooo..o",
+        "o.o....o.o",
+        "o.o....o.o",
+        "o..oooo..o",
+        ".o......o.",
+        "..oooooo.."
+      ], { o: "#7b879c" });
+      return;
+    }
+    const oy = Math.floor((16 - def.rows.length) / 2);
+    drawGrid(ctx, 0, oy, def.rows, def.pal);
+  }
+
+  // ------------------------------------------------------------
+  // 3. 卡牌插畫圖示 (16x16)
+  // ------------------------------------------------------------
+  function drawCardArt(canvas, artId) {
+    const ctx = setupCanvas(canvas, 16, 16);
+    const arts = {
+      slash: {
+        pal: { o: OUTLINE, W: "#ffffff", C: "#74c0fc", S: "#adb5bd", Y: "#ffd43b" },
+        rows: [
+          "..........oooo..",
+          ".........oWWCo..",
+          "........oWWCo...",
+          "..oo...oWWCo....",
+          ".oCCo.oWWCo.....",
+          "oCWWCoWWCo......",
+          ".oCCoWWCo.......",
+          "..ooWWCo........",
+          "...oYYo...oo....",
+          "..oYYo...oCCo...",
+          ".oSYo.....oo....",
+          "oSSo............",
+          "ooo............."
+        ]
+      },
+      fire: {
+        pal: { o: OUTLINE, R: "#f03e3e", O: "#ff922b", Y: "#ffe066", W: "#fff9db" },
+        rows: [
+          ".......oo.......",
+          "......oROo......",
+          ".....oROOo......",
+          "....oROYYOo.....",
+          "...oROYYYYOo....",
+          "..oRROYWYYROo...",
+          "..oROYYWWYYOo...",
+          ".oRROYYWWYYROo..",
+          ".oRROYYYYYYROo..",
+          "..oRROYYYYROo...",
+          "...oRRROORRo....",
+          "....oRRRRRo.....",
+          ".....ooooo......"
+        ]
+      },
+      thunder: {
+        pal: { o: OUTLINE, Y: "#ffd43b", W: "#ffffff", O: "#f08c00" },
+        rows: [
+          ".......ooooo....",
+          "......oYYYYo....",
+          ".....oYYWWYo....",
+          "....oYYWWYo.....",
+          "...oYYWWYoooo...",
+          "..oYYYYYYYYYYo..",
+          "..oooooWWYYYYo..",
+          "......oWWYYYo...",
+          ".....oWWYYo.....",
+          "....oWWYYo......",
+          "...oWYYOo.......",
+          "..oYYOo.........",
+          "..oooo.........."
+        ]
+      },
+      shield: {
+        pal: { o: OUTLINE, B: "#339af0", C: "#a5d8ff", Y: "#ffd43b", W: "#ffffff" },
+        rows: [
+          "...oooooooooo...",
+          "..oYYYYYYYYYYo..",
+          "..oYCCCCCCCCYo..",
+          "..oYCBBWWBBCYo..",
+          "..oYCBWWWWBCYo..",
+          "..oYCBBWWBBCYo..",
+          "..oYCCCCCCCCYo..",
+          "...oYYYYYYYYo...",
+          "....oYBBBBYo....",
+          ".....oYYYYo.....",
+          "......oYYo......",
+          ".......oo......."
+        ]
+      },
+      heal: {
+        pal: { o: OUTLINE, G: "#40c057", L: "#b2f2bb", W: "#ffffff", b: "#9c6644" },
+        rows: [
+          "......oooo......",
+          "......obbo......",
+          ".....ooWWoo.....",
+          "....oWWGGWWo....",
+          "...oWGGGGGGWo...",
+          "..oWGGLWWLGGWo..",
+          "..oWGGWWWWGGWo..",
+          "..oWGGLWWLGGWo..",
+          "..oWGGGGGGGGWo..",
+          "...oWGGGGGGWo...",
+          "....oWWWWWWo....",
+          ".....oooooo....."
+        ]
+      },
+      star: {
+        pal: { o: OUTLINE, Y: "#ffd43b", W: "#ffffff", O: "#fab005", P: "#ff8787" },
+        rows: [
+          ".......oo.......",
+          "......oYYo......",
+          ".....oYWWYo.....",
+          ".ooooYWWWWYoooo.",
+          "oYYYYWWWWWWYYYYo",
+          ".oOYYWWWWWWYYOo.",
+          "..oOYYWWWWYYOo..",
+          "...oOYYYYYYOo...",
+          "..oOYYYoOYYYOo..",
+          "..oYYOo..oOYYo..",
+          ".oYYo......oYYo.",
+          ".ooo........ooo."
+        ]
+      }
+    };
+    const def = arts[artId] || arts.slash;
+    const oy = Math.floor((16 - def.rows.length) / 2);
+    drawGrid(ctx, 0, oy, def.rows, def.pal);
+  }
+
+  // ------------------------------------------------------------
+  // 4. 怪物與大魔王像素圖鑑 (24x24)
+  // ------------------------------------------------------------
+  function drawMonster(canvas, monsterId) {
+    const ctx = setupCanvas(canvas, 24, 24);
+    const o = OUTLINE;
+
+    switch (monsterId) {
+      case "slime_zh": { // 國文：錯字史萊姆（藍綠水滴＋小鉛筆頭）
+        drawGrid(ctx, 3, 5, [
+          ".......oooo.......",
+          "......oCCCCo......",
+          ".....oCWCCCCo.....",
+          "....oCWWCCCCC o...".replace(" ", ""),
+          "...oCCCCCCCCCCo...",
+          "..oCCCCCCCCCCCCo..",
+          ".oCCCCoCCCCoCCCCo.",
+          ".oCCCoWoCCoWoCCCo.",
+          ".oCCCoooCCoooCCCo.",
+          "oCCppCCCCCCCCppCCo",
+          "oCCCCCCCCCCCCCCCCo",
+          "oCCcCCooooooCCcCCo",
+          ".oCcCCCCCCCCCCcCo.",
+          "..occcccccccccco..",
+          "...oooooooooooo..."
+        ], { o, C: "#38d9a9", W: "#e6fcf5", c: "#12b886", p: "#ffa8a8" });
+        break;
+      }
+      case "bat_zh": { // 國文：注音蝙蝠
+        drawGrid(ctx, 1, 5, [
+          "..oo..............oo..",
+          ".oPPo...oo..oo...oPPo.",
+          "oPPPPo.oPPooPPo.oPPPPo",
+          "oPPpPPooPPPPPPooPPpPPo",
+          "oPPpPPPPPPPPPPPPPPpPPo",
+          ".oPPpPPPoWPPWoPPPpPPo.",
+          "..oPPpPPoRPP RoPPpPPo.".replace(" ", ""),
+          "...ooPPPPPPPPPPPPoo...",
+          ".....oPPPWooWPPPo.....",
+          "......oPPPPPPPPo......",
+          ".......oooooooo......."
+        ], { o, P: "#6741d9", p: "#9775fa", W: "#ffffff", R: "#ff6b6b" });
+        break;
+      }
+      case "golem_zh": { // 國文頭目：文字石巨人
+        drawGrid(ctx, 2, 2, [
+          ".....oooooooooo.....",
+          "....oSSWWWWWWSSo....",
+          "...oSSSsYYYYsSSSo...",
+          "...oSSsoYSSYoSSSo...",
+          "..ooSSssssssssSSoo..",
+          ".oSSSSSYYYYYYSSSSSo.",
+          "oSSSsSSSSSSSSSSsSSSo",
+          "oSSSsSSsYYYYsSSsSSSo",
+          "oSSooSSsYYYYsSSooSSo",
+          "oSSo.oSSSSSSSSo.oSSo",
+          "oSSo.oSSssssSSo.oSSo",
+          ".oo..oSSooooSSo..oo.",
+          ".....oSSo..oSSo.....",
+          "....oSSSo..oSSSo....",
+          "....oooo....oooo...."
+        ], { o, S: "#868e96", W: "#ced4da", s: "#495057", Y: "#ffd43b" });
+        break;
+      }
+      case "slime_en": { // 英文：字母史萊姆（陽光橘黃）
+        drawGrid(ctx, 3, 5, [
+          ".......oooo.......",
+          "......oYYYYo......",
+          ".....oYWYYYYo.....",
+          "....oYWWYYYYYo....",
+          "...oYYYYYYYYYYo...",
+          "..oYYYYYYYYYYYYo..",
+          ".oYYYYoYYYYoYYYYo.",
+          ".oYYYoWoYYoWoYYYo.",
+          ".oYYYoooYYoooYYYo.",
+          "oYYppYYYYYYYYppYYo",
+          "oYYYYYYoYYoYYYYYYo",
+          "oYYyYYYYooYYYYyYYo",
+          ".oYyYYYYYYYYYYyYo.",
+          "..oyyyyyyyyyyyyo..",
+          "...oooooooooooo..."
+        ], { o, Y: "#ffd43b", W: "#fff9db", y: "#f08c00", p: "#ff8787" });
+        break;
+      }
+      case "fox_en": { // 英文：單字小狐狸
+        drawGrid(ctx, 3, 4, [
+          ".oo............oo.",
+          "oOOo..........oOOo",
+          "oOwooo......ooowOo",
+          "oOOOOOooooooOOOOOo",
+          ".oOOOOOOOOOOOOOOo.",
+          ".oOOOoOOOOOOoOOOo.",
+          ".oOOoWoOOOOoWoOOo.",
+          ".oOOoooWWWWoooOOo.",
+          "..oOOWWWooWWWOo...",
+          "...oWWWWWWWWWWo...",
+          "..ooOOOOOOOOOOoo..",
+          ".oOOOWWWWWWWWOOOo.",
+          ".oOOoOWWWWWWOoOOo.",
+          "..oo..oOOOOo..oo..",
+          "......oo..oo......"
+        ], { o, O: "#ff922b", w: "#ffd8a8", W: "#fff9db" });
+        break;
+      }
+      case "owl_en": { // 英文頭目：ABC 貓頭鷹王
+        drawGrid(ctx, 3, 2, [
+          ".....oo..oo..oo.....",
+          "....oYYooYYooYYo....",
+          "....oYYYYYYYYYYo....",
+          "..ooBBBBBBBBBBBBoo..",
+          ".oBBbBBBBBBBBBBbBBo.",
+          ".oBBWWWWBBBBWWWWBBo.",
+          "oBBWWooWWBBWWooWWBBo",
+          "oBBWWooWWYYWWooWWBBo",
+          "oBBWWWWBYYYYBWWWWBBo",
+          "oBBbBBBBYYYYBBBBbBBo",
+          "oBBbBBWWWWWWWWBBbBBo",
+          ".oBBbBWWbWWbWWBbBBo.",
+          "..oBBBWWWWWWWWBBBo..",
+          "...ooBBBBBBBBBBoo...",
+          "....oYYo....oYYo...."
+        ], { o, B: "#5c7cfa", b: "#364fc7", W: "#ffffff", Y: "#ffd43b" });
+        break;
+      }
+      case "dragon_math": { // 數學：加法小火龍
+        drawGrid(ctx, 2, 4, [
+          "....oo....oo........",
+          "...oYYo..oYYo.......",
+          "..oRRRRooRRRRo......",
+          ".oRRRRRRRRRRRRo.....",
+          ".oRRRoWRRRoWRRo.....",
+          ".oRRRooRRRooRRo.....",
+          "..oRRRRRRRRRRo..oo..",
+          "...ooYYYYYYoo..oORo.",
+          "..oRRYYYYYYRRo.oRYo.",
+          ".oRRRYYYYYYRRRooROo.",
+          ".oRRoYYYYYYoRRRRRo..",
+          "..oo.oYYYYo..oooo...",
+          "....oRRoRRo.........",
+          "....ooo.ooo........."
+        ], { o, R: "#fa5252", Y: "#ffe066", O: "#ff922b", W: "#ffffff" });
+        break;
+      }
+      case "rock_math": { // 數學：減法岩石怪
+        drawGrid(ctx, 3, 5, [
+          "....oooooooooo....",
+          "..ooDDDDDDDDDDoo..",
+          ".oDDddddddddddDDo.",
+          "oDDdDDdDDDDdDDdDDo",
+          "oDDdoRRoDDoRRoDDDo",
+          "oDDdoRRoDDoRRoDDDo",
+          "oDDddddddddddddDDo",
+          "oDDddOOOOOOOOddDDo",
+          "oDDddddddddddddDDo",
+          ".oDDddddddddddDDo.",
+          "..ooDDdoooDDdoo...",
+          "....ooo...ooo....."
+        ], { o, D: "#a67c52", d: "#6e4e2e", R: "#ff6b6b", O: "#ffd43b" });
+        break;
+      }
+      case "lava_math": { // 數學頭目：數字熔岩王
+        drawGrid(ctx, 2, 2, [
+          "...oo...oo...oo.....",
+          "..oYYo.oYYo.oYYo....",
+          ".oOYYOoOYYOoOYYOo...",
+          ".oRRRRRRRRRRRRRRo...",
+          "oRRddRRRRRRRRddRRo..",
+          "oRRdYYYRddRYYYdRRo..",
+          "oRRdYWWYddYWWYdRRo..",
+          "oRRRddddddddddRRRo..",
+          "oRRRRYYYYYYYYRRRRo..",
+          "oRRooRRYYYYRRooRRo..",
+          "oRRo.oRRRRRRo.oRRo..",
+          ".oo..oRRYYRRo..oo...",
+          ".....oRRoRRo........",
+          "....oOOo.oOOo......."
+        ], { o, R: "#c92a2a", d: "#5c1111", O: "#ff922b", Y: "#ffe066", W: "#ffffff" });
+        break;
+      }
+      case "crab_sci": { // 自然：泡泡小螃蟹
+        drawGrid(ctx, 2, 6, [
+          ".ooo............ooo.",
+          "oRRRo..oo..oo..oRRRo",
+          "oRRo..oWWooWWo..oRRo",
+          ".oRRo.oWoooWWo.oRRo.",
+          "..oRRooRRRRRRooRRo..",
+          "...oRRRRRRRRRRRRo...",
+          "..oRRRRRRRRRRRRRRo..",
+          ".oRRooRRRRRRRRooRRo.",
+          ".oRRo.oRRooRRo.oRRo.",
+          "oRRo..oRRRRRRo..oRRo",
+          "ooo....oooooo....ooo"
+        ], { o, R: "#ff6b6b", W: "#ffffff" });
+        break;
+      }
+      case "jelly_sci": { // 自然：雷雲小水母
+        drawGrid(ctx, 4, 3, [
+          "....oooooooo....",
+          "..ooCCCCCCCCoo..",
+          ".oCCWWCCCCCCCo..",
+          "oCCWWCCCCCCCCCCo",
+          "oCCCCoCCCCoCCCCo",
+          "oCCCoWoCCoWoCCCo",
+          "oCCCoooCCoooCCCo",
+          "oCCppCCCCCCppCCo",
+          ".oooooooooooooo.",
+          ".oYo.oCo.oCo.oYo",
+          "..oYo.oCo.oCo.oY",
+          ".oYo.oCo.oCo.oYo",
+          "..oo..oo..oo..oo"
+        ], { o, C: "#4dabf7", W: "#e7f5ff", p: "#ff8787", Y: "#ffe066" });
+        break;
+      }
+      case "tree_sci": { // 自然頭目：四季大樹精
+        drawGrid(ctx, 2, 1, [
+          ".....oooooooooo.....",
+          "...ooGGGGGGGGGGoo...",
+          "..oGGggGGGGGGPPGG o.".replace(" ", ""),
+          ".oGGGGGGGGGGPPPGGGo.",
+          ".oGGYYGGGGGGGGGGGGo.",
+          "..oGGGGGGGGGGGGGG o.".replace(" ", ""),
+          "...oooBBBBBBBBooo...",
+          "....oBBbBBBBbBBo....",
+          "...oBBboYBBYoBBBo...",
+          "..oBBoBBBBBBBBooBo..",
+          "..oBo.oBBooBBo.oBo..",
+          "...o..oBBBBBB o..o..".replace(" ", ""),
+          ".....oBBbBBbBBo.....",
+          "....oBBBo..oBBBo....",
+          "....oooo....oooo...."
+        ], { o, G: "#40c057", g: "#2b8a3e", P: "#ff8787", Y: "#ffe066", B: "#8d5524", b: "#5c3412" });
+        break;
+      }
+      case "knight_boss": { // 魔王城守衛：暗黑騎士
+        drawGrid(ctx, 3, 2, [
+          ".....oo....oo.....",
+          "....oDDo..oDDo....",
+          "...oDDDDooDDDDo...",
+          "...oDDDDDDDDDDo...",
+          "...oDDooRRooDDo...",
+          "...oDDDDDDDDDDo...",
+          "..ooDDDDYYDDDDoo..",
+          ".oDDdDDDDDDDDdDDo.",
+          "oDDddDDYYYYDDddDDo",
+          "oDDo.oDDDDDDo.oDDo",
+          ".oo..oDDddDDo..oo.",
+          ".....oDDooDDo.....",
+          "....oDDDoDDDo.....",
+          "....oooo.oooo....."
+        ], { o, D: "#3b3f5c", d: "#23253a", R: "#ff4d4f", Y: "#ffd43b" });
+        break;
+      }
+      case "demon_king":
+      default: { // 最終大魔王：暗黑題庫大魔王
+        drawGrid(ctx, 1, 1, [
+          "..oo..............oo..",
+          ".oYYo...oo..oo...oYYo.",
+          ".oOYYo.oYYooYYo.oYYOo.",
+          "..oOYYooYYYYYYooYYOo..",
+          "...ooPPPPPPPPPPPPoo...",
+          "..oPPPPPPPPPPPPPPPPo..",
+          "..oPPPooPPPPPPooPPPo..",
+          ".oPPPoYYoPPPPoYYoPPPo.",
+          ".oPPPooooPPPPooooPPPo.",
+          "..oPPPPPPWWWWPPPPPPo..",
+          ".ooRRPPPPooooPPPPRRoo.",
+          "oRRRRoPPPPPPPPPPoRRRRo",
+          "oRRrRoPPYYYYYYPPoRrRRo",
+          "oRRrRoPPPPYYPPPPoRrRRo",
+          ".oRRooPPPPPPPPPPooRRo.",
+          "..oo..oPPPooPPPo..oo..",
+          "......oPPPo.oPPPo.....",
+          ".....oYYYYo.oYYYYo....",
+          ".....ooooo...ooooo...."
+        ], { o, P: "#4a2574", R: "#c92a2a", r: "#7a1414", Y: "#ffd43b", O: "#f08c00", W: "#ffffff" });
+        break;
+      }
+    }
+  }
+
+  window.PixelArt = {
+    drawHero,
+    drawItemIcon,
+    drawCardArt,
+    drawMonster,
+    HAIR_PALETTES
+  };
+})();

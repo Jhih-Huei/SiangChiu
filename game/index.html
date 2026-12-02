@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>小一勇者卡牌大冒險｜像素風學習 RPG</title>
+  <meta name="description" content="給國小一年級的日式 RPG 像素風卡牌回合制學習遊戲，結合國文、英文、數學、自然四大關卡、紙娃娃換裝系統與 50 座號雲端存檔。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 頂部工具列 -->
+  <header class="top-bar">
+    <div class="top-brand">
+      <h2 class="top-brand-title" id="top-title">⚔️ 勇者大冒險 Beta</h2>
+      <span class="sync-badge local" id="sync-badge">本機試玩模式</span>
+    </div>
+    <div class="top-actions">
+      <a class="px-btn ghost sm" href="../index.html" id="btn-home-portal">🏠 回主頁</a>
+      <button class="px-btn ghost sm" id="btn-toggle-audio" type="button">🔊 音樂開</button>
+      <button class="px-btn orange sm" id="btn-open-gm" type="button">🛡️ GM 管理</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- =====================================================
+         畫面 1：選座號大廳 (1 ~ 50 號)
+         ===================================================== -->
+    <section class="screen active" id="screen-seats">
+      <div class="jrpg-box title-hero-banner">
+        <div class="title-hero-copy">
+          <h1 id="banner-heading">勇者打魔王大冒險</h1>
+          <p id="banner-sub"></p>
+        </div>
+        <div class="title-mascot-wrap">
+          <canvas class="pixel-canvas mascot-canvas" id="banner-hero-canvas"></canvas>
+          <canvas class="pixel-canvas mascot-canvas" id="banner-boss-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="seat-toolbar">
+        <div class="seat-range-tabs" id="seat-range-tabs"></div>
+        <button class="px-btn ghost sm" id="btn-refresh-seats" type="button">🔄 重新整理名單</button>
+      </div>
+
+      <div class="seat-grid" id="seat-grid"></div>
+    </section>
+
+    <!-- =====================================================
+         畫面 2：勇者冒險地圖 (主城 + 五大關卡)
+         ===================================================== -->
+    <section class="screen" id="screen-hub">
+      <div class="jrpg-box hub-hero-panel">
+        <div class="hub-avatar-frame">
+          <canvas class="pixel-canvas hub-avatar-canvas" id="hub-hero-canvas"></canvas>
+        </div>
+        <div>
+          <div class="hub-info-top">
+            <span class="seat-num-pill" id="hub-seat-badge">1 號</span>
+            <span class="hub-hero-name" id="hub-hero-name">1 號勇者</span>
+            <span class="lv-badge" id="hub-hero-lv">Lv. 1</span>
+          </div>
+          <div class="stat-chips" id="hub-stat-chips"></div>
+          <div class="bar-wrap">
+            <div class="bar-label">
+              <span id="hub-exp-label">經驗值</span>
+              <span id="hub-exp-num">0 / 20</span>
+            </div>
+            <div class="pixel-bar">
+              <div class="pixel-bar-fill exp" id="hub-exp-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hub-actions">
+          <button class="px-btn gold" id="btn-open-wardrobe" type="button"></button>
+          <button class="px-btn ghost sm" id="btn-logout-seat" type="button"></button>
+        </div>
+      </div>
+
+      <h2 class="section-heading" id="hub-world-heading"></h2>
+      <div class="world-grid" id="world-grid"></div>
+    </section>
+
+    <!-- =====================================================
+         畫面 3：關卡怪物選擇
+         ===================================================== -->
+    <section class="screen" id="screen-stages">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="px-btn ghost" id="btn-stages-back" type="button"></button>
+        <h2 class="section-heading" id="stages-world-title" style="margin:0;"></h2>
+      </div>
+      <div class="stage-list" id="stage-list"></div>
+    </section>
+
+    <!-- =====================================================
+         畫面 4：紙娃娃換裝間 (Paper Doll Dressing Room)
+         ===================================================== -->
+    <section class="screen" id="screen-wardrobe">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="px-btn ghost" id="btn-wardrobe-back" type="button"></button>
+        <h2 class="section-heading" id="wardrobe-heading" style="margin:0;"></h2>
+      </div>
+
+      <div class="wardrobe-layout">
+        <div class="jrpg-box doll-preview-card">
+          <div class="doll-stage">
+            <canvas class="pixel-canvas doll-big-canvas" id="wardrobe-hero-canvas"></canvas>
+          </div>
+          <div id="wardrobe-hero-stats" class="stat-chips" style="justify-content:center;margin-bottom:12px;"></div>
+          <div style="font-size:0.95rem;font-weight:800;margin-bottom:6px;" id="wardrobe-style-label"></div>
+          <div class="appearance-row" id="wardrobe-gender-row"></div>
+          <div class="appearance-row" id="wardrobe-hair-row"></div>
+        </div>
+
+        <div>
+          <div class="slot-tabs" id="wardrobe-slot-tabs"></div>
+          <div class="equip-grid" id="wardrobe-equip-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         畫面 5：日式 RPG 卡牌回合制戰鬥場
+         ===================================================== -->
+    <section class="screen" id="screen-battle">
+      <div class="battle-stage theme-forest" id="battle-stage">
+        <div class="battle-top-row">
+          <div class="battle-stage-title" id="battle-stage-title"></div>
+          <button class="px-btn red sm" id="btn-flee-battle" type="button"></button>
+        </div>
+
+        <div class="combatants-row">
+          <!-- 我方紙娃娃勇者 -->
+          <div class="combatant-box">
+            <div class="intent-bubble" id="hero-status-bubble" style="color:#1b5e20;background:#e6ffed;"></div>
+            <div class="sprite-stage-slot" id="hero-sprite-slot">
+              <canvas class="pixel-canvas battle-sprite-canvas hero-idle" id="battle-hero-canvas"></canvas>
+            </div>
+            <div class="combatant-hud">
+              <div class="hud-name-row">
+                <span id="battle-hero-name">勇者</span>
+                <span class="shield-tag" id="battle-hero-shield" style="display:none;">🛡️ 0</span>
+              </div>
+              <div class="bar-label">
+                <span>HP</span>
+                <span id="battle-hero-hp-text">30 / 30</span>
+              </div>
+              <div class="pixel-bar">
+                <div class="pixel-bar-fill hp" id="battle-hero-hp-bar" style="width:100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 敵方像素怪物／魔王 -->
+          <div class="combatant-box">
+            <div class="intent-bubble" id="enemy-intent-bubble">⚔️ 準備攻擊</div>
+            <div class="sprite-stage-slot" id="enemy-sprite-slot">
+              <canvas class="pixel-canvas battle-sprite-canvas enemy-idle" id="battle-enemy-canvas"></canvas>
+            </div>
+            <div class="combatant-hud">
+              <div class="hud-name-row">
+                <span id="battle-enemy-name">怪物</span>
+              </div>
+              <div class="bar-label">
+                <span>HP</span>
+                <span id="battle-enemy-hp-text">20 / 20</span>
+              </div>
+              <div class="pixel-bar">
+                <div class="pixel-bar-fill enemy" id="battle-enemy-hp-bar" style="width:100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 經典 JRPG 對話視窗 -->
+      <div class="jrpg-box battle-log-box" id="battle-log-box"></div>
+
+      <!-- 玩家手牌區 -->
+      <div class="hand-heading" id="battle-hand-heading"></div>
+      <div class="card-hand" id="battle-card-hand"></div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       彈窗 1：0~9 四位數字密碼鎖 (學生座號登入 & GM 登入共用)
+       ===================================================== -->
+  <div class="modal-backdrop" id="modal-pin">
+    <div class="jrpg-box modal-card">
+      <h3 class="modal-title" id="pin-modal-title">請輸入四位數字密碼</h3>
+      <p style="text-align:center;margin:0 0 8px;color:#d6e4ff;font-size:0.98rem;" id="pin-modal-hint"></p>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-slot"></div>
+        <div class="pin-slot"></div>
+        <div class="pin-slot"></div>
+        <div class="pin-slot"></div>
+      </div>
+      <div class="pin-error" id="pin-error"></div>
+      <div class="numpad-grid" id="pin-numpad"></div>
+      <div style="text-align:center;">
+        <button class="px-btn ghost sm" id="btn-pin-cancel" type="button">取消返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       彈窗 2：四科答題卡關 (出卡觸發)
+       ===================================================== -->
+  <div class="modal-backdrop" id="modal-quiz">
+    <div class="jrpg-box modal-card">
+      <div class="quiz-subject-row">
+        <span class="quiz-subject-pill" id="quiz-subject-pill">📖 國文</span>
+        <button class="px-btn gold sm" id="btn-quiz-speak" type="button">🔊 聽題目</button>
+      </div>
+      <div class="parchment-box quiz-question-box" id="quiz-question-text"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       彈窗 3：戰鬥勝利 / 落敗結算
+       ===================================================== -->
+  <div class="modal-backdrop" id="modal-result">
+    <div class="jrpg-box modal-card" style="text-align:center;">
+      <h3 class="modal-title" id="result-title">🎉 戰鬥勝利！</h3>
+      <div id="result-body" style="margin-bottom:16px;"></div>
+      <div id="result-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       彈窗 4：GM 最高權限管理後台
+       ===================================================== -->
+  <div class="modal-backdrop" id="modal-gm">
+    <div class="jrpg-box modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h3 class="modal-title" style="margin:0;">🛡️ GM 最高管理後台</h3>
+        <button class="px-btn red sm" id="btn-gm-close" type="button">✖ 關閉後台</button>
+      </div>
+
+      <div class="gm-tabs" id="gm-tabs">
+        <button class="px-btn gold sm" data-gmtab="players" type="button">👥 1~50 號座號與密碼</button>
+        <button class="px-btn ghost sm" data-gmtab="questions" type="button">📚 四科題庫管理</button>
+        <button class="px-btn ghost sm" data-gmtab="system" type="button">☁️ Google Sheets 連線與系統</button>
+      </div>
+
+      <!-- GM 分頁 1：座號管理 -->
+      <div class="gm-section active" id="gm-tab-players">
+        <div class="gm-toolbar">
+          <input class="gm-input" id="gm-search-seat" type="text" placeholder="搜尋座號或名字..." style="width:170px;">
+          <input class="gm-input" id="gm-batch-pin" type="text" maxlength="4" placeholder="全班統一4碼" style="width:130px;">
+          <button class="px-btn green sm" id="btn-gm-batch-pin" type="button">🔑 一鍵套用全班 50 號密碼</button>
+          <button class="px-btn red sm" id="btn-gm-reset-all" type="button">🗑️ 重設全班進度</button>
+        </div>
+
+        <!-- 編輯單一座號區塊 -->
+        <div id="gm-edit-seat-box" style="display:none;background:#101c38;border:2px solid var(--gold);border-radius:6px;padding:12px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="gm-edit-seat-heading" style="color:var(--gold);">編輯座號</strong>
+            <button class="px-btn ghost sm" id="btn-gm-edit-cancel" type="button">收合</button>
+          </div>
+          <div class="gm-form-grid">
+            <div class="gm-field">
+              <label>暱稱／姓名</label>
+              <input class="gm-input" id="gm-ed-name" type="text">
+            </div>
+            <div class="gm-field">
+              <label>4 位數密碼 (0~9)</label>
+              <input class="gm-input" id="gm-ed-pin" type="text" maxlength="4">
+            </div>
+            <div class="gm-field">
+              <label>等級 (Lv)</label>
+              <input class="gm-input" id="gm-ed-level" type="number" min="1" max="50">
+            </div>
+            <div class="gm-field">
+              <label>經驗值 (EXP)</label>
+              <input class="gm-input" id="gm-ed-exp" type="number" min="0">
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="px-btn green sm" id="btn-gm-save-seat" type="button">💾 儲存此座號</button>
+            <button class="px-btn gold sm" id="btn-gm-grant-all" type="button">🎁 給此座號全部裝備</button>
+            <button class="px-btn orange sm" id="btn-gm-clear-bosses" type="button">👑 解鎖魔王城</button>
+          </div>
+        </div>
+
+        <div class="gm-table-wrap">
+          <table class="gm-table">
+            <thead>
+              <tr>
+                <th>座號</th>
+                <th>名字</th>
+                <th>密碼</th>
+                <th>等級</th>
+                <th>通關數</th>
+                <th>裝備數</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="gm-players-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GM 分頁 2：題庫管理 -->
+      <div class="gm-section" id="gm-tab-questions">
+        <div class="gm-toolbar">
+          <select class="gm-select" id="gm-q-filter">
+            <option value="all">全部科目</option>
+            <option value="chinese">📖 國文</option>
+            <option value="english">🔤 英文</option>
+            <option value="math">🔢 數學</option>
+            <option value="science">🌿 自然</option>
+          </select>
+          <button class="px-btn green sm" id="btn-gm-save-questions" type="button">💾 儲存全部題庫變更</button>
+          <span id="gm-q-count" style="font-weight:800;color:var(--gold);"></span>
+        </div>
+
+        <div style="background:#101c38;border:2px solid #3c5994;border-radius:6px;padding:12px;margin-bottom:12px;">
+          <div style="font-weight:900;color:var(--gold);margin-bottom:8px;">➕ 新增題目（支援注音格式：字[注音]，例：大[ㄉㄚˋ]象[ㄒㄧㄤˋ]）</div>
+          <div class="gm-form-grid">
+            <div class="gm-field">
+              <label>科目</label>
+              <select class="gm-select" id="gm-new-q-subject">
+                <option value="chinese">📖 國文</option>
+                <option value="english">🔤 英文</option>
+                <option value="math">🔢 數學</option>
+                <option value="science">🌿 自然</option>
+              </select>
+            </div>
+            <div class="gm-field" style="grid-column:span 2;">
+              <label>題目（可直接打國字，或加上 [注音]）</label>
+              <input class="gm-input" id="gm-new-q-text" type="text" placeholder="例：2 ＋ 3 ＝ ？">
+            </div>
+            <div class="gm-field">
+              <label>選項 1</label>
+              <input class="gm-input" id="gm-new-q-opt0" type="text" placeholder="例：4">
+            </div>
+            <div class="gm-field">
+              <label>選項 2</label>
+              <input class="gm-input" id="gm-new-q-opt1" type="text" placeholder="例：5">
+            </div>
+            <div class="gm-field">
+              <label>選項 3</label>
+              <input class="gm-input" id="gm-new-q-opt2" type="text" placeholder="例：6">
+            </div>
+            <div class="gm-field">
+              <label>正確答案</label>
+              <select class="gm-select" id="gm-new-q-ans">
+                <option value="0">選項 1</option>
+                <option value="1">選項 2</option>
+                <option value="2">選項 3</option>
+              </select>
+            </div>
+            <div class="gm-field">
+              <label>英文朗讀單字（選填）</label>
+              <input class="gm-input" id="gm-new-q-en" type="text" placeholder="例：Apple">
+            </div>
+          </div>
+          <button class="px-btn gold sm" id="btn-gm-add-q" type="button">➕ 加入清單（記得按上方儲存）</button>
+        </div>
+
+        <div class="gm-table-wrap">
+          <table class="gm-table">
+            <thead>
+              <tr>
+                <th>科目</th>
+                <th>題目</th>
+                <th>選項（✓ 正解）</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="gm-questions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GM 分頁 3：Google Sheets 連線與系統設定 -->
+      <div class="gm-section" id="gm-tab-system">
+        <div style="background:#101c38;border:2px solid #3c5994;border-radius:6px;padding:14px;margin-bottom:12px;">
+          <h4 style="margin:0 0 8px;color:var(--gold);">☁️ Google Sheets Apps Script 連線設定</h4>
+          <p style="margin:0 0 10px;font-size:0.9rem;color:#cfe0ff;line-height:1.6;">
+            部署 <code>game/google-apps-script/Code.gs</code> 後，把 Web App 網址貼在下方測試速度（實測回應毫秒數）。正式發給全班用時，把同一個網址貼進 <code>game/js/config.js</code> 並推送 GitHub，所有裝置就會自動連線。
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input class="gm-input" id="gm-script-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:240px;">
+            <button class="px-btn green sm" id="btn-gm-test-sheet" type="button">🔗 測試並連線</button>
+            <button class="px-btn ghost sm" id="btn-gm-clear-sheet" type="button">切回本機試玩</button>
+          </div>
+          <div id="gm-sheet-status" style="font-weight:800;font-size:0.95rem;color:#ffe066;"></div>
+        </div>
+
+        <div style="background:#101c38;border:2px solid #3c5994;border-radius:6px;padding:14px;">
+          <h4 style="margin:0 0 10px;color:var(--gold);">⚙️ 全域遊戲設定</h4>
+          <div class="gm-form-grid">
+            <div class="gm-field">
+              <label>變更 GM 最高密碼 (4 位數字)</label>
+              <input class="gm-input" id="gm-cfg-pin" type="text" maxlength="4" placeholder="9999">
+            </div>
+            <div class="gm-field">
+              <label>測試便利開關</label>
+              <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;font-size:0.98rem;">
+                <input id="gm-cfg-unlock-all" type="checkbox" style="width:20px;height:20px;">
+                直接解鎖魔王城堡（方便 Beta 測試）
+              </label>
+            </div>
+          </div>
+          <button class="px-btn gold sm" id="btn-gm-save-config" type="button">💾 儲存系統設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 載入模組腳本 -->
+  <script src="js/config.js"></script>
+  <script src="js/zhuyin.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/pixel-art.js"></script>
+  <script src="js/game-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

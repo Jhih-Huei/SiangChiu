@@ -27,6 +27,8 @@
   <div class="card">
     <input type="text" id="text" placeholder="貼上網址，例如 https://example.com" value="https://github.com">
     <div class="quick">
+      <button onclick="setText(new URL('./', location.href).href)">🏠 主頁網址</button>
+      <button onclick="setText(new URL('./game/', location.href).href)">⚔️ 遊戲網址</button>
       <button onclick="paste()">📋 貼上網址</button>
       <button onclick="setText('')">🧹 清除</button>
     </div>
