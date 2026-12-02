@@ -501,9 +501,9 @@
         </button>
       `;
 
-      Art.drawMonster(card.querySelector(".stage-monster-canvas"), st.monsterId);
+      Art.drawMonster(card.querySelector(".stage-monster-canvas"), st.spriteUrl || st.monsterId, st.monsterId);
       if (rewardItem) {
-        Art.drawItemIcon(card.querySelector(".reward-icon-canvas"), rewardItem.id);
+        Art.drawItemIcon(card.querySelector(".reward-icon-canvas"), rewardItem.iconUrl || rewardItem.id, rewardItem.id);
       }
 
       card.querySelector("button").addEventListener("click", () => {
@@ -625,7 +625,7 @@
         <div style="font-size:0.82rem;color:#6b5f4d;">${isEquipped ? "✅ 穿戴中" : (isOwned ? zy(item.descZy) : "")}</div>
       `;
 
-      Art.drawItemIcon(card.querySelector("canvas"), item.id);
+      Art.drawItemIcon(card.querySelector("canvas"), item.iconUrl || item.id, item.id);
 
       card.addEventListener("click", () => {
         if (!isOwned) {
@@ -673,7 +673,7 @@
     $("battle-enemy-name").innerHTML = zy(stage.nameZy);
 
     Art.drawHero($("battle-hero-canvas"), State.player.appearance, State.player.equipment);
-    Art.drawMonster($("battle-enemy-canvas"), stage.monsterId);
+    Art.drawMonster($("battle-enemy-canvas"), stage.spriteUrl || stage.monsterId, stage.monsterId);
 
     Audio.playBgm(stage.isBoss ? "boss" : "battle");
 
@@ -777,7 +777,7 @@
         <div class="card-power-pill">${powerText}</div>
         <div class="card-desc">${zy(card.descZy)}</div>
       `;
-      Art.drawCardArt(btn.querySelector("canvas"), card.art);
+      Art.drawCardArt(btn.querySelector("canvas"), card.artUrl || card.art, card.art);
 
       btn.addEventListener("click", () => {
         if (b.busy) return;
@@ -814,7 +814,10 @@
     const subjInfo = Data.SUBJECT_LABELS[q.subject] || Data.SUBJECT_LABELS.chinese;
 
     $("quiz-subject-pill").innerHTML = `${subjInfo.icon} ${zy(subjInfo.nameZy)} ｜ ${zy(card.nameZy)}`;
-    $("quiz-question-text").innerHTML = zy(q.qZy);
+    const qImgHtml = q.qImageUrl
+      ? `<div style="margin-bottom:10px;"><img src="${escapeHtml(q.qImageUrl)}" alt="題目圖片" style="max-height:130px;max-width:100%;border:3px solid #131120;border-radius:6px;image-rendering:pixelated;"></div>`
+      : "";
+    $("quiz-question-text").innerHTML = qImgHtml + zy(q.qZy);
     $("quiz-feedback").textContent = "";
 
     const speakBtn = $("btn-quiz-speak");
@@ -1050,7 +1053,7 @@
           <canvas class="pixel-canvas" style="width:52px;height:52px;"></canvas>
           <div style="font-weight:900;">${zy(item.nameZy)}</div>
         `;
-        Art.drawItemIcon(box.querySelector("canvas"), item.id);
+        Art.drawItemIcon(box.querySelector("canvas"), item.iconUrl || item.id, item.id);
         wrap.appendChild(box);
       });
     }

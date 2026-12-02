@@ -759,6 +759,117 @@
     mixed:   { nameZy: "四[ㄙˋ]科[ㄎㄜ]綜[ㄗㄨㄥˋ]合[ㄏㄜˊ]", icon: "👑" }
   };
 
+  const DEFAULT_NONE_SLOTS = EQUIPMENT.filter((e) => e.id === "none");
+
+  /**
+   * 將 Google Sheets 回傳的 Worlds / Monsters / Equipment / Cards 覆寫進遊戲資料
+   * 若某張分頁尚未填資料，會自動保留內建預設值
+   */
+  function applyRemoteCatalog(catalog) {
+    if (!catalog || typeof catalog !== "object") return;
+
+    if (Array.isArray(catalog.equipment) && catalog.equipment.length) {
+      const nextEq = [];
+      const seenNoneSlots = new Set();
+      catalog.equipment.forEach((it) => {
+        if (!it || !it.id || !it.slot) return;
+        if (it.id === "none") seenNoneSlots.add(it.slot);
+        nextEq.push({
+          id: String(it.id),
+          slot: String(it.slot),
+          nameZy: String(it.nameZy || it.id),
+          atk: Number(it.atk) || 0,
+          def: Number(it.def) || 0,
+          hp: Number(it.hp) || 0,
+          bonusCard: it.bonusCard ? String(it.bonusCard) : undefined,
+          starter: !!it.starter,
+          descZy: String(it.descZy || ""),
+          iconUrl: it.iconUrl ? String(it.iconUrl) : "",
+          dollLayerUrl: it.dollLayerUrl ? String(it.dollLayerUrl) : ""
+        });
+      });
+      DEFAULT_NONE_SLOTS.forEach((n) => {
+        if (!seenNoneSlots.has(n.slot)) nextEq.push({ ...n });
+      });
+      if (nextEq.length) {
+        EQUIPMENT.length = 0;
+        nextEq.forEach((x) => EQUIPMENT.push(x));
+      }
+    }
+
+    if (Array.isArray(catalog.cards) && catalog.cards.length) {
+      const nextCards = catalog.cards
+        .filter((c) => c && c.id)
+        .map((c) => ({
+          id: String(c.id),
+          nameZy: String(c.nameZy || c.id),
+          type: String(c.type || "attack"),
+          art: String(c.art || "slash"),
+          artUrl: c.artUrl ? String(c.artUrl) : "",
+          sfx: String(c.sfx || "slash"),
+          color: String(c.color || "red"),
+          basePower: Number(c.basePower) || 0,
+          atkScale: Number(c.atkScale) || 1,
+          baseShield: Number(c.baseShield) || 0,
+          defScale: Number(c.defScale) || 1,
+          chipDamage: Number(c.chipDamage) || 0,
+          baseHeal: Number(c.baseHeal) || 0,
+          hpScale: Number(c.hpScale) || 0.2,
+          descZy: String(c.descZy || "")
+        }));
+      if (nextCards.length) {
+        CARDS.length = 0;
+        nextCards.forEach((x) => CARDS.push(x));
+      }
+    }
+
+    if (Array.isArray(catalog.worlds) && catalog.worlds.length && Array.isArray(catalog.monsters) && catalog.monsters.length) {
+      const worldMap = new Map();
+      const nextWorlds = catalog.worlds
+        .filter((w) => w && w.id)
+        .map((w) => {
+          const obj = {
+            id: String(w.id),
+            subject: String(w.subject || "chinese"),
+            icon: String(w.icon || "🗺️"),
+            theme: String(w.theme || "forest"),
+            nameZy: String(w.nameZy || w.id),
+            subtitleZy: String(w.subtitleZy || ""),
+            requiresBosses: Array.isArray(w.requiresBosses) && w.requiresBosses.length ? w.requiresBosses : undefined,
+            stages: []
+          };
+          worldMap.set(obj.id, obj);
+          return obj;
+        });
+
+      catalog.monsters
+        .filter((m) => m && m.id && worldMap.has(String(m.worldId)))
+        .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+        .forEach((m) => {
+          worldMap.get(String(m.worldId)).stages.push({
+            id: String(m.id),
+            isBoss: !!m.isBoss,
+            isFinalBoss: !!m.isFinalBoss,
+            nameZy: String(m.nameZy || m.id),
+            monsterId: String(m.monsterId || m.id),
+            spriteUrl: m.spriteUrl ? String(m.spriteUrl) : "",
+            hp: Math.max(1, Number(m.hp) || 20),
+            atk: Math.max(1, Number(m.atk) || 4),
+            exp: Math.max(1, Number(m.exp) || 15),
+            dropItem: m.dropItem ? String(m.dropItem) : undefined,
+            extraDrops: Array.isArray(m.extraDrops) && m.extraDrops.length ? m.extraDrops : undefined,
+            introZy: String(m.introZy || "")
+          });
+        });
+
+      const validWorlds = nextWorlds.filter((w) => w.stages.length > 0);
+      if (validWorlds.length) {
+        WORLDS.length = 0;
+        validWorlds.forEach((w) => WORLDS.push(w));
+      }
+    }
+  }
+
   window.GameData = {
     EQUIPMENT,
     CARDS,
@@ -772,6 +883,7 @@
     expForNextLevel,
     calcHeroStats,
     getHeroDeck,
-    createDefaultPlayer
+    createDefaultPlayer,
+    applyRemoteCatalog
   };
 })();

@@ -372,21 +372,131 @@
     }
   }
 
+  // 外部圖片快取（支援 Google Sheets 填入自訂 PNG 網址或相對 assets/ 路徑）
+  const IMAGE_CACHE = new Map();
+
+  function isImageUrl(src) {
+    if (!src || typeof src !== "string") return false;
+    const s = src.trim();
+    return /^(https?:\/\/|data:image\/|assets\/|\.\/|\.\.\/)/i.test(s) || /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(s);
+  }
+
+  function stripPixelPrefix(src) {
+    if (!src || typeof src !== "string") return "";
+    return src.trim().replace(/^pixel:/i, "");
+  }
+
+  function getCachedImage(url, onLoad) {
+    const key = url.trim();
+    let entry = IMAGE_CACHE.get(key);
+    if (!entry) {
+      entry = { img: new Image(), loaded: false, error: false, callbacks: [] };
+      entry.img.crossOrigin = "anonymous";
+      entry.img.onload = () => {
+        entry.loaded = true;
+        entry.callbacks.forEach((fn) => fn(entry.img));
+        entry.callbacks = [];
+      };
+      entry.img.onerror = () => {
+        entry.error = true;
+        entry.callbacks = [];
+      };
+      entry.img.src = key;
+      IMAGE_CACHE.set(key, entry);
+    }
+    if (entry.loaded) return entry.img;
+    if (!entry.error && typeof onLoad === "function") {
+      entry.callbacks.push(onLoad);
+    }
+    return null;
+  }
+
   function drawHero(canvas, appearance, equipment) {
-    const ctx = setupCanvas(canvas, 24, 24);
     const eq = equipment || {};
-    drawCapeLayer(ctx, eq.cape);
-    drawHeroBase(ctx, appearance);
-    drawArmorLayer(ctx, eq.armor);
-    drawHelmetLayer(ctx, eq.helmet);
-    drawShieldLayer(ctx, eq.shield);
-    drawWeaponLayer(ctx, eq.weapon);
+    const slots = [
+      { key: "cape", drawBuiltin: drawCapeLayer },
+      { key: "__body__", drawBuiltin: null },
+      { key: "armor", drawBuiltin: drawArmorLayer },
+      { key: "helmet", drawBuiltin: drawHelmetLayer },
+      { key: "shield", drawBuiltin: drawShieldLayer },
+      { key: "weapon", drawBuiltin: drawWeaponLayer }
+    ];
+
+    // 查詢是否有任何已穿戴部位在 Google Sheets 指定了自訂紙娃娃圖層網址
+    const customUrls = {};
+    let hasCustomLayer = false;
+    if (window.GameData && typeof window.GameData.getItemById === "function") {
+      ["cape", "armor", "helmet", "shield", "weapon"].forEach((slot) => {
+        const itemId = eq[slot];
+        if (!itemId || itemId === "none") return;
+        const item = window.GameData.getItemById(itemId, slot);
+        if (item && isImageUrl(item.dollLayerUrl)) {
+          customUrls[slot] = item.dollLayerUrl;
+          hasCustomLayer = true;
+        }
+      });
+    }
+
+    if (!hasCustomLayer) {
+      const ctx = setupCanvas(canvas, 24, 24);
+      drawCapeLayer(ctx, eq.cape);
+      drawHeroBase(ctx, appearance);
+      drawArmorLayer(ctx, eq.armor);
+      drawHelmetLayer(ctx, eq.helmet);
+      drawShieldLayer(ctx, eq.shield);
+      drawWeaponLayer(ctx, eq.weapon);
+      return;
+    }
+
+    // 96x96 畫布：將 24x24 內建層（4倍縮放）與外部自訂透明 PNG 精準疊合
+    const ctx = setupCanvas(canvas, 96, 96);
+    const tmp = document.createElement("canvas");
+    tmp.width = 24;
+    tmp.height = 24;
+    const tctx = tmp.getContext("2d");
+    tctx.imageSmoothingEnabled = false;
+
+    const redraw = () => drawHero(canvas, appearance, equipment);
+
+    slots.forEach((s) => {
+      if (s.key === "__body__") {
+        tctx.clearRect(0, 0, 24, 24);
+        drawHeroBase(tctx, appearance);
+        ctx.drawImage(tmp, 0, 0, 96, 96);
+        return;
+      }
+      const url = customUrls[s.key];
+      if (url) {
+        const img = getCachedImage(url, redraw);
+        if (img) {
+          ctx.drawImage(img, 0, 0, 96, 96);
+          return;
+        }
+      }
+      // 尚未載入完成或無自訂網址時，使用內建像素層（零閃爍）
+      tctx.clearRect(0, 0, 24, 24);
+      s.drawBuiltin(tctx, eq[s.key]);
+      ctx.drawImage(tmp, 0, 0, 96, 96);
+    });
   }
 
   // ------------------------------------------------------------
   // 2. 裝備小圖示 (16x16)
   // ------------------------------------------------------------
-  function drawItemIcon(canvas, itemId) {
+  function drawItemIcon(canvas, itemIdOrUrl, fallbackId) {
+    if (isImageUrl(itemIdOrUrl)) {
+      const img = getCachedImage(itemIdOrUrl, () => drawItemIcon(canvas, itemIdOrUrl, fallbackId));
+      if (img) {
+        const ctxImg = setupCanvas(canvas, 64, 64);
+        ctxImg.drawImage(img, 0, 0, 64, 64);
+        return;
+      }
+      if (!fallbackId) {
+        setupCanvas(canvas, 64, 64);
+        return;
+      }
+    }
+    const itemId = stripPixelPrefix(isImageUrl(itemIdOrUrl) ? fallbackId : itemIdOrUrl);
     const ctx = setupCanvas(canvas, 16, 16);
     const icons = {
       wood_sword: {
@@ -769,7 +879,20 @@
   // ------------------------------------------------------------
   // 3. 卡牌插畫圖示 (16x16)
   // ------------------------------------------------------------
-  function drawCardArt(canvas, artId) {
+  function drawCardArt(canvas, artIdOrUrl, fallbackId) {
+    if (isImageUrl(artIdOrUrl)) {
+      const img = getCachedImage(artIdOrUrl, () => drawCardArt(canvas, artIdOrUrl, fallbackId));
+      if (img) {
+        const ctxImg = setupCanvas(canvas, 64, 64);
+        ctxImg.drawImage(img, 0, 0, 64, 64);
+        return;
+      }
+      if (!fallbackId) {
+        setupCanvas(canvas, 64, 64);
+        return;
+      }
+    }
+    const artId = stripPixelPrefix(isImageUrl(artIdOrUrl) ? fallbackId : artIdOrUrl);
     const ctx = setupCanvas(canvas, 16, 16);
     const arts = {
       slash: {
@@ -886,7 +1009,20 @@
   // ------------------------------------------------------------
   // 4. 怪物與大魔王像素圖鑑 (24x24)
   // ------------------------------------------------------------
-  function drawMonster(canvas, monsterId) {
+  function drawMonster(canvas, monsterIdOrUrl, fallbackId) {
+    if (isImageUrl(monsterIdOrUrl)) {
+      const img = getCachedImage(monsterIdOrUrl, () => drawMonster(canvas, monsterIdOrUrl, fallbackId));
+      if (img) {
+        const ctxImg = setupCanvas(canvas, 96, 96);
+        ctxImg.drawImage(img, 0, 0, 96, 96);
+        return;
+      }
+      if (!fallbackId) {
+        setupCanvas(canvas, 96, 96);
+        return;
+      }
+    }
+    const monsterId = stripPixelPrefix(isImageUrl(monsterIdOrUrl) ? fallbackId : monsterIdOrUrl);
     const ctx = setupCanvas(canvas, 24, 24);
     const o = OUTLINE;
 
