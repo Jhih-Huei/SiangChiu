@@ -475,29 +475,49 @@
       <span class="stat-chip">🏆 ${zy("勝[ㄕㄥˋ]利[ㄌㄧˋ]")} ${p.wins || 0}</span>
     `;
 
-    // 渲染五大世界地圖卡片
+    // 渲染互動式冒險世界地圖地標節點
+    const WORLD_MAP_COORDS = {
+      english: { x: 23, y: 36 },
+      chinese: { x: 23, y: 76 },
+      math:    { x: 77, y: 37 },
+      science: { x: 77, y: 76 },
+      castle:  { x: 50, y: 58 }
+    };
+    const FALLBACK_COORDS = [
+      { x: 23, y: 76 },
+      { x: 23, y: 36 },
+      { x: 77, y: 37 },
+      { x: 77, y: 76 },
+      { x: 50, y: 58 }
+    ];
+
     const grid = $("world-grid");
     grid.innerHTML = "";
     const cleared = new Set(p.clearedStages || []);
 
-    Data.WORLDS.forEach((world) => {
+    Data.WORLDS.forEach((world, idx) => {
       const doneCount = world.stages.filter((st) => cleared.has(st.id)).length;
+      const isAllCleared = world.stages.length > 0 && doneCount === world.stages.length;
       const locked = !State.config.unlockAll &&
         !p.isSuperAccount &&
         world.requiresBosses &&
         !world.requiresBosses.every((bossId) => cleared.has(bossId));
 
-      const card = document.createElement("div");
-      card.className = `world-card theme-${world.theme}` + (locked ? " locked" : "");
-      card.innerHTML = `
-        <div class="world-card-top">
-          <span class="world-icon">${world.icon}</span>
-          <span class="world-stars">${locked ? "🔒 " + zy("未[ㄨㄟˋ]開[ㄎㄞ]啟[ㄑㄧˇ]") : `⭐ ${doneCount} / ${world.stages.length}`}</span>
-        </div>
-        <div class="world-name">${zy(world.nameZy)}</div>
+      const pos = WORLD_MAP_COORDS[world.id] || WORLD_MAP_COORDS[world.theme] || FALLBACK_COORDS[idx % FALLBACK_COORDS.length];
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = `map-node theme-${world.theme}` + (locked ? " locked" : "") + (isAllCleared ? " cleared" : "");
+      node.style.left = `${pos.x}%`;
+      node.style.top = `${pos.y}%`;
+      node.innerHTML = `
+        <span class="map-pin-medallion" style="animation-delay:${(idx * 0.28).toFixed(2)}s;">${locked ? "🔒" : world.icon}</span>
+        <span class="map-node-label">
+          <span class="map-node-title">${zy(world.nameZy)}</span>
+          <span class="map-node-stars">${locked ? zy("未[ㄨㄟˋ]開[ㄎㄞ]啟[ㄑㄧˇ]") : (isAllCleared ? "✅" : `⭐ ${doneCount}/${world.stages.length}`)}</span>
+        </span>
       `;
 
-      card.addEventListener("click", () => {
+      node.addEventListener("click", () => {
         if (locked) {
           Audio.playSfx("pinErr");
           showToast("打敗四個關卡頭目就能開啟魔王城堡！");
@@ -506,7 +526,7 @@
         Audio.playSfx("click");
         openStagesScreen(world.id);
       });
-      grid.appendChild(card);
+      grid.appendChild(node);
     });
   }
 

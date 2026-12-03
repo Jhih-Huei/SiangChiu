@@ -580,75 +580,153 @@ canvas.pixel-canvas {
   gap: 8px;
 }
 
-.world-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
+.world-map-frame {
+  padding: 8px;
 }
 
-.world-card {
+.world-map-board {
   position: relative;
-  border: 4px solid var(--pixel-outline);
-  border-radius: 8px;
-  padding: 18px 16px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--pixel-outline);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #143a76;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.world-map-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  user-select: none;
+}
+
+.world-map-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  padding: 6px;
   cursor: pointer;
-  color: #fff;
-  box-shadow:
-    inset 0 4px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -5px 0 rgba(0, 0, 0, 0.35),
-    0 6px 0 var(--pixel-outline);
-  transition: transform 0.1s ease;
+  touch-action: manipulation;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  font-family: var(--font-main);
+  transition: transform 0.14s ease, filter 0.14s ease;
+  z-index: 2;
 }
 
-.world-card:hover:not(.locked) {
-  transform: translateY(-4px);
+.map-node:hover:not(.locked) {
+  transform: translate(-50%, -56%) scale(1.06);
+  z-index: 6;
 }
 
-.world-card:active:not(.locked) {
-  transform: translateY(2px);
+.map-node:active:not(.locked) {
+  transform: translate(-50%, -48%) scale(0.96);
 }
 
-.world-card.theme-forest  { background: linear-gradient(160deg, #257a49 0%, #174c2f 100%); }
-.world-card.theme-meadow  { background: linear-gradient(160deg, #2a7fb8 0%, #184e75 100%); }
-.world-card.theme-volcano { background: linear-gradient(160deg, #c94624 0%, #7a2110 100%); }
-.world-card.theme-coast   { background: linear-gradient(160deg, #1b8c8c 0%, #124f59 100%); }
-.world-card.theme-castle  { background: linear-gradient(160deg, #52296e 0%, #2a143b 100%); border-color: var(--gold); }
-
-.world-card.locked {
-  filter: grayscale(0.65);
-  opacity: 0.78;
+.map-node.locked {
   cursor: not-allowed;
+  filter: grayscale(0.55) brightness(0.84);
 }
 
-.world-card-top {
+.map-pin-medallion {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow:
+    0 0 0 3px var(--pixel-outline),
+    inset 0 3px 0 rgba(255, 255, 255, 0.32),
+    0 5px 10px rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.world-icon {
-  font-size: 2.2rem;
+  justify-content: center;
+  font-size: 1.4rem;
   line-height: 1;
+  animation: mapPinBob 2.2s ease-in-out infinite;
 }
 
-.world-stars {
-  background: rgba(0, 0, 0, 0.35);
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  border-radius: 4px;
-  padding: 3px 9px;
-  font-weight: 800;
-  font-size: 0.92rem;
-  color: var(--gold);
+.map-node.theme-forest  .map-pin-medallion { background: linear-gradient(160deg, #2ca15c 0%, #175c34 100%); }
+.map-node.theme-meadow  .map-pin-medallion { background: linear-gradient(160deg, #3598db 0%, #1a5a8a 100%); }
+.map-node.theme-volcano .map-pin-medallion { background: linear-gradient(160deg, #e05226 0%, #8a2410 100%); }
+.map-node.theme-coast   .map-pin-medallion { background: linear-gradient(160deg, #22abab 0%, #125c66 100%); }
+.map-node.theme-castle  .map-pin-medallion { background: linear-gradient(160deg, #7e3bb0 0%, #3d185c 100%); }
+
+.map-node:hover:not(.locked) .map-pin-medallion {
+  border-color: #fff3b0;
+  box-shadow:
+    0 0 0 3px var(--pixel-outline),
+    0 0 16px rgba(245, 197, 66, 0.85),
+    0 6px 12px rgba(0, 0, 0, 0.5);
 }
 
-.world-name {
-  font-size: 1.45rem;
+.map-node.locked .map-pin-medallion {
+  animation: none;
+  border-color: #9aa3b8;
+}
+
+.map-node-label {
+  background: rgba(16, 26, 52, 0.92);
+  color: #fffdf5;
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 2px var(--pixel-outline),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.map-node:hover:not(.locked) .map-node-label {
+  background: #223b75;
+  border-color: #fff3b0;
+  box-shadow:
+    0 0 0 2px var(--pixel-outline),
+    0 0 14px rgba(245, 197, 66, 0.65);
+}
+
+.map-node.cleared .map-node-label {
+  border-color: #69db7c;
+}
+
+.map-node-title {
+  font-size: 1.05rem;
   font-weight: 900;
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  text-shadow: 1px 1px 0 var(--pixel-outline);
+}
+
+.map-node-stars {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--gold);
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.map-node.cleared .map-node-stars {
+  background: var(--emerald-dark);
+  color: #d8ffe7;
 }
 
 /* ============================================================
@@ -1618,6 +1696,11 @@ canvas.pixel-canvas {
   100% { transform: scale(1); }
 }
 
+@keyframes mapPinBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 /* ============================================================
    平板 (iPad) 與手機響應式調整
    ============================================================ */
@@ -1634,6 +1717,25 @@ canvas.pixel-canvas {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
+  }
+  .world-map-frame {
+    padding: 4px;
+  }
+  .map-pin-medallion {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+  .map-node-label {
+    padding: 3px 7px;
+    gap: 4px;
+  }
+  .map-node-title {
+    font-size: 0.86rem;
+  }
+  .map-node-stars {
+    font-size: 0.7rem;
+    padding: 1px 4px;
   }
   .wardrobe-layout {
     grid-template-columns: 1fr;
@@ -1665,6 +1767,31 @@ canvas.pixel-canvas {
   .sprite-stage-slot {
     width: 112px;
     height: 112px;
+  }
+}
+
+@media (max-width: 520px) {
+  .map-node {
+    gap: 3px;
+    padding: 2px;
+  }
+  .map-pin-medallion {
+    width: 26px;
+    height: 26px;
+    font-size: 0.9rem;
+    border-width: 2px;
+  }
+  .map-node-label {
+    padding: 2px 5px;
+    gap: 3px;
+    border-radius: 6px;
+  }
+  .map-node-title {
+    font-size: 0.72rem;
+  }
+  .map-node-stars {
+    font-size: 0.62rem;
+    padding: 1px 3px;
   }
 }
 
