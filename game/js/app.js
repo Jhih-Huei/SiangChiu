@@ -660,19 +660,20 @@
       tabWrap.appendChild(btn);
     });
 
-    // 該部位裝備清單
+    // 該部位已擁有的裝備清單（未取得的裝備不顯示）
     const grid = $("wardrobe-equip-grid");
     grid.innerHTML = "";
     const owned = new Set(p.ownedItems || []);
-    const items = Data.EQUIPMENT.filter((e) => e.slot === State.wardrobeSlot);
+    const items = Data.EQUIPMENT.filter(
+      (e) => e.slot === State.wardrobeSlot && (e.starter || e.id === "none" || owned.has(e.id))
+    );
 
     items.forEach((item) => {
-      const isOwned = item.starter || item.id === "none" || owned.has(item.id);
       const isEquipped = (p.equipment[item.slot] || "none") === item.id;
 
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "equip-card" + (isEquipped ? " equipped" : "") + (!isOwned ? " locked" : "");
+      card.className = "equip-card" + (isEquipped ? " equipped" : "");
 
       const statParts = [];
       if (item.atk) statParts.push(`⚔️+${item.atk}`);
@@ -683,18 +684,13 @@
       card.innerHTML = `
         <canvas class="pixel-canvas equip-icon-canvas"></canvas>
         <div class="equip-name">${zy(item.nameZy)}</div>
-        <div class="equip-stats">${isOwned ? statStr : "🔒 打怪獲得"}</div>
+        <div class="equip-stats">${statStr}</div>
         ${isEquipped ? `<div style="font-size:0.82rem;color:#2b8a3e;font-weight:800;">✅ 穿戴中</div>` : ""}
       `;
 
       Art.drawItemIcon(card.querySelector("canvas"), item.iconUrl || item.id, item.id);
 
       card.addEventListener("click", () => {
-        if (!isOwned) {
-          Audio.playSfx("pinErr");
-          showToast("打敗關卡怪物就能獲得這件裝備喔！");
-          return;
-        }
         Audio.playSfx("equip");
         p.equipment[item.slot] = item.id;
         renderWardrobe();
