@@ -744,6 +744,9 @@
   }
 
   function calcHeroStats(player) {
+    if (player && player.isSuperAccount) {
+      return { maxHp: 999, atk: 999, def: 999 };
+    }
     const lv = Math.max(1, Number(player.level) || 1);
     let maxHp = 28 + (lv - 1) * 6;
     let atk = 5 + (lv - 1) * 2;
@@ -821,6 +824,36 @@
       disabledSkills: [],
       clearedStages: [],
       wins: 0,
+      updatedAt: ""
+    };
+  }
+
+  function createSuperAccount() {
+    const allOwned = EQUIPMENT.filter((e) => e.id !== "none").map((e) => e.id);
+    const allSkills = getSkills().map((sk) => sk.id);
+    return {
+      seatId: 0,
+      isSuperAccount: true,
+      name: "Super Account",
+      pin: "0000",
+      level: 50,
+      exp: 0,
+      appearance: {
+        hairStyle: "short",
+        hairColor: "gold"
+      },
+      equipment: {
+        weapon: "star_blade",
+        shield: "rainbow_shield",
+        armor: "dragon_armor",
+        helmet: "gold_crown",
+        cape: "gold_wings"
+      },
+      ownedItems: allOwned,
+      learnedSkills: allSkills,
+      disabledSkills: [],
+      clearedStages: [],
+      wins: 99,
       updatedAt: ""
     };
   }
@@ -991,6 +1024,7 @@
     calcHeroStats,
     getHeroDeck,
     createDefaultPlayer,
+    createSuperAccount,
     applyRemoteCatalog
   };
 })();

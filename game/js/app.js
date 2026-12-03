@@ -437,7 +437,7 @@
   }
 
   async function syncCurrentPlayer(quiet) {
-    if (!State.player || !State.currentSeatId) return;
+    if (!State.player || State.player.isSuperAccount || !State.currentSeatId) return;
     try {
       const res = await Storage.savePlayer(State.currentSeatId, State.currentPin, State.player);
       if (Storage.isCloudMode()) {
@@ -461,12 +461,12 @@
     const needExp = Data.expForNextLevel(p.level);
 
     Art.drawHero($("hub-hero-canvas"), p.appearance, p.equipment);
-    $("hub-seat-badge").textContent = `${p.seatId} 號`;
+    $("hub-seat-badge").textContent = p.isSuperAccount ? "👑 SUPER" : `${p.seatId} 號`;
     $("hub-hero-name").textContent = p.name;
     $("hub-hero-lv").textContent = `Lv. ${p.level}`;
     $("hub-exp-label").innerHTML = zy("經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]");
-    $("hub-exp-num").textContent = `${p.exp} / ${needExp}`;
-    $("hub-exp-fill").style.width = `${Math.min(100, Math.round((p.exp / needExp) * 100))}%`;
+    $("hub-exp-num").textContent = p.isSuperAccount ? "MAX" : `${p.exp} / ${needExp}`;
+    $("hub-exp-fill").style.width = p.isSuperAccount ? "100%" : `${Math.min(100, Math.round((p.exp / needExp) * 100))}%`;
 
     $("hub-stat-chips").innerHTML = `
       <span class="stat-chip">❤️ ${zy("血[ㄒㄩㄝˇ]量[ㄌㄧㄤˋ]")} ${stats.maxHp}</span>
@@ -483,6 +483,7 @@
     Data.WORLDS.forEach((world) => {
       const doneCount = world.stages.filter((st) => cleared.has(st.id)).length;
       const locked = !State.config.unlockAll &&
+        !p.isSuperAccount &&
         world.requiresBosses &&
         !world.requiresBosses.every((bossId) => cleared.has(bossId));
 
@@ -1369,16 +1370,31 @@
   // 彈窗 4：GM 最高權限管理後台
   // ============================================================
   function initGmEvents() {
+    $("btn-gm-super-account").addEventListener("click", () => {
+      Audio.playSfx("levelup");
+      State.currentSeatId = 0;
+      State.currentPin = null;
+      State.player = Data.createSuperAccount();
+      State.questions = State.gmQuestions && State.gmQuestions.length ? State.gmQuestions : Data.DEFAULT_QUESTIONS;
+      closeModal("modal-gm");
+      Audio.playBgm("town");
+      renderHubScreen();
+      showScreen("screen-hub");
+      showToast("👑 已進入 Super Account（全裝備・全技能・最高數值）！");
+    });
+
     $("btn-gm-close").addEventListener("click", () => {
       Audio.playSfx("click");
       closeModal("modal-gm");
       if ($("screen-seats").classList.contains("active")) {
         loadSeatsScreen();
       } else if (State.player) {
-        const latest = State.gmPlayers.find((x) => Number(x.seatId) === Number(State.player.seatId));
-        if (latest) {
-          State.player = JSON.parse(JSON.stringify(latest));
-          State.currentPin = latest.pin;
+        if (!State.player.isSuperAccount) {
+          const latest = State.gmPlayers.find((x) => Number(x.seatId) === Number(State.player.seatId));
+          if (latest) {
+            State.player = JSON.parse(JSON.stringify(latest));
+            State.currentPin = latest.pin;
+          }
         }
         if ($("screen-wardrobe").classList.contains("active")) {
           renderWardrobe();
