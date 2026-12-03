@@ -139,6 +139,10 @@
       State.player = null;
       State.currentSeatId = null;
       State.currentPin = null;
+      State.battle = null;
+      closeModal("modal-pin");
+      closeModal("modal-quiz");
+      closeModal("modal-result");
       Audio.playBgm("town");
       loadSeatsScreen();
       showScreen("screen-seats");
