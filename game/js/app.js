@@ -65,6 +65,11 @@
     document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
     const target = $(screenId);
     if (target) target.classList.add("active");
+    const isSeatScreen = screenId === "screen-seats";
+    const homeBtn = $("btn-home-portal");
+    const logoutBtn = $("btn-logout-seat");
+    if (homeBtn) homeBtn.style.display = isSeatScreen ? "" : "none";
+    if (logoutBtn) logoutBtn.style.display = isSeatScreen ? "none" : "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
