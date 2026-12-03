@@ -5,7 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>小一勇者卡牌大冒險｜像素風學習 RPG</title>
   <meta name="description" content="給國小一年級的日式 RPG 像素風卡牌回合制學習遊戲，結合國文、英文、數學、自然四大關卡、紙娃娃換裝系統與 50 座號雲端存檔。">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- 樣式：依畫面拆分 (css/) -->
+  <link rel="stylesheet" href="css/01-base.css">
+  <link rel="stylesheet" href="css/02-zhuyin.css">
+  <link rel="stylesheet" href="css/03-ui.css">
+  <link rel="stylesheet" href="css/04-nav.css">
+  <link rel="stylesheet" href="css/05-seats.css">
+  <link rel="stylesheet" href="css/06-hub.css">
+  <link rel="stylesheet" href="css/07-stages.css">
+  <link rel="stylesheet" href="css/08-wardrobe.css">
+  <link rel="stylesheet" href="css/09-battle.css">
+  <link rel="stylesheet" href="css/10-modals.css">
+  <link rel="stylesheet" href="css/11-gm.css">
+  <link rel="stylesheet" href="css/12-animations.css">
+  <link rel="stylesheet" href="css/13-responsive.css">
 </head>
 <body>
   <!-- 頂部工具列 -->
@@ -415,12 +428,55 @@
   <div class="toast" id="toast"></div>
 
   <!-- 載入模組腳本 -->
-  <script src="js/config.js"></script>
-  <script src="js/zhuyin.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/pixel-art.js"></script>
-  <script src="js/game-data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/app.js"></script>
+  <!-- 引擎 (架構負責) -->
+  <script src="js/engine/config.js"></script>
+  <script src="js/engine/zhuyin.js"></script>
+  <script src="js/engine/audio.js"></script>
+  <script src="js/engine/pixel-art.js"></script>
+  <script src="js/engine/content-registry.js"></script>
+
+  <!-- 內容 (內容/美術/音效負責) — 新增檔案時在這裡加一行 -->
+  <script src="content/audio/music.js"></script>
+  <script src="content/audio/sfx.js"></script>
+  <script src="content/art/icons.js"></script>
+  <script src="content/art/card-art.js"></script>
+  <script src="content/art/monsters/chinese.js"></script>
+  <script src="content/art/monsters/english.js"></script>
+  <script src="content/art/monsters/math.js"></script>
+  <script src="content/art/monsters/science.js"></script>
+  <script src="content/art/monsters/bosses.js"></script>
+  <script src="content/equipment/weapon.js"></script>
+  <script src="content/equipment/shield.js"></script>
+  <script src="content/equipment/armor.js"></script>
+  <script src="content/equipment/helmet.js"></script>
+  <script src="content/equipment/cape.js"></script>
+  <script src="content/cards.js"></script>
+  <script src="content/worlds/chinese.js"></script>
+  <script src="content/worlds/english.js"></script>
+  <script src="content/worlds/math.js"></script>
+  <script src="content/worlds/science.js"></script>
+  <script src="content/worlds/castle.js"></script>
+  <script src="content/questions/chinese.js"></script>
+  <script src="content/questions/english.js"></script>
+  <script src="content/questions/math.js"></script>
+  <script src="content/questions/science.js"></script>
+
+  <!-- 資料層 (架構負責) -->
+  <script src="js/engine/game-data.js"></script>
+  <script src="js/engine/storage.js"></script>
+
+  <!-- 遊戲畫面模組 (架構負責) -->
+  <script src="js/app/core.js"></script>
+  <script src="js/app/events.js"></script>
+  <script src="js/app/seats.js"></script>
+  <script src="js/app/pin.js"></script>
+  <script src="js/app/hub.js"></script>
+  <script src="js/app/stages.js"></script>
+  <script src="js/app/wardrobe.js"></script>
+  <script src="js/app/battle.js"></script>
+  <script src="js/app/quiz.js"></script>
+  <script src="js/app/battle-result.js"></script>
+  <script src="js/app/gm.js"></script>
+  <script src="js/app/main.js"></script>
 </body>
 </html>

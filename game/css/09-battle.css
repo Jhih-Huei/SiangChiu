@@ -1,0 +1,259 @@
+/* ============================================================
+   畫面 5：日式 RPG 像素卡牌戰鬥場 (Battle Arena)
+   ============================================================ */
+.battle-stage {
+  position: relative;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 0 4px var(--pixel-outline);
+  border-radius: 8px;
+  padding: 18px 18px 22px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 五大世界像素感場景漸層與地平線 */
+.battle-stage.theme-forest {
+  background: linear-gradient(180deg, #3380b8 0%, #6cc2a1 52%, #2b6e3e 52%, #1d4d2c 100%);
+}
+.battle-stage.theme-meadow {
+  background: linear-gradient(180deg, #4da6e8 0%, #9ee0ff 52%, #52b043 52%, #2f7d28 100%);
+}
+.battle-stage.theme-volcano {
+  background: linear-gradient(180deg, #4f1d28 0%, #b54521 52%, #59261b 52%, #381610 100%);
+}
+.battle-stage.theme-coast {
+  background: linear-gradient(180deg, #3299cc 0%, #8de0e0 50%, #f0cf85 50%, #c9a155 100%);
+}
+.battle-stage.theme-castle {
+  background: linear-gradient(180deg, #1b1530 0%, #3d2459 52%, #2e2a3d 52%, #1a1826 100%);
+}
+
+.battle-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.battle-stage-title {
+  background: rgba(16, 25, 48, 0.85);
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-weight: 900;
+  font-size: 1.05rem;
+}
+
+.combatants-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.combatant-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.intent-bubble {
+  background: #fff7e2;
+  color: #a61e1e;
+  border: 3px solid var(--pixel-outline);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.sprite-stage-slot {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.battle-sprite-canvas {
+  width: 132px;
+  height: 132px;
+  transition: transform 0.16s ease;
+}
+
+.battle-sprite-canvas.hero-idle {
+  animation: heroBounce 1.4s ease-in-out infinite;
+}
+
+.battle-sprite-canvas.enemy-idle {
+  animation: monsterFloat 1.8s ease-in-out infinite;
+}
+
+.battle-sprite-canvas.anim-attack-right {
+  animation: lungeRight 0.38s ease-out !important;
+}
+
+.battle-sprite-canvas.anim-attack-left {
+  animation: lungeLeft 0.38s ease-out !important;
+}
+
+.battle-sprite-canvas.anim-hurt {
+  animation: hurtShake 0.38s ease-out !important;
+}
+
+.float-dmg {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--pixel-outline), -2px -2px 0 var(--pixel-outline);
+  pointer-events: none;
+  animation: floatUp 0.9s ease-out forwards;
+  white-space: nowrap;
+}
+
+.float-dmg.heal { color: #69db7c; }
+.float-dmg.shield { color: #74c0fc; }
+.float-dmg.crit { color: #ffe066; font-size: 1.9rem; }
+
+.combatant-hud {
+  width: 100%;
+  max-width: 260px;
+  background: rgba(16, 25, 48, 0.9);
+  border: 3px solid var(--pixel-outline);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.hud-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.shield-tag {
+  background: #228be6;
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 2px solid var(--pixel-outline);
+}
+
+/* 經典 JRPG 底部對話框 */
+.battle-log-box {
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.65;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 卡牌手牌區 */
+.hand-heading {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.card-hand {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.battle-card {
+  background: var(--jrpg-parchment);
+  color: var(--ink-dark);
+  border: 4px solid var(--pixel-outline);
+  border-radius: 10px;
+  padding: 12px 10px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow:
+    inset 0 4px 0 #ffffff,
+    inset 0 -5px 0 #d9c290,
+    0 6px 0 var(--pixel-outline);
+  transition: transform 0.12s ease;
+}
+
+.battle-card:hover:not(:disabled) {
+  transform: translateY(-6px);
+}
+
+.battle-card:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.battle-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.battle-card.card-red    { border-top: 10px solid var(--crimson); }
+.battle-card.card-orange { border-top: 10px solid var(--orange); }
+.battle-card.card-gold   { border-top: 10px solid var(--gold-dark); }
+.battle-card.card-blue   { border-top: 10px solid var(--cobalt); }
+.battle-card.card-green  { border-top: 10px solid var(--emerald); }
+
+.card-art-frame {
+  width: 72px;
+  height: 72px;
+  background: #1a2c54;
+  border: 3px solid var(--pixel-outline);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-art-canvas {
+  width: 58px;
+  height: 58px;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.card-power-pill {
+  background: #1c2c52;
+  color: var(--gold);
+  border: 2px solid var(--pixel-outline);
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}

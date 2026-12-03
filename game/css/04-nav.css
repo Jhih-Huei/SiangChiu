@@ -1,0 +1,82 @@
+/* ============================================================
+   頂部導覽列
+   ============================================================ */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #101b36;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 4px 0 var(--pixel-outline);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.top-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-brand-title {
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--pixel-outline);
+  margin: 0;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 2px solid var(--pixel-outline);
+  background: #1d325e;
+  color: #cfe3ff;
+}
+
+.sync-badge.cloud {
+  background: #175c36;
+  color: #d8ffe7;
+}
+
+.sync-badge.local {
+  background: #5c4314;
+  color: #fff2cc;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 主容器 */
+.app-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 14px 48px;
+}
+
+.screen {
+  display: none;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

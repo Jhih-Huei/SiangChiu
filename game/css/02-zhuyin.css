@@ -1,0 +1,59 @@
+/* ============================================================
+   台灣國小標準右側直排注音樣式
+   ============================================================ */
+.zy-ruby {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.25;
+  margin-right: 0.12em;
+}
+
+.zy-ch {
+  display: inline-block;
+  line-height: 1.15;
+}
+
+.zy-rt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(10px, 0.44em);
+  line-height: 1;
+  font-weight: 700;
+  margin-left: 2px;
+  letter-spacing: 0;
+  color: inherit;
+  opacity: 0.94;
+}
+
+.zy-bopo {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+}
+
+.zy-syms {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+}
+
+.zy-dot {
+  position: absolute;
+  top: -0.7em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.zy-tone {
+  font-size: 0.95em;
+  line-height: 1;
+  margin-left: 0;
+  align-self: center;
+}

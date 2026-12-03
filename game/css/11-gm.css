@@ -1,0 +1,113 @@
+/* ============================================================
+   GM 最高管理後台樣式
+   ============================================================ */
+.gm-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.gm-section {
+  display: none;
+}
+
+.gm-section.active {
+  display: block;
+}
+
+.gm-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+  background: #101c38;
+  padding: 12px;
+  border-radius: 6px;
+  border: 2px solid #35508a;
+}
+
+.gm-input, .gm-select {
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  padding: 8px 10px;
+  border: 2px solid var(--pixel-outline);
+  border-radius: 5px;
+  background: #fffdf5;
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+.gm-table-wrap {
+  max-height: 46vh;
+  overflow: auto;
+  border: 2px solid #3c5994;
+  border-radius: 6px;
+  background: #0e1930;
+}
+
+.gm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.gm-table th, .gm-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #263c6b;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gm-table th {
+  position: sticky;
+  top: 0;
+  background: #1c315e;
+  color: var(--gold);
+  z-index: 2;
+}
+
+.gm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gm-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #cfe0ff;
+  margin-bottom: 4px;
+}
+
+.gm-field input, .gm-field select {
+  width: 100%;
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #142447;
+  color: var(--gold);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 3px var(--pixel-outline), 0 6px 14px rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 800;
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 400;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
