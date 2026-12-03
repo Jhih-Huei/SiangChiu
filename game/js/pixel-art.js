@@ -321,6 +321,7 @@
   }
 
   function drawWeaponLayer(ctx, weaponId) {
+    if (weaponId === "none") return;
     const id = weaponId || "wood_sword";
     if (id === "wood_sword") {
       drawGrid(ctx, 17, 7, [
@@ -512,6 +513,24 @@
     const itemId = stripPixelPrefix(isImageUrl(itemIdOrUrl) ? fallbackId : itemIdOrUrl);
     const ctx = setupCanvas(canvas, 16, 16);
     const icons = {
+      bare_hands: {
+        pal: { o: OUTLINE, s: "#ffdbb5", H: "#fff0db", d: "#d9a273" },
+        rows: [
+          "....oooooooo....",
+          "...oHHoHHoHHo...",
+          "..oHssHssHssHo..",
+          "..osssssssssso..",
+          "..osddssssddso..",
+          ".ooHssssssssso..",
+          "oHHssssssssddo..",
+          "osssddssssdddo..",
+          ".ooossssssddo...",
+          "...oosssssdo....",
+          "....ossssdo.....",
+          "....osdddo......",
+          "....oooooo......"
+        ]
+      },
       wood_sword: {
         pal: { o: OUTLINE, B: "#ba7d4c", b: "#7a4a24", Y: "#ffd43b" },
         rows: [

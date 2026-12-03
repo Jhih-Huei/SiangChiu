@@ -6,6 +6,12 @@
   const EQUIPMENT = [
     // ---- 武器 (weapon) ----
     {
+      id: "none", slot: "weapon", reqLevel: 1,
+      nameZy: "赤[ㄔˋ]手[ㄕㄡˇ]空[ㄎㄨㄥ]拳[ㄑㄩㄢˊ]",
+      atk: 0, def: 0, hp: 0, starter: true,
+      descZy: "不[ㄅㄨˋ]拿[ㄋㄚˊ]武[ㄨˇ]器[ㄑㄧˋ]，徒[ㄊㄨˊ]手[ㄕㄡˇ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]"
+    },
+    {
       id: "wood_sword", slot: "weapon", reqLevel: 1,
       nameZy: "木[ㄇㄨˋ]頭[ㄊㄡˊ]小[ㄒㄧㄠˇ]劍[ㄐㄧㄢˋ]",
       atk: 2, def: 0, hp: 0, starter: true,

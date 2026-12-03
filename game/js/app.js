@@ -726,7 +726,8 @@
         ${statusHtml}
       `;
 
-      Art.drawItemIcon(card.querySelector("canvas"), item.iconUrl || item.id, item.id);
+      const fallbackIconId = item.slot === "weapon" && item.id === "none" ? "bare_hands" : item.id;
+      Art.drawItemIcon(card.querySelector("canvas"), item.iconUrl || fallbackIconId, fallbackIconId);
 
       card.addEventListener("click", () => {
         if (!meetsLevel) {
