@@ -52,7 +52,7 @@
       badge.textContent = `☁️ Google Sheets 已連線${msTxt}`;
     } else {
       badge.className = "sync-badge local";
-      badge.textContent = "💾 本機試玩模式 (預設密碼 1234)";
+      badge.textContent = "💾 本機試玩 (密碼 1234)";
     }
   }
 
@@ -73,16 +73,16 @@
   // ============================================================
   function initStaticLabels() {
     $("banner-heading").innerHTML = zy("小[ㄒㄧㄠˇ]一[ㄧ]勇[ㄩㄥˇ]者[ㄓㄜˇ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]大[ㄉㄚˋ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]");
-    $("banner-sub").innerHTML = zy("請[ㄑㄧㄥˇ]點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]你[ㄋㄧˇ]的[˙ㄉㄜ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]（1～50 號[ㄏㄠˋ]），輸[ㄕㄨ]入[ㄖㄨˋ]密[ㄇㄧˋ]碼[ㄇㄚˇ]就[ㄐㄧㄡˋ]能[ㄋㄥˊ]打[ㄉㄚˇ]怪[ㄍㄨㄞˋ]升[ㄕㄥ]級[ㄐㄧˊ]拿[ㄋㄚˊ]裝[ㄓㄨㄤ]備[ㄅㄟˋ]喔[˙ㄛ]！");
-    $("btn-open-wardrobe").innerHTML = "🎽 " + zy("紙[ㄓˇ]娃[ㄨㄚˊ]娃[ㄨㄚˊ]換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]間[ㄐㄧㄢ]");
-    $("btn-logout-seat").innerHTML = "🔄 " + zy("換[ㄏㄨㄢˋ]別[ㄅㄧㄝˊ]的[˙ㄉㄜ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]");
-    $("hub-world-heading").innerHTML = "🗺️ " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]");
-    $("btn-stages-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
-    $("btn-wardrobe-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
-    $("wardrobe-heading").innerHTML = "🎽 " + zy("勇[ㄩㄥˇ]者[ㄓㄜˇ]紙[ㄓˇ]娃[ㄨㄚˊ]娃[ㄨㄚˊ]換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]間[ㄐㄧㄢ]");
-    $("wardrobe-style-label").innerHTML = zy("勇[ㄩㄥˇ]者[ㄓㄜˇ]外[ㄨㄞˋ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
-    $("btn-flee-battle").innerHTML = "🏃 " + zy("先[ㄒㄧㄢ]撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
-    $("battle-hand-heading").innerHTML = "🃏 " + zy("請[ㄑㄧㄥˇ]選[ㄒㄩㄢˇ]一[ㄧ]張[ㄓㄤ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]出[ㄔㄨ]招[ㄓㄠ]！");
+    $("banner-sub").innerHTML = zy("請[ㄑㄧㄥˇ]點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]你[ㄋㄧˇ]的[˙ㄉㄜ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]");
+    $("btn-open-wardrobe").innerHTML = "🎽 " + zy("換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]間[ㄐㄧㄢ]");
+    $("btn-logout-seat").innerHTML = "🔄 " + zy("換[ㄏㄨㄢˋ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]");
+    $("hub-world-heading").innerHTML = "🗺️ " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]");
+    $("btn-stages-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
+    $("btn-wardrobe-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
+    $("wardrobe-heading").innerHTML = "🎽 " + zy("換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]間[ㄐㄧㄢ]");
+    $("wardrobe-style-label").innerHTML = zy("外[ㄨㄞˋ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
+    $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
+    $("battle-hand-heading").innerHTML = "🃏 " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]");
 
     // 標題橫幅上的範例勇者與大魔王像素圖
     Art.drawHero(
@@ -158,8 +158,10 @@
     window.addEventListener("keydown", (e) => {
       if (!$("modal-pin").classList.contains("open") || State.pinBusy) return;
       if (e.key >= "0" && e.key <= "9") {
+        flashPinKey(e.key);
         onPinDigit(e.key);
       } else if (e.key === "Backspace") {
+        flashPinKey("⬅️");
         onPinBackspace();
       } else if (e.key === "Escape") {
         closeModal("modal-pin");
@@ -248,6 +250,25 @@
   // ============================================================
   // 彈窗 1：0~9 四位數字密碼鍵盤
   // ============================================================
+  const pinKeyTimers = new Map();
+
+  function flashPinKey(key) {
+    const pad = $("pin-numpad");
+    if (!pad) return;
+    const btn = Array.from(pad.querySelectorAll(".num-btn")).find((b) => b.dataset.key === key);
+    if (!btn) return;
+    if (pinKeyTimers.has(btn)) {
+      clearTimeout(pinKeyTimers.get(btn));
+    }
+    btn.classList.remove("pressed");
+    void btn.offsetWidth;
+    btn.classList.add("pressed");
+    pinKeyTimers.set(btn, setTimeout(() => {
+      btn.classList.remove("pressed");
+      pinKeyTimers.delete(btn);
+    }, 180));
+  }
+
   function initPinNumpad() {
     const pad = $("pin-numpad");
     const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "清除", "0", "⬅️"];
@@ -256,9 +277,15 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "num-btn" + (k.length > 1 ? " action" : "");
+      btn.dataset.key = k;
       btn.textContent = k;
+      btn.addEventListener("pointerdown", () => {
+        if (State.pinBusy) return;
+        flashPinKey(k);
+      });
       btn.addEventListener("click", () => {
         if (State.pinBusy) return;
+        flashPinKey(k);
         if (k === "清除") {
           Audio.playSfx("click");
           State.pinBuffer = "";
@@ -280,17 +307,17 @@
     State.pinBusy = false;
     $("pin-error").textContent = "";
 
+    const hintEl = $("pin-modal-hint");
     if (mode === "gm") {
-      $("pin-modal-title").innerHTML = "🛡️ GM 管理者密碼";
-      $("pin-modal-hint").textContent = Storage.isCloudMode()
-        ? "請輸入 GM 4 位數字密碼（於 Google Sheets 後端驗證）"
-        : "本機試玩模式預設 GM 密碼為 9999";
+      $("pin-modal-title").innerHTML = "🛡️ GM 密碼";
+      hintEl.textContent = Storage.isCloudMode() ? "" : "預設密碼：9999";
     } else {
-      $("pin-modal-title").innerHTML = zy(`請[ㄑㄧㄥˇ]輸[ㄕㄨ]入[ㄖㄨˋ] ${seatObj.seatId} 號[ㄏㄠˋ]的[˙ㄉㄜ]密[ㄇㄧˋ]碼[ㄇㄚˇ]`);
-      $("pin-modal-hint").innerHTML = Storage.isCloudMode()
-        ? zy("請[ㄑㄧㄥˇ]點[ㄉㄧㄢˇ]下[ㄒㄧㄚˋ]面[ㄇㄧㄢˋ] 4 個[˙ㄍㄜ]數[ㄕㄨˋ]字[ㄗˋ]進[ㄐㄧㄣˋ]入[ㄖㄨˋ]遊[ㄧㄡˊ]戲[ㄒㄧˋ]！")
-        : zy("試[ㄕˋ]玩[ㄨㄢˊ]預[ㄩˋ]設[ㄕㄜˋ]密[ㄇㄧˋ]碼[ㄇㄚˇ]：1 2 3 4");
+      $("pin-modal-title").innerHTML = zy(`請[ㄑㄧㄥˇ]輸[ㄕㄨ]入[ㄖㄨˋ] ${seatObj.seatId} 號[ㄏㄠˋ]密[ㄇㄧˋ]碼[ㄇㄚˇ]`);
+      hintEl.innerHTML = Storage.isCloudMode()
+        ? ""
+        : zy("預[ㄩˋ]設[ㄕㄜˋ]密[ㄇㄧˋ]碼[ㄇㄚˇ]：1 2 3 4");
     }
+    hintEl.style.display = hintEl.textContent.trim() ? "block" : "none";
 
     renderPinDots();
     openModal("modal-pin");
@@ -300,8 +327,15 @@
     const slots = $("pin-dots").querySelectorAll(".pin-slot");
     slots.forEach((slot, idx) => {
       const ch = State.pinBuffer[idx];
+      const wasFilled = slot.classList.contains("filled");
       slot.textContent = ch ? "★" : "";
       slot.classList.toggle("filled", !!ch);
+      slot.classList.toggle("next", !ch && idx === State.pinBuffer.length);
+      if (ch && !wasFilled) {
+        slot.style.animation = "none";
+        void slot.offsetWidth;
+        slot.style.animation = "";
+      }
     });
   }
 
@@ -434,22 +468,15 @@
       card.innerHTML = `
         <div class="world-card-top">
           <span class="world-icon">${world.icon}</span>
-          <span class="world-stars">${locked ? "🔒 尚[ㄕㄤˋ]未[ㄨㄟˋ]解[ㄐㄧㄝˇ]鎖[ㄙㄨㄛˇ]" : `⭐ ${doneCount} / ${world.stages.length}`}</span>
+          <span class="world-stars">${locked ? "🔒 " + zy("未[ㄨㄟˋ]開[ㄎㄞ]啟[ㄑㄧˇ]") : `⭐ ${doneCount} / ${world.stages.length}`}</span>
         </div>
         <div class="world-name">${zy(world.nameZy)}</div>
-        <div class="world-sub">${locked
-          ? zy("打[ㄉㄚˇ]敗[ㄅㄞˋ]國[ㄍㄨㄛˊ]、英[ㄧㄥ]、數[ㄕㄨˋ]、自[ㄗˋ]然[ㄖㄢˊ]四[ㄙˋ]大[ㄉㄚˋ]頭[ㄊㄡˊ]目[ㄇㄨˋ]後[ㄏㄡˋ]開[ㄎㄞ]啟[ㄑㄧˇ]！")
-          : zy(world.subtitleZy)}</div>
       `;
-
-      if (locked) {
-        card.querySelector(".world-stars").innerHTML = "🔒 " + zy("未[ㄨㄟˋ]開[ㄎㄞ]啟[ㄑㄧˇ]");
-      }
 
       card.addEventListener("click", () => {
         if (locked) {
           Audio.playSfx("pinErr");
-          showToast("先打敗國、英、數、自然四個關卡頭目，就能開啟魔王城堡喔！");
+          showToast("打敗四個關卡頭目就能開啟魔王城堡！");
           return;
         }
         Audio.playSfx("click");
@@ -480,7 +507,7 @@
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">
           <span class="seat-num-pill">第 ${idx + 1} 關</span>
-          ${st.isBoss ? `<span class="stage-boss-tag">👑 ${zy(st.isFinalBoss ? "最[ㄗㄨㄟˋ]終[ㄓㄨㄥ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]" : "關[ㄍㄨㄢ]卡[ㄎㄚˇ]頭[ㄊㄡˊ]目[ㄇㄨˋ]")}</span>` : ""}
+          ${st.isBoss ? `<span class="stage-boss-tag">👑 ${zy(st.isFinalBoss ? "大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]" : "頭[ㄊㄡˊ]目[ㄇㄨˋ]")}</span>` : ""}
           ${isCleared ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ 已通關</span>` : ""}
         </div>
         <div class="stage-sprite-box">
@@ -497,7 +524,7 @@
           </div>
         ` : ""}
         <button class="px-btn ${st.isBoss ? "red" : "green"} lg" style="width:100%;" type="button">
-          ⚔️ ${zy("出[ㄔㄨ]發[ㄈㄚ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]！")}
+          ⚔️ ${zy("挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]！")}
         </button>
       `;
 
@@ -548,8 +575,8 @@
     const gRow = $("wardrobe-gender-row");
     gRow.innerHTML = "";
     [
-      { key: "boy", text: "👦 " + zy("小[ㄒㄧㄠˇ]男[ㄋㄢˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]") },
-      { key: "girl", text: "👧 " + zy("小[ㄒㄧㄠˇ]女[ㄋㄩˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]") }
+      { key: "boy", text: "👦 " + zy("男[ㄋㄢˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]") },
+      { key: "girl", text: "👧 " + zy("女[ㄋㄩˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]") }
     ].forEach((g) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -622,7 +649,7 @@
         <canvas class="pixel-canvas equip-icon-canvas"></canvas>
         <div class="equip-name">${zy(item.nameZy)}</div>
         <div class="equip-stats">${isOwned ? statStr : "🔒 打怪獲得"}</div>
-        <div style="font-size:0.82rem;color:#6b5f4d;">${isEquipped ? "✅ 穿戴中" : (isOwned ? zy(item.descZy) : "")}</div>
+        ${isEquipped ? `<div style="font-size:0.82rem;color:#2b8a3e;font-weight:800;">✅ 穿戴中</div>` : ""}
       `;
 
       Art.drawItemIcon(card.querySelector("canvas"), item.iconUrl || item.id, item.id);
@@ -775,7 +802,6 @@
         </div>
         <div class="card-title">${zy(card.nameZy)}</div>
         <div class="card-power-pill">${powerText}</div>
-        <div class="card-desc">${zy(card.descZy)}</div>
       `;
       Art.drawCardArt(btn.querySelector("canvas"), card.artUrl || card.art, card.art);
 
@@ -843,13 +869,13 @@
         if (isCorrect) {
           btn.classList.add("correct");
           Audio.playSfx("correct");
-          $("quiz-feedback").innerHTML = `<span style="color:#8ce99a;">⭕ ${zy("答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！全[ㄑㄩㄢˊ]力[ㄌㄧˋ]發[ㄈㄚ]動[ㄉㄨㄥˋ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]！")}</span>`;
+          $("quiz-feedback").innerHTML = `<span style="color:#8ce99a;">⭕ ${zy("答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！全[ㄑㄩㄢˊ]力[ㄌㄧˋ]出[ㄔㄨ]招[ㄓㄠ]！")}</span>`;
         } else {
           btn.classList.add("wrong");
           const rightBtn = optWrap.querySelectorAll("button")[Number(q.answer)];
           if (rightBtn) rightBtn.classList.add("correct");
           Audio.playSfx("wrong");
-          $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("沒[ㄇㄟˊ]關[ㄍㄨㄢ]係[˙ㄒㄧ]，正[ㄓㄥˋ]確[ㄑㄩㄝˋ]答[ㄉㄚˊ]案[ㄢˋ]是[ㄕˋ]綠[ㄌㄩˋ]色[ㄙㄜˋ]那[ㄋㄚˋ]個[˙ㄍㄜ]！卡[ㄎㄚˇ]牌[ㄆㄞˊ]還[ㄏㄞˊ]是[ㄕˋ]會[ㄏㄨㄟˋ]發[ㄈㄚ]動[ㄉㄨㄥˋ]一[ㄧ]半[ㄅㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]喔[˙ㄛ]！")}</span>`;
+          $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("正[ㄓㄥˋ]確[ㄑㄩㄝˋ]答[ㄉㄚˊ]案[ㄢˋ]是[ㄕˋ]綠[ㄌㄩˋ]色[ㄙㄜˋ]！發[ㄈㄚ]動[ㄉㄨㄥˋ]一[ㄧ]半[ㄅㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]！")}</span>`;
         }
 
         setTimeout(() => {
@@ -1080,7 +1106,7 @@
     const mapBtn = document.createElement("button");
     mapBtn.type = "button";
     mapBtn.className = "px-btn green";
-    mapBtn.innerHTML = "🗺️ " + zy("回[ㄏㄨㄟˊ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
+    mapBtn.innerHTML = "🗺️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
     mapBtn.addEventListener("click", () => {
       Audio.playSfx("click");
       closeModal("modal-result");
@@ -1101,7 +1127,7 @@
     $("result-body").innerHTML = `
       <div class="parchment-box" style="padding:14px;">
         <div style="font-size:1.1rem;font-weight:800;line-height:1.7;">
-          ${zy("沒[ㄇㄟˊ]關[ㄍㄨㄢ]係[˙ㄒㄧ]，休[ㄒㄧㄡ]息[˙ㄒㄧ]一[ㄧ]下[ㄒㄧㄚˋ]再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]！也[ㄧㄝˇ]可[ㄎㄜˇ]以[ㄧˇ]先[ㄒㄧㄢ]去[ㄑㄩˋ]換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]變[ㄅㄧㄢˋ]強[ㄑㄧㄤˊ]喔[˙ㄛ]！")}
+          ${zy("休[ㄒㄧㄡ]息[˙ㄒㄧ]一[ㄧ]下[ㄒㄧㄚˋ]，再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]一[ㄧ]次[ㄘˋ]吧[˙ㄅㄚ]！")}
         </div>
       </div>
     `;
