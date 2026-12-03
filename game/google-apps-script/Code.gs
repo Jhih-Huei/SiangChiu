@@ -456,6 +456,7 @@ function readCards() {
 // ============================================================
 function defaultPlayer(seatId, pin) {
   var hairList = ["brown", "black", "gold", "blue"];
+  var styleList = ["short", "long", "twintails"];
   return {
     seatId: seatId,
     name: seatId + " 號勇者",
@@ -463,7 +464,7 @@ function defaultPlayer(seatId, pin) {
     level: 1,
     exp: 0,
     wins: 0,
-    appearance: { gender: seatId % 2 === 0 ? "girl" : "boy", hairColor: hairList[seatId % 4] },
+    appearance: { hairStyle: styleList[seatId % 3], hairColor: hairList[seatId % 4] },
     equipment: { weapon: "wood_sword", shield: "none", armor: "cloth_tunic", helmet: "none", cape: "none" },
     ownedItems: ["wood_sword", "cloth_tunic"],
     clearedStages: [],
@@ -479,7 +480,7 @@ function playerToRow(p) {
     Number(p.level) || 1,
     Number(p.exp) || 0,
     Number(p.wins) || 0,
-    JSON.stringify(p.appearance || { gender: "boy", hairColor: "brown" }),
+    JSON.stringify(p.appearance || { hairStyle: "short", hairColor: "brown" }),
     JSON.stringify(p.equipment || { weapon: "wood_sword", shield: "none", armor: "cloth_tunic", helmet: "none", cape: "none" }),
     JSON.stringify(p.ownedItems || ["wood_sword", "cloth_tunic"]),
     JSON.stringify(p.clearedStages || []),
@@ -496,7 +497,7 @@ function rowToPlayer(row) {
     level: Number(row[3]) || 1,
     exp: Number(row[4]) || 0,
     wins: Number(row[5]) || 0,
-    appearance: safeJson(row[6], { gender: "boy", hairColor: "brown" }),
+    appearance: safeJson(row[6], { hairStyle: "short", hairColor: "brown" }),
     equipment: safeJson(row[7], { weapon: "wood_sword", shield: "none", armor: "cloth_tunic", helmet: "none", cape: "none" }),
     ownedItems: safeJson(row[8], ["wood_sword", "cloth_tunic"]),
     clearedStages: safeJson(row[9], []),

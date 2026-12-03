@@ -88,14 +88,14 @@
     $("wardrobe-heading").innerHTML = "🛡️ " + zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]");
     $("btn-skills-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
     $("skills-heading").innerHTML = "⚡ " + zy("技[ㄐㄧˋ]能[ㄋㄥˊ]");
-    $("wardrobe-style-label").innerHTML = zy("外[ㄨㄞˋ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
+    $("wardrobe-style-label").innerHTML = zy("髮[ㄈㄚˇ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
     $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
     $("battle-hand-heading").innerHTML = "🃏 " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]");
 
     // 標題橫幅上的範例勇者與大魔王像素圖
     Art.drawHero(
       $("banner-hero-canvas"),
-      { gender: "boy", hairColor: "gold" },
+      { hairStyle: "short", hairColor: "gold" },
       { weapon: "star_blade", shield: "holy_shield", armor: "silver_armor", helmet: "gold_crown", cape: "red_cape" }
     );
     Art.drawMonster($("banner-boss-canvas"), "demon_king");
@@ -607,24 +607,29 @@
       <span class="stat-chip">🛡️ ${stats.def}</span>
     `;
 
-    // 男/女勇者切換
-    const gRow = $("wardrobe-gender-row");
-    gRow.innerHTML = "";
+    // 髮型選擇（去性別化：短髮／長髮／雙馬尾自由挑選）
+    const currentHairStyle = (p.appearance && p.appearance.hairStyle)
+      || (p.appearance && p.appearance.gender === "girl" ? "twintails" : "short");
+    const sRow = $("wardrobe-hairstyle-row");
+    sRow.innerHTML = "";
     [
-      { key: "boy", text: "👦 " + zy("男[ㄋㄢˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]") },
-      { key: "girl", text: "👧 " + zy("女[ㄋㄩˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]") }
-    ].forEach((g) => {
+      { key: "short", text: zy("短[ㄉㄨㄢˇ]髮[ㄈㄚˇ]") },
+      { key: "long", text: zy("長[ㄔㄤˊ]髮[ㄈㄚˇ]") },
+      { key: "twintails", text: zy("雙[ㄕㄨㄤ]馬[ㄇㄚˇ]尾[ㄨㄟˇ]") }
+    ].forEach((st) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "px-btn sm " + (p.appearance.gender === g.key ? "gold" : "ghost");
-      btn.innerHTML = g.text;
+      btn.className = "px-btn sm " + (currentHairStyle === st.key ? "gold" : "ghost");
+      btn.innerHTML = st.text;
       btn.addEventListener("click", () => {
         Audio.playSfx("equip");
-        p.appearance.gender = g.key;
+        if (!p.appearance) p.appearance = { hairColor: "brown" };
+        p.appearance.hairStyle = st.key;
+        delete p.appearance.gender;
         renderWardrobe();
         syncCurrentPlayer(true);
       });
-      gRow.appendChild(btn);
+      sRow.appendChild(btn);
     });
 
     // 髮色選擇

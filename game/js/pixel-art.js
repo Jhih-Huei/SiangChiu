@@ -89,7 +89,8 @@
   }
 
   function drawHeroBase(ctx, appearance) {
-    const gender = (appearance && appearance.gender) || "boy";
+    const hairStyle = (appearance && appearance.hairStyle)
+      || (appearance && appearance.gender === "girl" ? "twintails" : "short");
     const hairKey = (appearance && appearance.hairColor) || "brown";
     const hair = HAIR_PALETTES[hairKey] || HAIR_PALETTES.brown;
 
@@ -101,14 +102,26 @@
       "oooooooo"
     ], { o: OUTLINE, b: "#6e4228", B: "#965c38" });
 
-    // 女生雙馬尾後層
-    if (gender === "girl") {
+    // 髮型後層（去性別化：短髮／長髮／雙馬尾自由選）
+    if (hairStyle === "twintails") {
       drawGrid(ctx, 4, 8, [
         ".oo..........oo.",
         "oHho........ohHo",
         "ohho........ohho",
         "odho........ohdo",
         ".oo..........oo."
+      ], { o: OUTLINE, h: hair.base, H: hair.hi, d: hair.dark });
+    } else if (hairStyle === "long") {
+      drawGrid(ctx, 5, 7, [
+        ".oo........oo.",
+        "oHho......ohHo",
+        "ohho......ohho",
+        "ohho......ohho",
+        "ohho......ohho",
+        "ohho......ohho",
+        "odho......ohdo",
+        ".ood......doo.",
+        "..oo......oo.."
       ], { o: OUTLINE, h: hair.base, H: hair.hi, d: hair.dark });
     }
 
@@ -144,7 +157,7 @@
     p(ctx, 9, 6, hair.hi);
     p(ctx, 13, 6, hair.hi);
     p(ctx, 11, 8, hair.base);
-    if (gender === "girl") {
+    if (hairStyle === "twintails" || hairStyle === "long") {
       p(ctx, 7, 10, hair.base);
       p(ctx, 16, 10, hair.base);
     }

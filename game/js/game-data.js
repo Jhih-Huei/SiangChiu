@@ -806,7 +806,7 @@
       level: 1,
       exp: 0,
       appearance: {
-        gender: seatId % 2 === 0 ? "girl" : "boy",
+        hairStyle: ["short", "long", "twintails"][seatId % 3],
         hairColor: ["brown", "black", "gold", "blue"][seatId % 4]
       },
       equipment: {
