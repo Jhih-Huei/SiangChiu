@@ -11,79 +11,8 @@
   };
 
   // 三首輕快/熱血的復古 JRPG 旋律 [音符, 拍數]
-  const TRACKS = {
-    town: {
-      tempo: 138,
-      leadType: "square",
-      bassType: "triangle",
-      lead: [
-        ["C5", 1], ["E5", 1], ["G5", 1], ["E5", 1],
-        ["A5", 1.5], ["G5", 0.5], ["E5", 2],
-        ["F5", 1], ["D5", 1], ["G5", 1], ["E5", 1],
-        ["D5", 2], [null, 2],
-        ["C5", 1], ["D5", 1], ["E5", 1], ["G5", 1],
-        ["A5", 1], ["G5", 1], ["F5", 1], ["E5", 1],
-        ["D5", 1], ["F5", 1], ["E5", 1], ["D5", 1],
-        ["C5", 3], [null, 1]
-      ],
-      bass: [
-        ["C3", 2], ["G3", 2], ["A3", 2], ["E3", 2],
-        ["F3", 2], ["C3", 2], ["G3", 2], ["G3", 2],
-        ["C3", 2], ["E3", 2], ["F3", 2], ["C3", 2],
-        ["G3", 2], ["G3", 2], ["C3", 4]
-      ]
-    },
-    battle: {
-      tempo: 168,
-      leadType: "square",
-      bassType: "triangle",
-      lead: [
-        ["E5", 0.5], ["E5", 0.5], ["G5", 1], ["A5", 1], ["G5", 1],
-        ["F5", 0.5], ["E5", 0.5], ["D5", 1], ["E5", 2],
-        ["C5", 0.5], ["D5", 0.5], ["E5", 1], ["G5", 1], ["A5", 0.5], ["G5", 0.5],
-        ["E5", 1], ["D5", 1], ["E5", 2],
-        ["A5", 1], ["G5", 1], ["F5", 1], ["E5", 1],
-        ["D5", 0.5], ["E5", 0.5], ["F5", 1], ["G5", 2],
-        ["E5", 1], ["C5", 1], ["D5", 1], ["B4", 1],
-        ["C5", 3], [null, 1]
-      ],
-      bass: [
-        ["C3", 1], ["G3", 1], ["C3", 1], ["G3", 1],
-        ["D3", 1], ["A3", 1], ["E3", 2],
-        ["A3", 1], ["E3", 1], ["C3", 1], ["G3", 1],
-        ["G3", 1], ["D3", 1], ["E3", 2],
-        ["F3", 1], ["C3", 1], ["D3", 1], ["A3", 1],
-        ["G3", 1], ["D3", 1], ["G3", 2],
-        ["C3", 1], ["G3", 1], ["G3", 1], ["G3", 1],
-        ["C3", 4]
-      ]
-    },
-    boss: {
-      tempo: 176,
-      leadType: "sawtooth",
-      bassType: "square",
-      lead: [
-        ["A4", 0.5], ["C5", 0.5], ["E5", 1], ["Eb5", 0.5], ["E5", 0.5], ["A5", 1],
-        ["G5", 1], ["F5", 1], ["E5", 2],
-        ["D5", 0.5], ["F5", 0.5], ["A5", 1], ["G5", 1], ["F5", 1],
-        ["E5", 1.5], ["D5", 0.5], ["E5", 2],
-        ["C5", 1], ["D5", 1], ["Eb5", 1], ["E5", 1],
-        ["A5", 1], ["G5", 1], ["F5", 1], ["E5", 1],
-        ["D5", 1], ["C5", 1], ["B4", 1], ["E5", 1],
-        ["A4", 3], [null, 1]
-      ],
-      bass: [
-        ["A3", 1], ["A3", 1], ["A3", 1], ["E3", 1],
-        ["F3", 1], ["G3", 1], ["A3", 2],
-        ["D3", 1], ["D3", 1], ["F3", 1], ["G3", 1],
-        ["E3", 2], ["E3", 2],
-        ["A3", 1], ["G3", 1], ["F3", 1], ["E3", 1],
-        ["F3", 1], ["E3", 1], ["D3", 1], ["C3", 1],
-        ["B3", 1], ["E3", 1], ["E3", 1], ["E3", 1],
-        ["A3", 4]
-      ]
-    }
-  };
+  const TRACKS = {}; // 由 content/audio/music.js 填入
+  const SFX = {};    // 由 content/audio/sfx.js 填入
 
   class RetroAudio {
     constructor() {
@@ -252,81 +181,16 @@
       if (!ctx) return;
       const t = ctx.currentTime;
 
-      switch (name) {
-        case "click":
-          this._playTone(660, t, 0.055, "square", 0.055);
-          break;
-        case "pin":
-          this._playTone(520, t, 0.06, "triangle", 0.07, 680);
-          break;
-        case "pinOk":
-          this._playTone(523, t, 0.08, "square", 0.06);
-          this._playTone(659, t + 0.08, 0.08, "square", 0.06);
-          this._playTone(784, t + 0.16, 0.16, "square", 0.07);
-          break;
-        case "pinErr":
-          this._playTone(220, t, 0.12, "sawtooth", 0.06, 150);
-          this._playTone(170, t + 0.13, 0.16, "sawtooth", 0.06, 120);
-          break;
-        case "card":
-          this._playTone(440, t, 0.06, "triangle", 0.06, 880);
-          break;
-        case "correct":
-          this._playTone(587, t, 0.08, "square", 0.07);
-          this._playTone(880, t + 0.08, 0.18, "square", 0.07);
-          break;
-        case "wrong":
-          this._playTone(300, t, 0.12, "sawtooth", 0.055, 220);
-          this._playTone(220, t + 0.12, 0.18, "sawtooth", 0.055, 160);
-          break;
-        case "slash":
-          this._playNoise(t, 0.11, 0.08);
-          this._playTone(740, t, 0.11, "sawtooth", 0.06, 180);
-          break;
-        case "fire":
-          this._playNoise(t, 0.24, 0.09);
-          this._playTone(320, t, 0.22, "sawtooth", 0.06, 780);
-          break;
-        case "thunder":
-          this._playNoise(t, 0.18, 0.09);
-          this._playTone(1200, t, 0.07, "square", 0.07, 400);
-          this._playTone(900, t + 0.07, 0.12, "square", 0.07, 200);
-          break;
-        case "shield":
-          this._playTone(400, t, 0.09, "triangle", 0.08, 600);
-          this._playTone(600, t + 0.09, 0.15, "triangle", 0.08, 800);
-          break;
-        case "heal":
-          [523, 659, 784, 1046].forEach((f, idx) => {
-            this._playTone(f, t + idx * 0.065, 0.12, "triangle", 0.07);
-          });
-          break;
-        case "hit":
-          this._playNoise(t, 0.12, 0.09);
-          this._playTone(180, t, 0.14, "sawtooth", 0.07, 75);
-          break;
-        case "equip":
-          this._playTone(523, t, 0.07, "square", 0.06);
-          this._playTone(784, t + 0.07, 0.13, "square", 0.07);
-          break;
-        case "levelup":
-          [523, 659, 784, 1046, 784, 1046].forEach((f, i) => {
-            this._playTone(f, t + i * 0.09, i === 5 ? 0.35 : 0.08, "square", 0.07);
-          });
-          break;
-        case "victory":
-          [523, 523, 523, 659, 784, 659, 784, 1046].forEach((f, i) => {
-            const times = [0, 0.11, 0.22, 0.34, 0.48, 0.64, 0.76, 0.9];
-            const durs = [0.09, 0.09, 0.09, 0.12, 0.14, 0.1, 0.12, 0.42];
-            this._playTone(f, t + times[i], durs[i], "square", 0.075);
-          });
-          break;
-        case "defeat":
-          [392, 349, 330, 261].forEach((f, i) => {
-            this._playTone(f, t + i * 0.2, 0.19, "triangle", 0.07);
-          });
-          break;
-      }
+      const fn = SFX[name];
+      if (fn) fn(this, t);
+    }
+
+    addTracks(obj) {
+      Object.assign(TRACKS, obj);
+    }
+
+    addSfx(obj) {
+      Object.assign(SFX, obj);
     }
 
     speak(text, lang = "zh-TW") {

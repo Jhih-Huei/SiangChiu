@@ -1,0 +1,63 @@
+/* ============================================================
+   畫面 3：關卡內怪物選擇
+   ============================================================ */
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.stage-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.stage-sprite-box {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #2a437a 0%, #13203d 80%);
+  border: 3px solid var(--pixel-outline);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-monster-canvas {
+  width: 102px;
+  height: 102px;
+  animation: monsterFloat 2s ease-in-out infinite;
+}
+
+.stage-boss-tag {
+  background: var(--crimson);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 4px;
+  border: 2px solid var(--pixel-outline);
+}
+
+.stage-reward-box {
+  background: #f3e2b7;
+  border: 2px solid #c9a65b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.reward-icon-canvas {
+  width: 34px;
+  height: 34px;
+}

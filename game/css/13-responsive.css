@@ -1,0 +1,58 @@
+/* ============================================================
+   平板 (iPad) 與手機響應式調整
+   ============================================================ */
+@media (max-width: 780px) {
+  .hub-hero-panel {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .hub-info-top, .stat-chips {
+    justify-content: center;
+  }
+  .hub-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .wardrobe-layout {
+    grid-template-columns: 1fr;
+  }
+  .card-hand {
+    gap: 8px;
+  }
+  .battle-card {
+    padding: 8px 6px 10px;
+  }
+  .card-art-frame {
+    width: 56px;
+    height: 56px;
+  }
+  .card-art-canvas {
+    width: 44px;
+    height: 44px;
+  }
+  .card-title {
+    font-size: 0.98rem;
+  }
+  .card-desc {
+    font-size: 0.78rem;
+  }
+  .battle-sprite-canvas {
+    width: 108px;
+    height: 108px;
+  }
+  .sprite-stage-slot {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 460px) {
+  .seat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .top-brand-title {
+    font-size: 1.05rem;
+  }
+}

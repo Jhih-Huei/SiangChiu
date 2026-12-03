@@ -1,0 +1,56 @@
+/* ============================================================
+   小一勇者卡牌大冒險 - 日式 RPG 像素風設計系統 (JRPG Pixel Art)
+   色彩主題：經典日式 RPG 深夜藍視窗 × 羊皮紙亮面 × 黃金像素邊框
+   ============================================================ */
+
+:root {
+  --bg-sky: #162238;
+  --bg-deep: #0f1728;
+  --jrpg-panel: #192b52;
+  --jrpg-panel-dark: #101d3a;
+  --jrpg-parchment: #fff7e2;
+  --jrpg-parchment-2: #f5e6c3;
+  --ink-dark: #1c1a2e;
+  --ink-muted: #5a5243;
+  --ink-light: #fffdf5;
+  --gold: #f5c542;
+  --gold-dark: #c98c12;
+  --crimson: #e03c3c;
+  --crimson-dark: #9e1c1c;
+  --emerald: #2ea85a;
+  --emerald-dark: #1b723b;
+  --cobalt: #2b74d6;
+  --cobalt-dark: #184a94;
+  --orange: #eb7a23;
+  --orange-dark: #a64a0a;
+  --pixel-outline: #131120;
+  --font-main: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 20% 10%, #243b6b 0%, transparent 45%),
+    radial-gradient(circle at 80% 0%, #1d3557 0%, transparent 40%),
+    linear-gradient(180deg, #162442 0%, #0d1526 100%);
+  color: var(--ink-light);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* 像素圖片一律銳利放大不模糊 */
+canvas.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}

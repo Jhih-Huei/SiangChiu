@@ -1,0 +1,115 @@
+/* ============================================================
+   經典 JRPG 像素視窗與按鈕
+   ============================================================ */
+.jrpg-box {
+  background: var(--jrpg-panel);
+  border: 4px solid var(--gold);
+  box-shadow:
+    0 0 0 4px var(--pixel-outline),
+    inset 0 0 0 3px var(--jrpg-panel-dark),
+    0 8px 0 0 rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+}
+
+.parchment-box {
+  background: var(--jrpg-parchment);
+  color: var(--ink-dark);
+  border: 4px solid var(--gold-dark);
+  box-shadow:
+    0 0 0 4px var(--pixel-outline),
+    inset 0 0 0 3px #ffffff,
+    0 6px 0 0 rgba(0, 0, 0, 0.28);
+  border-radius: 6px;
+}
+
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 1.08rem;
+  padding: 12px 20px;
+  border: 3px solid var(--pixel-outline);
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  background: var(--cobalt);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 var(--cobalt-dark),
+    0 4px 0 var(--pixel-outline);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.px-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.px-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 var(--cobalt-dark),
+    0 1px 0 var(--pixel-outline);
+}
+
+.px-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.px-btn.gold {
+  background: var(--gold);
+  color: var(--ink-dark);
+  box-shadow:
+    inset 0 3px 0 #fff3b0,
+    inset 0 -4px 0 var(--gold-dark),
+    0 4px 0 var(--pixel-outline);
+}
+
+.px-btn.green {
+  background: var(--emerald);
+  box-shadow:
+    inset 0 3px 0 #7ce8a0,
+    inset 0 -4px 0 var(--emerald-dark),
+    0 4px 0 var(--pixel-outline);
+}
+
+.px-btn.red {
+  background: var(--crimson);
+  box-shadow:
+    inset 0 3px 0 #ff8c8c,
+    inset 0 -4px 0 var(--crimson-dark),
+    0 4px 0 var(--pixel-outline);
+}
+
+.px-btn.orange {
+  background: var(--orange);
+  box-shadow:
+    inset 0 3px 0 #ffbe78,
+    inset 0 -4px 0 var(--orange-dark),
+    0 4px 0 var(--pixel-outline);
+}
+
+.px-btn.ghost {
+  background: #273c6b;
+  box-shadow:
+    inset 0 3px 0 #4462a3,
+    inset 0 -4px 0 #152342,
+    0 4px 0 var(--pixel-outline);
+}
+
+.px-btn.sm {
+  font-size: 0.92rem;
+  padding: 8px 13px;
+}
+
+.px-btn.lg {
+  font-size: 1.25rem;
+  padding: 15px 26px;
+}
