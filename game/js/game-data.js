@@ -165,8 +165,9 @@
     }
   ];
 
-  // ---- 戰鬥卡牌 ----
+  // ---- 戰鬥卡牌（基礎招式 + 打敗怪物習得之技能） ----
   const CARDS = [
+    // 基礎招式（初始擁有）
     {
       id: "hero_slash",
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]斬[ㄓㄢˇ]",
@@ -174,31 +175,10 @@
       art: "slash",
       sfx: "slash",
       color: "red",
+      starter: true,
       basePower: 7,
       atkScale: 1.0,
       descZy: "用[ㄩㄥˋ]力[ㄌㄧˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"
-    },
-    {
-      id: "fireball",
-      nameZy: "火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]術[ㄕㄨˋ]",
-      type: "attack",
-      art: "fire",
-      sfx: "fire",
-      color: "orange",
-      basePower: 10,
-      atkScale: 1.15,
-      descZy: "發[ㄈㄚ]射[ㄕㄜˋ]燙[ㄊㄤˋ]燙[ㄊㄤˋ]的[˙ㄉㄜ]大[ㄉㄚˋ]火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]！"
-    },
-    {
-      id: "thunder",
-      nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",
-      type: "attack",
-      art: "thunder",
-      sfx: "thunder",
-      color: "gold",
-      basePower: 12,
-      atkScale: 1.25,
-      descZy: "呼[ㄏㄨ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]轟[ㄏㄨㄥ]隆[ㄌㄨㄥˊ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！"
     },
     {
       id: "guard_shield",
@@ -207,6 +187,7 @@
       art: "shield",
       sfx: "shield",
       color: "blue",
+      starter: true,
       baseShield: 8,
       defScale: 1.2,
       chipDamage: 3,
@@ -219,9 +200,78 @@
       art: "heal",
       sfx: "heal",
       color: "green",
+      starter: true,
       baseHeal: 12,
       hpScale: 0.25,
       descZy: "喝[ㄏㄜ]下[ㄒㄧㄚˋ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]，補[ㄅㄨˇ]滿[ㄇㄢˇ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"
+    },
+
+    // 打敗指定怪物即可習得之技能
+    {
+      id: "wind_slash",
+      nameZy: "疾[ㄐㄧˊ]風[ㄈㄥ]連[ㄌㄧㄢˊ]斬[ㄓㄢˇ]",
+      type: "attack",
+      art: "slash",
+      sfx: "slash",
+      color: "red",
+      isSkill: true,
+      unlockStageId: "zh_1",
+      basePower: 9,
+      atkScale: 1.1,
+      descZy: "快[ㄎㄨㄞˋ]速[ㄙㄨˋ]連[ㄌㄧㄢˊ]續[ㄒㄩˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]！"
+    },
+    {
+      id: "iron_guard",
+      nameZy: "鋼[ㄍㄤ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]壘[ㄌㄟˇ]",
+      type: "shield",
+      art: "shield",
+      sfx: "shield",
+      color: "blue",
+      isSkill: true,
+      unlockStageId: "zh_3",
+      baseShield: 13,
+      defScale: 1.4,
+      chipDamage: 5,
+      descZy: "超[ㄔㄠ]強[ㄑㄧㄤˊ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]守[ㄕㄡˇ]護[ㄏㄨˋ]！"
+    },
+    {
+      id: "holy_heal",
+      nameZy: "聖[ㄕㄥˋ]光[ㄍㄨㄤ]治[ㄓˋ]癒[ㄩˋ]",
+      type: "heal",
+      art: "heal",
+      sfx: "heal",
+      color: "green",
+      isSkill: true,
+      unlockStageId: "en_3",
+      baseHeal: 18,
+      hpScale: 0.35,
+      descZy: "大[ㄉㄚˋ]量[ㄌㄧㄤˋ]回[ㄏㄨㄟˊ]復[ㄈㄨˋ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"
+    },
+    {
+      id: "fireball",
+      nameZy: "火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]術[ㄕㄨˋ]",
+      type: "attack",
+      art: "fire",
+      sfx: "fire",
+      color: "orange",
+      isSkill: true,
+      unlockStageId: "ma_1",
+      basePower: 11,
+      atkScale: 1.2,
+      descZy: "發[ㄈㄚ]射[ㄕㄜˋ]燙[ㄊㄤˋ]燙[ㄊㄤˋ]的[˙ㄉㄜ]大[ㄉㄚˋ]火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]！"
+    },
+    {
+      id: "thunder",
+      nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",
+      type: "attack",
+      art: "thunder",
+      sfx: "thunder",
+      color: "gold",
+      isSkill: true,
+      unlockStageId: "sc_2",
+      basePower: 13,
+      atkScale: 1.3,
+      descZy: "呼[ㄏㄨ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]轟[ㄏㄨㄥ]隆[ㄌㄨㄥˊ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！"
     },
     {
       id: "star_burst",
@@ -230,8 +280,10 @@
       art: "star",
       sfx: "thunder",
       color: "gold",
-      basePower: 16,
-      atkScale: 1.4,
+      isSkill: true,
+      unlockStageId: "boss_1",
+      basePower: 17,
+      atkScale: 1.45,
       descZy: "超[ㄔㄠ]級[ㄐㄧˊ]強[ㄑㄧㄤˊ]力[ㄌㄧˋ]的[˙ㄉㄜ]星[ㄒㄧㄥ]星[ㄒㄧㄥ]衝[ㄔㄨㄥ]擊[ㄐㄧˊ]！"
     }
   ];
@@ -710,18 +762,38 @@
     return { maxHp, atk, def };
   }
 
-  function getHeroDeck(player) {
-    // 基礎牌組 + 裝備解鎖特殊強卡
-    const deck = ["hero_slash", "hero_slash", "guard_shield", "heal_potion", "fireball"];
-    const eq = player.equipment || {};
-    ["weapon", "shield", "armor", "helmet", "cape"].forEach((slot) => {
-      const item = getItemById(eq[slot], slot);
-      if (item && item.bonusCard) {
-        deck.push(item.bonusCard);
+  const DEFAULT_CARDS_SNAPSHOT = CARDS.map((c) => ({ ...c }));
+
+  function getSkills() {
+    return CARDS.filter((c) => c.isSkill);
+  }
+
+  function getSkillByStageId(stageId) {
+    return CARDS.find((c) => c.isSkill && c.unlockStageId === stageId) || null;
+  }
+
+  function getLearnedSkillIds(player) {
+    const learned = new Set(Array.isArray(player && player.learnedSkills) ? player.learnedSkills : []);
+    const cleared = new Set(Array.isArray(player && player.clearedStages) ? player.clearedStages : []);
+    getSkills().forEach((sk) => {
+      if (sk.unlockStageId && cleared.has(sk.unlockStageId)) {
+        learned.add(sk.id);
       }
     });
-    if ((player.level || 1) >= 4) deck.push("thunder");
-    if ((player.level || 1) >= 7) deck.push("star_burst");
+    return getSkills().filter((sk) => learned.has(sk.id)).map((sk) => sk.id);
+  }
+
+  function getActiveSkillIds(player) {
+    const disabled = new Set(Array.isArray(player && player.disabledSkills) ? player.disabledSkills : []);
+    return getLearnedSkillIds(player).filter((id) => !disabled.has(id));
+  }
+
+  function getHeroDeck(player) {
+    // 基礎三張基本招式 + 打敗怪物習得並啟用的技能
+    const deck = ["hero_slash", "guard_shield", "heal_potion"];
+    getActiveSkillIds(player).forEach((skillId) => {
+      if (!deck.includes(skillId)) deck.push(skillId);
+    });
     return deck;
   }
 
@@ -745,6 +817,8 @@
         cape: "none"
       },
       ownedItems: ["wood_sword", "cloth_tunic"],
+      learnedSkills: [],
+      disabledSkills: [],
       clearedStages: [],
       wins: 0,
       updatedAt: ""
@@ -798,25 +872,41 @@
     }
 
     if (Array.isArray(catalog.cards) && catalog.cards.length) {
+      const defaultMap = new Map(DEFAULT_CARDS_SNAPSHOT.map((c) => [c.id, c]));
+      const seenCardIds = new Set();
       const nextCards = catalog.cards
         .filter((c) => c && c.id)
-        .map((c) => ({
-          id: String(c.id),
-          nameZy: String(c.nameZy || c.id),
-          type: String(c.type || "attack"),
-          art: String(c.art || "slash"),
-          artUrl: c.artUrl ? String(c.artUrl) : "",
-          sfx: String(c.sfx || "slash"),
-          color: String(c.color || "red"),
-          basePower: Number(c.basePower) || 0,
-          atkScale: Number(c.atkScale) || 1,
-          baseShield: Number(c.baseShield) || 0,
-          defScale: Number(c.defScale) || 1,
-          chipDamage: Number(c.chipDamage) || 0,
-          baseHeal: Number(c.baseHeal) || 0,
-          hpScale: Number(c.hpScale) || 0.2,
-          descZy: String(c.descZy || "")
-        }));
+        .map((c) => {
+          const id = String(c.id);
+          seenCardIds.add(id);
+          const defCard = defaultMap.get(id) || {};
+          return {
+            id,
+            nameZy: String(c.nameZy || defCard.nameZy || id),
+            type: String(c.type || defCard.type || "attack"),
+            art: String(c.art || defCard.art || "slash"),
+            artUrl: c.artUrl ? String(c.artUrl) : "",
+            sfx: String(c.sfx || defCard.sfx || "slash"),
+            color: String(c.color || defCard.color || "red"),
+            starter: c.starter !== undefined ? !!c.starter : !!defCard.starter,
+            isSkill: c.isSkill !== undefined ? !!c.isSkill : !!defCard.isSkill,
+            unlockStageId: c.unlockStageId ? String(c.unlockStageId) : defCard.unlockStageId,
+            basePower: Number(c.basePower) || 0,
+            atkScale: Number(c.atkScale) || 1,
+            baseShield: Number(c.baseShield) || 0,
+            defScale: Number(c.defScale) || 1,
+            chipDamage: Number(c.chipDamage) || 0,
+            baseHeal: Number(c.baseHeal) || 0,
+            hpScale: Number(c.hpScale) || 0.2,
+            descZy: String(c.descZy || defCard.descZy || "")
+          };
+        });
+      // 若遠端試算表尚未補入新增的預設技能，自動保留內建技能
+      DEFAULT_CARDS_SNAPSHOT.forEach((defCard) => {
+        if (!seenCardIds.has(defCard.id)) {
+          nextCards.push({ ...defCard });
+        }
+      });
       if (nextCards.length) {
         CARDS.length = 0;
         nextCards.forEach((x) => CARDS.push(x));
@@ -878,6 +968,10 @@
     SUBJECT_LABELS,
     getItemById,
     getCardById,
+    getSkills,
+    getSkillByStageId,
+    getLearnedSkillIds,
+    getActiveSkillIds,
     getWorldById,
     getStageById,
     expForNextLevel,

@@ -710,13 +710,28 @@ canvas.pixel-canvas {
   font-weight: 800;
 }
 
+.stage-skill-box {
+  background: #e4eeff;
+  border: 2px solid #4875c7;
+  color: #163063;
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
 .reward-icon-canvas {
   width: 34px;
   height: 34px;
 }
 
 /* ============================================================
-   畫面 4：紙娃娃換裝間 (Paper Doll Dressing Room)
+   畫面 4：裝備 (Paper Doll Equipment)
    ============================================================ */
 .wardrobe-layout {
   display: grid;
@@ -827,6 +842,93 @@ canvas.pixel-canvas {
   font-size: 0.86rem;
   font-weight: 800;
   color: #215999;
+}
+
+/* ============================================================
+   畫面 4B：技能 (打敗怪物習得)
+   ============================================================ */
+.skills-count-pill {
+  background: #101d3a;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.skill-card {
+  background: var(--jrpg-parchment);
+  color: var(--ink-dark);
+  border: 4px solid var(--pixel-outline);
+  border-radius: 10px;
+  padding: 14px 12px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  box-shadow:
+    inset 0 4px 0 #ffffff,
+    inset 0 -5px 0 #d9c290,
+    0 5px 0 var(--pixel-outline);
+  transition: transform 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.skill-card.card-red    { border-top: 10px solid var(--crimson); }
+.skill-card.card-orange { border-top: 10px solid var(--orange); }
+.skill-card.card-gold   { border-top: 10px solid var(--gold-dark); }
+.skill-card.card-blue   { border-top: 10px solid var(--cobalt); }
+.skill-card.card-green  { border-top: 10px solid var(--emerald); }
+
+.skill-card:hover:not(.locked) {
+  transform: translateY(-4px);
+}
+
+.skill-card:active:not(.locked) {
+  transform: translateY(2px);
+}
+
+.skill-card.active {
+  background: #e6ffed;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px var(--emerald), 0 5px 0 var(--pixel-outline);
+}
+
+.skill-card.locked {
+  opacity: 0.62;
+  filter: grayscale(0.85);
+  cursor: not-allowed;
+}
+
+.skill-status-pill {
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #e8dec5;
+  color: #5a4d3c;
+  border: 2px solid #c5b38a;
+  line-height: 1.45;
+}
+
+.skill-card.active .skill-status-pill {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald-dark);
+}
+
+.skill-card.locked .skill-status-pill {
+  background: #d8dce6;
+  color: #3a4052;
+  border-color: #9aa3b8;
 }
 
 /* ============================================================

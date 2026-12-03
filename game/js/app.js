@@ -74,12 +74,15 @@
   function initStaticLabels() {
     $("banner-heading").innerHTML = zy("小[ㄒㄧㄠˇ]一[ㄧ]勇[ㄩㄥˇ]者[ㄓㄜˇ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]大[ㄉㄚˋ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]");
     $("banner-sub").innerHTML = zy("請[ㄑㄧㄥˇ]點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]你[ㄋㄧˇ]的[˙ㄉㄜ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]");
-    $("btn-open-wardrobe").innerHTML = "🎽 " + zy("換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]間[ㄐㄧㄢ]");
+    $("btn-open-wardrobe").innerHTML = "🛡️ " + zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]");
+    $("btn-open-skills").innerHTML = "⚡ " + zy("技[ㄐㄧˋ]能[ㄋㄥˊ]");
     $("btn-logout-seat").innerHTML = "🔄 " + zy("換[ㄏㄨㄢˋ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]");
     $("hub-world-heading").innerHTML = "🗺️ " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]");
     $("btn-stages-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
     $("btn-wardrobe-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
-    $("wardrobe-heading").innerHTML = "🎽 " + zy("換[ㄏㄨㄢˋ]裝[ㄓㄨㄤ]間[ㄐㄧㄢ]");
+    $("wardrobe-heading").innerHTML = "🛡️ " + zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]");
+    $("btn-skills-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
+    $("skills-heading").innerHTML = "⚡ " + zy("技[ㄐㄧˋ]能[ㄋㄥˊ]");
     $("wardrobe-style-label").innerHTML = zy("外[ㄨㄞˋ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
     $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
     $("battle-hand-heading").innerHTML = "🃏 " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]");
@@ -126,6 +129,11 @@
       openWardrobeScreen();
     });
 
+    $("btn-open-skills").addEventListener("click", () => {
+      Audio.playSfx("click");
+      openSkillsScreen();
+    });
+
     $("btn-logout-seat").addEventListener("click", () => {
       Audio.playSfx("click");
       State.player = null;
@@ -143,6 +151,12 @@
     });
 
     $("btn-wardrobe-back").addEventListener("click", () => {
+      Audio.playSfx("click");
+      renderHubScreen();
+      showScreen("screen-hub");
+    });
+
+    $("btn-skills-back").addEventListener("click", () => {
       Audio.playSfx("click");
       renderHubScreen();
       showScreen("screen-hub");
@@ -493,6 +507,7 @@
     State.selectedWorldId = worldId;
     const world = Data.getWorldById(worldId);
     const cleared = new Set(State.player.clearedStages || []);
+    const learnedSkills = new Set(Data.getLearnedSkillIds(State.player));
 
     $("stages-world-title").innerHTML = `${world.icon} ${zy(world.nameZy)}`;
     const list = $("stage-list");
@@ -501,6 +516,8 @@
     world.stages.forEach((st, idx) => {
       const isCleared = cleared.has(st.id);
       const rewardItem = Data.getItemById(st.dropItem);
+      const rewardSkill = Data.getSkillByStageId(st.id);
+      const skillLearned = rewardSkill && learnedSkills.has(rewardSkill.id);
 
       const card = document.createElement("div");
       card.className = "parchment-box stage-card";
@@ -520,7 +537,13 @@
         ${rewardItem ? `
           <div class="stage-reward-box">
             <canvas class="pixel-canvas reward-icon-canvas"></canvas>
-            <span>🎁 ${zy("掉[ㄉㄧㄠˋ]落[ㄌㄨㄛˋ]")}：${zy(rewardItem.nameZy)}</span>
+            <span>🎁 ${zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]")}：${zy(rewardItem.nameZy)}</span>
+          </div>
+        ` : ""}
+        ${rewardSkill ? `
+          <div class="stage-skill-box">
+            <canvas class="pixel-canvas reward-icon-canvas stage-skill-icon"></canvas>
+            <span>⚡ ${zy("技[ㄐㄧˋ]能[ㄋㄥˊ]")}：${zy(rewardSkill.nameZy)}${skillLearned ? " ✅" : ""}</span>
           </div>
         ` : ""}
         <button class="px-btn ${st.isBoss ? "red" : "green"} lg" style="width:100%;" type="button">
@@ -531,6 +554,9 @@
       Art.drawMonster(card.querySelector(".stage-monster-canvas"), st.spriteUrl || st.monsterId, st.monsterId);
       if (rewardItem) {
         Art.drawItemIcon(card.querySelector(".reward-icon-canvas"), rewardItem.iconUrl || rewardItem.id, rewardItem.id);
+      }
+      if (rewardSkill) {
+        Art.drawCardArt(card.querySelector(".stage-skill-icon"), rewardSkill.artUrl || rewardSkill.art, rewardSkill.art);
       }
 
       card.querySelector("button").addEventListener("click", () => {
@@ -545,7 +571,7 @@
   }
 
   // ============================================================
-  // 畫面 4：紙娃娃換裝間 (Paper Doll Wardrobe)
+  // 畫面 4：裝備 (Paper Doll Equipment)
   // ============================================================
   const WARDROBE_SLOTS = [
     { key: "weapon", icon: "⚔️", labelZy: "武[ㄨˇ]器[ㄑㄧˋ]" },
@@ -671,6 +697,79 @@
   }
 
   // ============================================================
+  // 畫面 4B：技能 (打敗怪物習得)
+  // ============================================================
+  function openSkillsScreen() {
+    renderSkills();
+    showScreen("screen-skills");
+  }
+
+  function renderSkills() {
+    const p = State.player;
+    if (!p) return;
+    const stats = Data.calcHeroStats(p);
+    const allSkills = Data.getSkills();
+    const learnedSet = new Set(Data.getLearnedSkillIds(p));
+    const activeSet = new Set(Data.getActiveSkillIds(p));
+
+    $("skills-count-pill").textContent = `已習得 ${learnedSet.size} / ${allSkills.length}`;
+
+    const grid = $("skills-grid");
+    grid.innerHTML = "";
+
+    allSkills.forEach((sk) => {
+      const isLearned = learnedSet.has(sk.id);
+      const isActive = isLearned && activeSet.has(sk.id);
+      const val = calcCardEffectValues(sk, stats);
+      let powerText = "";
+      if (sk.type === "attack") powerText = `⚔️ ${val.damage}`;
+      else if (sk.type === "shield") powerText = `🛡️ +${val.shield}`;
+      else if (sk.type === "heal") powerText = `❤️ +${val.heal}`;
+
+      const stageInfo = sk.unlockStageId ? Data.getStageById(sk.unlockStageId) : null;
+      const monsterNameZy = stageInfo ? stageInfo.stage.nameZy : "怪[ㄍㄨㄞˋ]物[ㄨˋ]";
+      const monsterNamePlain = stripZy(monsterNameZy);
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `skill-card card-${sk.color}` + (isActive ? " active" : "") + (!isLearned ? " locked" : "");
+      card.innerHTML = `
+        <div class="card-art-frame">
+          <canvas class="pixel-canvas card-art-canvas"></canvas>
+        </div>
+        <div class="card-title">${zy(sk.nameZy)}</div>
+        <div class="card-power-pill">${powerText}</div>
+        <div class="skill-status-pill">${
+          !isLearned
+            ? `🔒 ${zy("打[ㄉㄚˇ]敗[ㄅㄞˋ]")}「${zy(monsterNameZy)}」`
+            : (isActive ? `✅ ${zy("使[ㄕˇ]用[ㄩㄥˋ]中[ㄓㄨㄥ]")}` : `💤 ${zy("未[ㄨㄟˋ]啟[ㄑㄧˇ]用[ㄩㄥˋ]")}`)
+        }</div>
+      `;
+
+      Art.drawCardArt(card.querySelector("canvas"), sk.artUrl || sk.art, sk.art);
+
+      card.addEventListener("click", () => {
+        if (!isLearned) {
+          Audio.playSfx("pinErr");
+          showToast(`打敗「${monsterNamePlain}」就能習得這個技能！`);
+          return;
+        }
+        Audio.playSfx("equip");
+        if (!Array.isArray(p.disabledSkills)) p.disabledSkills = [];
+        if (p.disabledSkills.includes(sk.id)) {
+          p.disabledSkills = p.disabledSkills.filter((id) => id !== sk.id);
+        } else {
+          p.disabledSkills.push(sk.id);
+        }
+        renderSkills();
+        syncCurrentPlayer(true);
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  // ============================================================
   // 畫面 5：日式 RPG 卡牌回合制戰鬥引擎
   // ============================================================
   function startBattle(world, stage) {
@@ -716,11 +815,17 @@
     const picked = [];
     // 確保每回合至少有一張攻擊卡，讓小朋友每回合都能推進戰鬥
     const attackCards = deck.filter((id) => Data.getCardById(id).type === "attack");
-    picked.push(attackCards[Math.floor(Math.random() * attackCards.length)]);
+    const firstAtk = attackCards[Math.floor(Math.random() * attackCards.length)];
+    if (firstAtk) picked.push(firstAtk);
 
+    // 優先從剩餘不重複的牌（含已習得技能）抽取，讓已學到的技能容易出場
+    const remaining = deck.filter((id) => !picked.includes(id));
+    remaining.sort(() => Math.random() - 0.5);
+    while (picked.length < 3 && remaining.length > 0) {
+      picked.push(remaining.shift());
+    }
     while (picked.length < 3) {
-      const cid = deck[Math.floor(Math.random() * deck.length)];
-      picked.push(cid);
+      picked.push(deck[Math.floor(Math.random() * deck.length)]);
     }
     // 隨機洗牌順序
     picked.sort(() => Math.random() - 0.5);
@@ -762,19 +867,22 @@
     $("battle-log-box").innerHTML = `💬 <span>${zy(zyText)}</span>`;
   }
 
-  function calcCardEffectValues(card) {
+  function calcCardEffectValues(card, customStats) {
     const b = State.battle;
+    const atk = customStats ? customStats.atk : (b ? b.heroAtk : 5);
+    const def = customStats ? customStats.def : (b ? b.heroDef : 2);
+    const maxHp = customStats ? customStats.maxHp : (b ? b.heroMaxHp : 28);
     if (card.type === "attack") {
-      return { damage: Math.round(card.basePower + b.heroAtk * (card.atkScale || 1)) };
+      return { damage: Math.round(card.basePower + atk * (card.atkScale || 1)) };
     }
     if (card.type === "shield") {
       return {
-        shield: Math.round(card.baseShield + b.heroDef * (card.defScale || 1)),
+        shield: Math.round(card.baseShield + def * (card.defScale || 1)),
         damage: card.chipDamage || 0
       };
     }
     if (card.type === "heal") {
-      return { heal: Math.round(card.baseHeal + b.heroMaxHp * (card.hpScale || 0.2)) };
+      return { heal: Math.round(card.baseHeal + maxHp * (card.hpScale || 0.2)) };
     }
     return {};
   }
@@ -1007,6 +1115,8 @@
     const p = State.player;
     Audio.playSfx("victory");
 
+    const prevLearnedSkills = new Set(Data.getLearnedSkillIds(p));
+
     p.wins = (p.wins || 0) + 1;
     if (!p.clearedStages.includes(b.stage.id)) {
       p.clearedStages.push(b.stage.id);
@@ -1040,6 +1150,20 @@
       }
     });
 
+    // 處理打敗怪物習得新技能
+    const stageSkill = Data.getSkillByStageId(b.stage.id);
+    let newSkill = null;
+    if (stageSkill && !prevLearnedSkills.has(stageSkill.id)) {
+      if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
+      if (!p.learnedSkills.includes(stageSkill.id)) {
+        p.learnedSkills.push(stageSkill.id);
+      }
+      if (Array.isArray(p.disabledSkills)) {
+        p.disabledSkills = p.disabledSkills.filter((id) => id !== stageSkill.id);
+      }
+      newSkill = stageSkill;
+    }
+
     // 雲端／本機存檔
     await syncCurrentPlayer(false);
 
@@ -1058,12 +1182,34 @@
       </div>
     `;
 
+    if (newSkill) {
+      bodyHtml += `<div style="font-weight:900;color:#74c0fc;margin-bottom:8px;">⚡ ${zy("習[ㄒㄧˊ]得[ㄉㄜˊ]新[ㄒㄧㄣ]技[ㄐㄧˋ]能[ㄋㄥˊ]！")}</div>`;
+      bodyHtml += `<div id="result-skill-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;"></div>`;
+    }
+
     if (newItems.length) {
       bodyHtml += `<div style="font-weight:900;color:var(--gold);margin-bottom:8px;">🎁 ${zy("獲[ㄏㄨㄛˋ]得[ㄉㄜˊ]新[ㄒㄧㄣ]裝[ㄓㄨㄤ]備[ㄅㄟˋ]！")}</div>`;
       bodyHtml += `<div id="result-drops-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>`;
     }
 
     $("result-body").innerHTML = bodyHtml;
+
+    if (newSkill) {
+      const sWrap = $("result-skill-wrap");
+      const sBox = document.createElement("div");
+      sBox.className = "parchment-box";
+      sBox.style.padding = "10px 16px";
+      sBox.style.display = "flex";
+      sBox.style.flexDirection = "column";
+      sBox.style.alignItems = "center";
+      sBox.style.gap = "4px";
+      sBox.innerHTML = `
+        <canvas class="pixel-canvas" style="width:52px;height:52px;"></canvas>
+        <div style="font-weight:900;">${zy(newSkill.nameZy)}</div>
+      `;
+      Art.drawCardArt(sBox.querySelector("canvas"), newSkill.artUrl || newSkill.art, newSkill.art);
+      sWrap.appendChild(sBox);
+    }
 
     if (newItems.length) {
       const wrap = $("result-drops-wrap");
@@ -1101,6 +1247,20 @@
         openWardrobeScreen();
       });
       actions.appendChild(equipBtn);
+    }
+
+    if (newSkill) {
+      const skillBtn = document.createElement("button");
+      skillBtn.type = "button";
+      skillBtn.className = "px-btn orange";
+      skillBtn.innerHTML = "⚡ " + zy("查[ㄔㄚˊ]看[ㄎㄢˋ]技[ㄐㄧˋ]能[ㄋㄥˊ]");
+      skillBtn.addEventListener("click", () => {
+        Audio.playSfx("click");
+        closeModal("modal-result");
+        Audio.playBgm("town");
+        openSkillsScreen();
+      });
+      actions.appendChild(skillBtn);
     }
 
     const mapBtn = document.createElement("button");
@@ -1258,6 +1418,20 @@
         await Storage.gmUpdatePlayer(State.gmPin, p.seatId, p);
         renderGmPlayersTable();
         showToast(`🎁 已發放全部裝備給 ${p.seatId} 號！`);
+      } catch (err) {
+        showToast("❌ 失敗：" + err.message);
+      }
+    });
+
+    $("btn-gm-grant-skills").addEventListener("click", async () => {
+      const p = State.gmPlayers.find((x) => x.seatId === State.gmEditSeatId);
+      if (!p) return;
+      p.learnedSkills = Data.getSkills().map((sk) => sk.id);
+      p.disabledSkills = [];
+      try {
+        await Storage.gmUpdatePlayer(State.gmPin, p.seatId, p);
+        renderGmPlayersTable();
+        showToast(`⚡ 已讓 ${p.seatId} 號習得全部技能！`);
       } catch (err) {
         showToast("❌ 失敗：" + err.message);
       }

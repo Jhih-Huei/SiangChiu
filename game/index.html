@@ -72,6 +72,7 @@
         </div>
         <div class="hub-actions">
           <button class="px-btn gold" id="btn-open-wardrobe" type="button"></button>
+          <button class="px-btn orange" id="btn-open-skills" type="button"></button>
           <button class="px-btn ghost sm" id="btn-logout-seat" type="button"></button>
         </div>
       </div>
@@ -92,7 +93,7 @@
     </section>
 
     <!-- =====================================================
-         畫面 4：紙娃娃換裝間 (Paper Doll Dressing Room)
+         畫面 4：裝備 (Paper Doll Equipment)
          ===================================================== -->
     <section class="screen" id="screen-wardrobe">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
@@ -116,6 +117,20 @@
           <div class="equip-grid" id="wardrobe-equip-grid"></div>
         </div>
       </div>
+    </section>
+
+    <!-- =====================================================
+         畫面 4B：技能 (打敗怪物習得)
+         ===================================================== -->
+    <section class="screen" id="screen-skills">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="px-btn ghost" id="btn-skills-back" type="button"></button>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="section-heading" id="skills-heading" style="margin:0;"></h2>
+          <span class="skills-count-pill" id="skills-count-pill"></span>
+        </div>
+      </div>
+      <div class="skill-grid" id="skills-grid"></div>
     </section>
 
     <!-- =====================================================
@@ -280,6 +295,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="px-btn green sm" id="btn-gm-save-seat" type="button">💾 儲存此座號</button>
             <button class="px-btn gold sm" id="btn-gm-grant-all" type="button">🎁 給此座號全部裝備</button>
+            <button class="px-btn sm" id="btn-gm-grant-skills" type="button">⚡ 給此座號全部技能</button>
             <button class="px-btn orange sm" id="btn-gm-clear-bosses" type="button">👑 解鎖魔王城</button>
           </div>
         </div>
