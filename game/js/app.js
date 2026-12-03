@@ -546,7 +546,7 @@
         ${rewardItem ? `
           <div class="stage-reward-box">
             <canvas class="pixel-canvas reward-icon-canvas"></canvas>
-            <span>🎁 ${zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]")}：${zy(rewardItem.nameZy)}</span>
+            <span>🎁 ${zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]")}：${zy(rewardItem.nameZy)}${rewardItem.reqLevel > 1 ? ` (Lv.${rewardItem.reqLevel})` : ""}</span>
           </div>
         ` : ""}
         ${rewardSkill ? `
@@ -601,6 +601,7 @@
     Art.drawHero($("wardrobe-hero-canvas"), p.appearance, p.equipment);
 
     $("wardrobe-hero-stats").innerHTML = `
+      <span class="stat-chip">⭐ Lv.${p.level}</span>
       <span class="stat-chip">❤️ ${stats.maxHp}</span>
       <span class="stat-chip">⚔️ ${stats.atk}</span>
       <span class="stat-chip">🛡️ ${stats.def}</span>
@@ -670,10 +671,12 @@
 
     items.forEach((item) => {
       const isEquipped = (p.equipment[item.slot] || "none") === item.id;
+      const reqLv = Math.max(1, Number(item.reqLevel) || 1);
+      const meetsLevel = Data.canEquipItem(p, item);
 
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "equip-card" + (isEquipped ? " equipped" : "");
+      card.className = "equip-card" + (isEquipped ? " equipped" : "") + (!meetsLevel ? " level-locked" : "");
 
       const statParts = [];
       if (item.atk) statParts.push(`⚔️+${item.atk}`);
@@ -681,16 +684,30 @@
       if (item.hp) statParts.push(`❤️+${item.hp}`);
       const statStr = statParts.length ? statParts.join(" ") : "基礎";
 
+      let statusHtml = "";
+      if (!meetsLevel) {
+        statusHtml = `<div class="equip-req-pill locked">🔒 ${zy("需[ㄒㄩ]要[ㄧㄠˋ]")} Lv.${reqLv}</div>`;
+      } else if (isEquipped) {
+        statusHtml = `<div style="font-size:0.82rem;color:#2b8a3e;font-weight:800;">✅ 穿戴中</div>`;
+      } else if (reqLv > 1) {
+        statusHtml = `<div class="equip-req-pill">Lv.${reqLv}</div>`;
+      }
+
       card.innerHTML = `
         <canvas class="pixel-canvas equip-icon-canvas"></canvas>
         <div class="equip-name">${zy(item.nameZy)}</div>
         <div class="equip-stats">${statStr}</div>
-        ${isEquipped ? `<div style="font-size:0.82rem;color:#2b8a3e;font-weight:800;">✅ 穿戴中</div>` : ""}
+        ${statusHtml}
       `;
 
       Art.drawItemIcon(card.querySelector("canvas"), item.iconUrl || item.id, item.id);
 
       card.addEventListener("click", () => {
+        if (!meetsLevel) {
+          Audio.playSfx("pinErr");
+          showToast(`需要 Lv.${reqLv} 才能裝備（目前 Lv.${p.level}）！`);
+          return;
+        }
         Audio.playSfx("equip");
         p.equipment[item.slot] = item.id;
         renderWardrobe();
@@ -1219,6 +1236,8 @@
     if (newItems.length) {
       const wrap = $("result-drops-wrap");
       newItems.forEach((item) => {
+        const reqLv = Math.max(1, Number(item.reqLevel) || 1);
+        const canEquipNow = Data.canEquipItem(p, item);
         const box = document.createElement("div");
         box.className = "parchment-box";
         box.style.padding = "10px 14px";
@@ -1229,6 +1248,7 @@
         box.innerHTML = `
           <canvas class="pixel-canvas" style="width:52px;height:52px;"></canvas>
           <div style="font-weight:900;">${zy(item.nameZy)}</div>
+          ${!canEquipNow ? `<div style="font-size:0.82rem;font-weight:800;color:#b01e1e;">🔒 ${zy("需[ㄒㄩ]要[ㄧㄠˋ]")} Lv.${reqLv}</div>` : ""}
         `;
         Art.drawItemIcon(box.querySelector("canvas"), item.iconUrl || item.id, item.id);
         wrap.appendChild(box);
@@ -1238,20 +1258,33 @@
     const actions = $("result-actions");
     actions.innerHTML = "";
 
-    if (newItems.length) {
+    const equipableNewItems = newItems.filter((it) => Data.canEquipItem(p, it));
+    if (equipableNewItems.length) {
       const equipBtn = document.createElement("button");
       equipBtn.type = "button";
       equipBtn.className = "px-btn gold";
       equipBtn.innerHTML = "✨ " + zy("馬[ㄇㄚˇ]上[ㄕㄤˋ]穿[ㄔㄨㄢ]上[ㄕㄤˋ]去[ㄑㄩˋ]！");
       equipBtn.addEventListener("click", async () => {
         Audio.playSfx("equip");
-        newItems.forEach((it) => { p.equipment[it.slot] = it.id; });
+        equipableNewItems.forEach((it) => { p.equipment[it.slot] = it.id; });
         await syncCurrentPlayer(false);
         closeModal("modal-result");
         Audio.playBgm("town");
         openWardrobeScreen();
       });
       actions.appendChild(equipBtn);
+    } else if (newItems.length) {
+      const viewEquipBtn = document.createElement("button");
+      viewEquipBtn.type = "button";
+      viewEquipBtn.className = "px-btn gold";
+      viewEquipBtn.innerHTML = "🛡️ " + zy("查[ㄔㄚˊ]看[ㄎㄢˋ]裝[ㄓㄨㄤ]備[ㄅㄟˋ]");
+      viewEquipBtn.addEventListener("click", () => {
+        Audio.playSfx("click");
+        closeModal("modal-result");
+        Audio.playBgm("town");
+        openWardrobeScreen();
+      });
+      actions.appendChild(viewEquipBtn);
     }
 
     if (newSkill) {
@@ -1337,7 +1370,20 @@
       if ($("screen-seats").classList.contains("active")) {
         loadSeatsScreen();
       } else if (State.player) {
-        renderHubScreen();
+        const latest = State.gmPlayers.find((x) => Number(x.seatId) === Number(State.player.seatId));
+        if (latest) {
+          State.player = JSON.parse(JSON.stringify(latest));
+          State.currentPin = latest.pin;
+        }
+        if ($("screen-wardrobe").classList.contains("active")) {
+          renderWardrobe();
+        } else if ($("screen-skills").classList.contains("active")) {
+          renderSkills();
+        } else if ($("screen-stages").classList.contains("active") && State.selectedWorldId) {
+          openStagesScreen(State.selectedWorldId);
+        } else {
+          renderHubScreen();
+        }
       }
     });
 

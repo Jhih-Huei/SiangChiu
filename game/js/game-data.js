@@ -6,31 +6,31 @@
   const EQUIPMENT = [
     // ---- 武器 (weapon) ----
     {
-      id: "wood_sword", slot: "weapon",
+      id: "wood_sword", slot: "weapon", reqLevel: 1,
       nameZy: "木[ㄇㄨˋ]頭[ㄊㄡˊ]小[ㄒㄧㄠˇ]劍[ㄐㄧㄢˋ]",
       atk: 2, def: 0, hp: 0, starter: true,
       descZy: "新[ㄒㄧㄣ]手[ㄕㄡˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]的[˙ㄉㄜ]第[ㄉㄧˋ]一[ㄧ]把[ㄅㄚˇ]劍[ㄐㄧㄢˋ]"
     },
     {
-      id: "iron_sword", slot: "weapon",
+      id: "iron_sword", slot: "weapon", reqLevel: 3,
       nameZy: "亮[ㄌㄧㄤˋ]晶[ㄐㄧㄥ]晶[ㄐㄧㄥ]鐵[ㄊㄧㄝˇ]劍[ㄐㄧㄢˋ]",
       atk: 5, def: 0, hp: 0,
       descZy: "攻[ㄍㄨㄥ]擊[ㄐㄧˊ]力[ㄌㄧˋ]變[ㄅㄧㄢˋ]強[ㄑㄧㄤˊ]囉[˙ㄌㄛ]！"
     },
     {
-      id: "flame_sword", slot: "weapon",
+      id: "flame_sword", slot: "weapon", reqLevel: 5,
       nameZy: "烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]",
       atk: 8, def: 0, hp: 5, bonusCard: "fireball",
       descZy: "帶[ㄉㄞˋ]著[˙ㄓㄜ]火[ㄏㄨㄛˇ]焰[ㄧㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]的[˙ㄉㄜ]神[ㄕㄣˊ]劍[ㄐㄧㄢˋ]"
     },
     {
-      id: "thunder_wand", slot: "weapon",
+      id: "thunder_wand", slot: "weapon", reqLevel: 7,
       nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]魔[ㄇㄛˊ]法[ㄈㄚˇ]杖[ㄓㄤˋ]",
       atk: 10, def: 1, hp: 5, bonusCard: "thunder",
       descZy: "召[ㄓㄠˋ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"
     },
     {
-      id: "star_blade", slot: "weapon",
+      id: "star_blade", slot: "weapon", reqLevel: 9,
       nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]",
       atk: 14, def: 2, hp: 10, bonusCard: "star_burst",
       descZy: "打[ㄉㄚˇ]敗[ㄅㄞˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]！"
@@ -38,31 +38,31 @@
 
     // ---- 盾牌 (shield) ----
     {
-      id: "none", slot: "shield",
+      id: "none", slot: "shield", reqLevel: 1,
       nameZy: "沒[ㄇㄟˊ]有[ㄧㄡˇ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]",
       atk: 0, def: 0, hp: 0, starter: true,
       descZy: "雙[ㄕㄨㄤ]手[ㄕㄡˇ]輕[ㄑㄧㄥ]鬆[ㄙㄨㄥ]出[ㄔㄨ]發[ㄈㄚ]"
     },
     {
-      id: "wood_shield", slot: "shield",
+      id: "wood_shield", slot: "shield", reqLevel: 2,
       nameZy: "小[ㄒㄧㄠˇ]木[ㄇㄨˋ]盾[ㄉㄨㄣˋ]",
       atk: 0, def: 2, hp: 4,
       descZy: "擋[ㄉㄤˇ]住[ㄓㄨˋ]小[ㄒㄧㄠˇ]怪[ㄍㄨㄞˋ]物[ㄨˋ]的[˙ㄉㄜ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]"
     },
     {
-      id: "iron_shield", slot: "shield",
+      id: "iron_shield", slot: "shield", reqLevel: 4,
       nameZy: "騎[ㄑㄧˊ]士[ㄕˋ]鐵[ㄊㄧㄝˇ]盾[ㄉㄨㄣˋ]",
       atk: 0, def: 4, hp: 8,
       descZy: "非[ㄈㄟ]常[ㄔㄤˊ]堅[ㄐㄧㄢ]固[ㄍㄨˋ]的[˙ㄉㄜ]銀[ㄧㄣˊ]色[ㄙㄜˋ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]"
     },
     {
-      id: "holy_shield", slot: "shield",
+      id: "holy_shield", slot: "shield", reqLevel: 7,
       nameZy: "聖[ㄕㄥˋ]光[ㄍㄨㄤ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]盾[ㄉㄨㄣˋ]",
       atk: 1, def: 6, hp: 12,
       descZy: "閃[ㄕㄢˇ]耀[ㄧㄠˋ]金[ㄐㄧㄣ]光[ㄍㄨㄤ]保[ㄅㄠˇ]護[ㄏㄨˋ]勇[ㄩㄥˇ]者[ㄓㄜˇ]"
     },
     {
-      id: "rainbow_shield", slot: "shield",
+      id: "rainbow_shield", slot: "shield", reqLevel: 9,
       nameZy: "彩[ㄘㄞˇ]虹[ㄏㄨㄥˊ]星[ㄒㄧㄥ]盾[ㄉㄨㄣˋ]",
       atk: 2, def: 8, hp: 16,
       descZy: "七[ㄑㄧ]彩[ㄘㄞˇ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]守[ㄕㄡˇ]護[ㄏㄨˋ]全[ㄑㄩㄢˊ]身[ㄕㄣ]！"
@@ -70,31 +70,31 @@
 
     // ---- 盔甲 (armor) ----
     {
-      id: "cloth_tunic", slot: "armor",
+      id: "cloth_tunic", slot: "armor", reqLevel: 1,
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]布[ㄅㄨˋ]衣[ㄧ]",
       atk: 0, def: 1, hp: 5, starter: true,
       descZy: "舒[ㄕㄨ]服[ㄈㄨˊ]又[ㄧㄡˋ]好[ㄏㄠˇ]跑[ㄆㄠˇ]跳[ㄊㄧㄠˋ]的[˙ㄉㄜ]衣[ㄧ]服[ㄈㄨˊ]"
     },
     {
-      id: "leather_vest", slot: "armor",
+      id: "leather_vest", slot: "armor", reqLevel: 3,
       nameZy: "森[ㄙㄣ]林[ㄌㄧㄣˊ]皮[ㄆㄧˊ]甲[ㄐㄧㄚˇ]",
       atk: 1, def: 2, hp: 10,
       descZy: "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]家[ㄐㄧㄚ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]穿[ㄔㄨㄢ]的[˙ㄉㄜ]皮[ㄆㄧˊ]背[ㄅㄟˋ]心[ㄒㄧㄣ]"
     },
     {
-      id: "silver_armor", slot: "armor",
+      id: "silver_armor", slot: "armor", reqLevel: 5,
       nameZy: "白[ㄅㄞˊ]銀[ㄧㄣˊ]鎧[ㄎㄞˇ]甲[ㄐㄧㄚˇ]",
       atk: 1, def: 4, hp: 16,
       descZy: "亮[ㄌㄧㄤˋ]閃[ㄕㄢˇ]閃[ㄕㄢˇ]的[˙ㄉㄜ]騎[ㄑㄧˊ]士[ㄕˋ]盔[ㄎㄨㄟ]甲[ㄐㄧㄚˇ]"
     },
     {
-      id: "star_robe", slot: "armor",
+      id: "star_robe", slot: "armor", reqLevel: 7,
       nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]魔[ㄇㄛˊ]法[ㄈㄚˇ]袍[ㄆㄠˊ]",
       atk: 3, def: 4, hp: 18,
       descZy: "繡[ㄒㄧㄡˋ]滿[ㄇㄢˇ]星[ㄒㄧㄥ]星[ㄒㄧㄥ]的[˙ㄉㄜ]神[ㄕㄣˊ]奇[ㄑㄧˊ]長[ㄔㄤˊ]袍[ㄆㄠˊ]"
     },
     {
-      id: "dragon_armor", slot: "armor",
+      id: "dragon_armor", slot: "armor", reqLevel: 9,
       nameZy: "紅[ㄏㄨㄥˊ]龍[ㄌㄨㄥˊ]神[ㄕㄣˊ]甲[ㄐㄧㄚˇ]",
       atk: 4, def: 7, hp: 25,
       descZy: "最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]的[˙ㄉㄜ]龍[ㄌㄨㄥˊ]鱗[ㄌㄧㄣˊ]甲[ㄐㄧㄚˇ]"
@@ -102,37 +102,37 @@
 
     // ---- 頭飾 (helmet) ----
     {
-      id: "none", slot: "helmet",
+      id: "none", slot: "helmet", reqLevel: 1,
       nameZy: "不[ㄅㄨˋ]戴[ㄉㄞˋ]帽[ㄇㄠˋ]子[˙ㄗ]",
       atk: 0, def: 0, hp: 0, starter: true,
       descZy: "露[ㄌㄨˋ]出[ㄔㄨ]帥[ㄕㄨㄞˋ]氣[ㄑㄧˋ]髮[ㄈㄚˇ]型[ㄒㄧㄥˊ]"
     },
     {
-      id: "red_bandana", slot: "helmet",
+      id: "red_bandana", slot: "helmet", reqLevel: 2,
       nameZy: "熱[ㄖㄜˋ]血[ㄒㄩㄝˇ]紅[ㄏㄨㄥˊ]頭[ㄊㄡˊ]巾[ㄐㄧㄣ]",
       atk: 2, def: 1, hp: 4,
       descZy: "戴[ㄉㄞˋ]上[ㄕㄤˋ]就[ㄐㄧㄡˋ]充[ㄔㄨㄥ]滿[ㄇㄢˇ]勇[ㄩㄥˇ]氣[ㄑㄧˋ]！"
     },
     {
-      id: "straw_hat", slot: "helmet",
+      id: "straw_hat", slot: "helmet", reqLevel: 3,
       nameZy: "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]草[ㄘㄠˇ]帽[ㄇㄠˋ]",
       atk: 1, def: 2, hp: 8,
       descZy: "在[ㄗㄞˋ]草[ㄘㄠˇ]原[ㄩㄢˊ]探[ㄊㄢˋ]險[ㄒㄧㄢˇ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]帽[ㄇㄠˋ]子[˙ㄗ]"
     },
     {
-      id: "iron_helm", slot: "helmet",
+      id: "iron_helm", slot: "helmet", reqLevel: 5,
       nameZy: "騎[ㄑㄧˊ]士[ㄕˋ]頭[ㄊㄡˊ]盔[ㄎㄨㄟ]",
       atk: 2, def: 4, hp: 10,
       descZy: "保[ㄅㄠˇ]護[ㄏㄨˋ]腦[ㄋㄠˇ]袋[ㄉㄞˋ]不[ㄅㄨˋ]受[ㄕㄡˋ]傷[ㄕㄤ]"
     },
     {
-      id: "wizard_hat", slot: "helmet",
+      id: "wizard_hat", slot: "helmet", reqLevel: 6,
       nameZy: "星[ㄒㄧㄥ]空[ㄎㄨㄥ]魔[ㄇㄛˊ]法[ㄈㄚˇ]帽[ㄇㄠˋ]",
       atk: 4, def: 3, hp: 12,
       descZy: "戴[ㄉㄞˋ]上[ㄕㄤˋ]會[ㄏㄨㄟˋ]變[ㄅㄧㄢˋ]聰[ㄘㄨㄥ]明[ㄇㄧㄥˊ]喔[˙ㄛ]！"
     },
     {
-      id: "gold_crown", slot: "helmet",
+      id: "gold_crown", slot: "helmet", reqLevel: 9,
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]",
       atk: 6, def: 5, hp: 20,
       descZy: "打[ㄉㄚˇ]敗[ㄅㄞˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]榮[ㄖㄨㄥˊ]耀[ㄧㄠˋ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]！"
@@ -140,25 +140,25 @@
 
     // ---- 披風 (cape) ----
     {
-      id: "none", slot: "cape",
+      id: "none", slot: "cape", reqLevel: 1,
       nameZy: "沒[ㄇㄟˊ]有[ㄧㄡˇ]披[ㄆㄧ]風[ㄈㄥ]",
       atk: 0, def: 0, hp: 0, starter: true,
       descZy: "輕[ㄑㄧㄥ]便[ㄅㄧㄢˋ]好[ㄏㄠˇ]行[ㄒㄧㄥˊ]動[ㄉㄨㄥˋ]"
     },
     {
-      id: "red_cape", slot: "cape",
+      id: "red_cape", slot: "cape", reqLevel: 4,
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]紅[ㄏㄨㄥˊ]披[ㄆㄧ]風[ㄈㄥ]",
       atk: 2, def: 2, hp: 6,
       descZy: "風[ㄈㄥ]吹[ㄔㄨㄟ]起[ㄑㄧˇ]來[ㄌㄞˊ]超[ㄔㄠ]級[ㄐㄧˊ]帥[ㄕㄨㄞˋ]！"
     },
     {
-      id: "star_cape", slot: "cape",
+      id: "star_cape", slot: "cape", reqLevel: 7,
       nameZy: "星[ㄒㄧㄥ]光[ㄍㄨㄤ]披[ㄆㄧ]風[ㄈㄥ]",
       atk: 3, def: 3, hp: 12,
       descZy: "夜[ㄧㄝˋ]晚[ㄨㄢˇ]會[ㄏㄨㄟˋ]發[ㄈㄚ]亮[ㄌㄧㄤˋ]的[˙ㄉㄜ]披[ㄆㄧ]風[ㄈㄥ]"
     },
     {
-      id: "gold_wings", slot: "cape",
+      id: "gold_wings", slot: "cape", reqLevel: 9,
       nameZy: "天[ㄊㄧㄢ]使[ㄕˇ]金[ㄐㄧㄣ]翅[ㄔˋ]膀[ㄅㄤˇ]",
       atk: 5, def: 5, hp: 20,
       descZy: "帶[ㄉㄞˋ]著[˙ㄓㄜ]勇[ㄩㄥˇ]者[ㄓㄜˇ]飛[ㄈㄟ]向[ㄒㄧㄤˋ]勝[ㄕㄥˋ]利[ㄌㄧˋ]！"
@@ -834,6 +834,14 @@
   };
 
   const DEFAULT_NONE_SLOTS = EQUIPMENT.filter((e) => e.id === "none");
+  const DEFAULT_EQ_REQ_LEVELS = new Map(EQUIPMENT.map((e) => [`${e.slot}:${e.id}`, Number(e.reqLevel) || 1]));
+
+  function canEquipItem(player, item) {
+    if (!item || item.id === "none" || item.starter) return true;
+    const reqLv = Math.max(1, Number(item.reqLevel) || 1);
+    const heroLv = Math.max(1, Number(player && player.level) || 1);
+    return heroLv >= reqLv;
+  }
 
   /**
    * 將 Google Sheets 回傳的 Worlds / Monsters / Equipment / Cards 覆寫進遊戲資料
@@ -847,11 +855,15 @@
       const seenNoneSlots = new Set();
       catalog.equipment.forEach((it) => {
         if (!it || !it.id || !it.slot) return;
-        if (it.id === "none") seenNoneSlots.add(it.slot);
+        const id = String(it.id);
+        const slot = String(it.slot);
+        if (id === "none") seenNoneSlots.add(slot);
+        const fallbackReqLv = DEFAULT_EQ_REQ_LEVELS.get(`${slot}:${id}`) || 1;
         nextEq.push({
-          id: String(it.id),
-          slot: String(it.slot),
-          nameZy: String(it.nameZy || it.id),
+          id,
+          slot,
+          reqLevel: Math.max(1, Number(it.reqLevel) || fallbackReqLv),
+          nameZy: String(it.nameZy || id),
           atk: Number(it.atk) || 0,
           def: Number(it.def) || 0,
           hp: Number(it.hp) || 0,
@@ -967,6 +979,7 @@
     DEFAULT_QUESTIONS,
     SUBJECT_LABELS,
     getItemById,
+    canEquipItem,
     getCardById,
     getSkills,
     getSkillByStageId,

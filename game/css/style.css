@@ -828,6 +828,13 @@ canvas.pixel-canvas {
   cursor: not-allowed;
 }
 
+.equip-card.level-locked {
+  opacity: 0.72;
+  background: #f0e6d2;
+  border-color: #9e4747;
+  cursor: not-allowed;
+}
+
 .equip-icon-canvas {
   width: 56px;
   height: 56px;
@@ -842,6 +849,22 @@ canvas.pixel-canvas {
   font-size: 0.86rem;
   font-weight: 800;
   color: #215999;
+}
+
+.equip-req-pill {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #e8dec5;
+  color: #5a4d3c;
+  border: 2px solid #c5b38a;
+}
+
+.equip-req-pill.locked {
+  background: #ffe3e3;
+  color: #b01e1e;
+  border-color: #e06c6c;
 }
 
 /* ============================================================
