@@ -514,18 +514,18 @@
 
     // 渲染互動式冒險世界地圖地標節點（精簡無浮動徽章，手機版面更整潔）
     const WORLD_MAP_COORDS = {
-      english: { x: 23, y: 38 },
-      chinese: { x: 23, y: 79 },
-      math:    { x: 77, y: 38 },
-      science: { x: 77, y: 79 },
-      castle:  { x: 50, y: 61 }
+      english: { x: 21, y: 39 },
+      chinese: { x: 21, y: 82 },
+      math:    { x: 79, y: 40 },
+      science: { x: 79, y: 82 },
+      castle:  { x: 50, y: 77 }
     };
     const FALLBACK_COORDS = [
-      { x: 23, y: 79 },
-      { x: 23, y: 38 },
-      { x: 77, y: 38 },
-      { x: 77, y: 79 },
-      { x: 50, y: 61 }
+      { x: 21, y: 82 },
+      { x: 21, y: 39 },
+      { x: 79, y: 40 },
+      { x: 79, y: 82 },
+      { x: 50, y: 77 }
     ];
 
     const grid = $("world-grid");
@@ -583,7 +583,7 @@
       townNode.type = "button";
       townNode.className = `map-node theme-${town.theme}` + (townAllCleared ? " cleared" : "");
       townNode.style.left = "50%";
-      townNode.style.top = "15%";
+      townNode.style.top = "32%";
       townNode.innerHTML = `
         <span class="map-node-label">
           <span class="map-node-title">${zy(town.nameZy)}</span>
