@@ -637,13 +637,13 @@
         ${rewardItem ? `
           <div class="stage-reward-box">
             <canvas class="pixel-canvas reward-icon-canvas"></canvas>
-            <span>🎁 ${zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]")}：${zy(rewardItem.nameZy)}${rewardItem.reqLevel > 1 ? ` (Lv.${rewardItem.reqLevel})` : ""}</span>
+            <span>🎁 ${zy(`裝[ㄓㄨㄤ]備[ㄅㄟˋ]：${rewardItem.nameZy}`)}${rewardItem.reqLevel > 1 ? ` (Lv.${rewardItem.reqLevel})` : ""}</span>
           </div>
         ` : ""}
         ${rewardSkill ? `
           <div class="stage-skill-box">
             <canvas class="pixel-canvas reward-icon-canvas stage-skill-icon"></canvas>
-            <span>⚡ ${zy("技[ㄐㄧˋ]能[ㄋㄥˊ]")}：${zy(rewardSkill.nameZy)}${skillLearned ? " ✅" : ""}</span>
+            <span>⚡ ${zy(`技[ㄐㄧˋ]能[ㄋㄥˊ]：${rewardSkill.nameZy}`)}${skillLearned ? " ✅" : ""}</span>
           </div>
         ` : ""}
         <button class="px-btn ${st.isBoss ? "red" : "green"} lg" style="width:100%;" type="button">
@@ -862,7 +862,7 @@
         <div class="card-power-pill">${powerText}</div>
         <div class="skill-status-pill">${
           !isLearned
-            ? `🔒 ${zy(unlockActionZy)}「${zy(monsterNameZy)}」`
+            ? `🔒 ${zy(`${unlockActionZy}「${monsterNameZy}」`)}`
             : (isActive ? `✅ ${zy("使[ㄕˇ]用[ㄩㄥˋ]中[ㄓㄨㄥ]")}` : `💤 ${zy("未[ㄨㄟˋ]啟[ㄑㄧˇ]用[ㄩㄥˋ]")}`)
         }</div>
       `;
