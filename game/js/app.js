@@ -94,10 +94,10 @@
     $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
     $("battle-hand-heading").innerHTML = "🃏 " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]");
     $("btn-town-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
-    $("btn-hw-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]");
-    $("btn-hw-submit").innerHTML = "✅ " + zy("送[ㄙㄨㄥˋ]出[ㄔㄨ]評[ㄆㄧㄥˊ]分[ㄈㄣ]");
-    $("btn-hw-retry").innerHTML = "✏️ " + zy("再[ㄗㄞˋ]寫[ㄒㄧㄝˇ]一[ㄧ]次[ㄘˋ]");
-    $("btn-hw-next").innerHTML = "➡️ " + zy("下[ㄒㄧㄚˋ]一[ㄧ]關[ㄍㄨㄢ]");
+    $("btn-hw-back").textContent = "⬅️ 回新竹市";
+    $("btn-hw-submit").textContent = "✅ 送出";
+    $("btn-hw-retry").textContent = "✏️ 再寫一次";
+    $("btn-hw-next").textContent = "➡️ 下一關";
     $("btn-quiz-speak").innerHTML = "🔊 " + zy("聽[ㄊㄧㄥ]題[ㄊㄧˊ]目[ㄇㄨˋ]");
 
     // 標題橫幅上的範例勇者與大魔王像素圖
@@ -1472,9 +1472,9 @@
     const cleared = new Set((p && p.clearedStages) || []);
     const learnedSkills = new Set(Data.getLearnedSkillIds(p));
 
-    $("town-title").innerHTML = `${town.icon} ${zy(town.nameZy)}`;
-    $("town-banner-name").innerHTML = `${town.icon} ${zy(town.nameZy)}`;
-    $("town-banner-sub").innerHTML = zy(town.subtitleZy);
+    $("town-title").textContent = `${town.icon} ${town.namePlain || stripZy(town.nameZy)}`;
+    $("town-banner-name").textContent = `${town.icon} ${town.namePlain || stripZy(town.nameZy)}`;
+    $("town-banner-sub").textContent = town.subtitle || stripZy(town.subtitleZy || "");
 
     const list = $("town-stage-list");
     list.innerHTML = "";
@@ -1486,40 +1486,37 @@
       const isRewardClaimed = cleared.has(st.id) || clearCount >= reqClears;
       const rewardSkill = Data.getSkillByStageId(st.id);
       const skillLearned = rewardSkill && learnedSkills.has(rewardSkill.id);
+      const stageName = st.namePlain || stripZy(st.nameZy);
+      const stageDesc = st.desc || stripZy(st.descZy || "");
+      const skillName = rewardSkill ? stripZy(rewardSkill.nameZy) : "";
 
       const card = document.createElement("div");
       card.className = "parchment-box town-stage-card" + (!isAvailable ? " coming-soon" : "");
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">
           ${isAvailable
-            ? `<span class="seat-num-pill">${zy("小[ㄒㄧㄠˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]")}</span>`
-            : `<span class="seat-num-pill" style="background:#6c757d;">🚧 ${zy("籌[ㄔㄡˊ]備[ㄅㄟˋ]中[ㄓㄨㄥ]")}</span>`}
-          ${isRewardClaimed ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ ${zy("已[ㄧˇ]領[ㄌㄧㄥˇ]獎[ㄐㄧㄤˇ]勵[ㄌㄧˋ]")}</span>` : ""}
+            ? `<span class="seat-num-pill">小關卡</span>`
+            : `<span class="seat-num-pill" style="background:#6c757d;">🚧 籌備中</span>`}
+          ${isRewardClaimed ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ 已領獎勵</span>` : ""}
         </div>
         <div class="town-stage-icon">${st.icon || "🏮"}</div>
-        <div class="town-stage-title">${zy(st.nameZy)}</div>
-        ${st.subtitleZy ? `<div class="town-stage-sub">${zy(st.subtitleZy)}</div>` : ""}
-        <div class="town-stage-desc">${zy(st.descZy || "")}</div>
+        <div class="town-stage-title">${escapeHtml(stageName)}</div>
+        <div class="town-stage-desc">${escapeHtml(stageDesc)}</div>
         ${isAvailable && st.minigameType === "handwriting" ? `
           <div class="town-progress-pill ${isRewardClaimed ? "done" : ""}">
-            🏆 ${zy("破[ㄆㄛˋ]關[ㄍㄨㄢ]進[ㄐㄧㄣˋ]度[ㄉㄨˋ]")}：${clearCount} / ${reqClears}
-          </div>
-          <div class="town-meta-row">
-            <span>✍️ ${zy("每[ㄇㄟˇ]次[ㄘˋ] 1 字[ㄗˋ]")}</span>
-            <span>🎯 ${zy("滿[ㄇㄢˇ]")} ${st.passScore || 60} ${zy("分[ㄈㄣ]")}</span>
-            <span>✨ EXP +${st.exp || 35}</span>
+            🏆 破關進度：${clearCount} / ${reqClears}
           </div>
         ` : ""}
         ${rewardSkill ? `
           <div class="stage-skill-box">
             <canvas class="pixel-canvas reward-icon-canvas town-skill-icon"></canvas>
-            <span>⚡ ${zy("累[ㄌㄟˇ] 5 次[ㄘˋ]獎[ㄐㄧㄤˇ]勵[ㄌㄧˋ]")}：${zy(rewardSkill.nameZy)}${skillLearned ? " ✅" : ""}</span>
+            <span>⚡ 獎勵：${escapeHtml(skillName)}${skillLearned ? " ✅" : ""}</span>
           </div>
         ` : ""}
         <button class="px-btn ${isAvailable ? "orange" : "ghost"} lg" style="width:100%;" type="button" ${isAvailable ? "" : "disabled"}>
           ${isAvailable
-            ? `✍️ ${zy(isRewardClaimed ? "繼[ㄐㄧˋ]續[ㄒㄩˋ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]" : "開[ㄎㄞ]始[ㄕˇ]寫[ㄒㄧㄝˇ]字[ㄗˋ]！")}`
-            : `🔒 ${zy("敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]")}`}
+            ? (isRewardClaimed ? "✍️ 繼續練習" : "✍️ 開始寫字！")
+            : "🔒 敬請期待"}
         </button>
       `;
 
@@ -1647,7 +1644,7 @@
     hw.stagePassed = false;
     updateHandwritingHud();
 
-    $("hw-prompt-badge").innerHTML = `✍️ ${zy(hw.stage.nameZy)} ｜ ${zy("寫[ㄒㄧㄝˇ]出[ㄔㄨ]框[ㄎㄨㄤ]裡[ㄌㄧˇ]的[˙ㄉㄜ]字[ㄗˋ]")}`;
+    $("hw-prompt-badge").textContent = `✍️ ${hw.stage.namePlain || stripZy(hw.stage.nameZy)}`;
     $("hw-hint-emoji").textContent = task.hintIcon;
 
     // 語詞提示：目標字只給注音金框，另一個字給國字＋注音避免同音字混淆
@@ -1660,8 +1657,6 @@
         return `<span class="hw-context-tile">${zy(`${ch}[${bopo}]`)}</span>`;
       })
       .join("");
-
-    $("hw-rule-hint").innerHTML = zy(`寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]滿[ㄇㄢˇ]${hw.passScore}分[ㄈㄣ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]，寫[ㄒㄧㄝˇ]太[ㄊㄞˋ]醜[ㄔㄡˇ]重[ㄔㄨㄥˊ]來[ㄌㄞˊ]！`);
 
     $("btn-hw-speak").onclick = () => {
       Audio.speak(task.speakText || task.word, "zh-TW");
@@ -1676,21 +1671,19 @@
     card.innerHTML = `
       <div class="hw-pad-header">
         <div class="hw-pad-label">
-          <span>${zy("請[ㄑㄧㄥˇ]寫[ㄒㄧㄝˇ]")}</span>
           <span class="hw-pad-zy-mini">${formatBopomofo(task.bopo)}</span>
         </div>
-        <span class="hw-pad-score-pill" data-role="score-pill">${zy("待[ㄉㄞˋ]作[ㄗㄨㄛˋ]答[ㄉㄚˊ]")}</span>
+        <span class="hw-pad-score-pill" data-role="score-pill">待作答</span>
       </div>
       <div class="hw-canvas-wrap">
         <canvas class="hw-canvas"></canvas>
       </div>
       <div class="hw-pad-toolbar">
-        <button class="px-btn ghost sm" type="button" data-action="undo">↩️ ${zy("退[ㄊㄨㄟˋ]一[ㄧ]筆[ㄅㄧˇ]")}</button>
-        <button class="px-btn ghost sm" type="button" data-action="clear">🗑️ ${zy("重[ㄔㄨㄥˊ]寫[ㄒㄧㄝˇ]")}</button>
-        <button class="px-btn gold sm" type="button" data-action="hint">👻 ${zy("提[ㄊㄧˊ]示[ㄕˋ]")}</button>
+        <button class="px-btn ghost sm" type="button" data-action="undo">↩️ 退一筆</button>
+        <button class="px-btn ghost sm" type="button" data-action="clear">🗑️ 重寫</button>
+        <button class="px-btn gold sm" type="button" data-action="hint">👻 提示</button>
       </div>
       <div class="hw-pad-tip" data-role="tip"></div>
-      <div class="hw-breakdown-chips" data-role="breakdown"></div>
     `;
 
     grid.appendChild(card);
@@ -1698,7 +1691,6 @@
     const canvas = card.querySelector("canvas");
     const scorePill = card.querySelector('[data-role="score-pill"]');
     const tipEl = card.querySelector('[data-role="tip"]');
-    const breakdownEl = card.querySelector('[data-role="breakdown"]');
     const undoBtn = card.querySelector('[data-action="undo"]');
     const clearBtn = card.querySelector('[data-action="clear"]');
     const hintBtn = card.querySelector('[data-action="hint"]');
@@ -1708,7 +1700,7 @@
       onChange: () => {
         if (!entry.passed) {
           scorePill.className = "hw-pad-score-pill";
-          scorePill.innerHTML = pad.hasInk() ? zy("書[ㄕㄨ]寫[ㄒㄧㄝˇ]中[ㄓㄨㄥ]") : zy("待[ㄉㄞˋ]作[ㄗㄨㄛˋ]答[ㄉㄚˊ]");
+          scorePill.textContent = pad.hasInk() ? "書寫中" : "待作答";
         }
       }
     });
@@ -1724,7 +1716,6 @@
       pad,
       scorePill,
       tipEl,
-      breakdownEl,
       undoBtn,
       clearBtn,
       hintBtn,
@@ -1744,7 +1735,6 @@
       pad.clear();
       card.classList.remove("state-wrong", "state-ugly");
       tipEl.textContent = "";
-      breakdownEl.innerHTML = "";
     });
 
     hintBtn.addEventListener("click", () => {
@@ -1752,11 +1742,7 @@
       Audio.playSfx("click");
       const nextShow = !pad.isHintShown();
       pad.setShowHint(nextShow);
-      hintBtn.innerHTML = nextShow ? `🙈 ${zy("關[ㄍㄨㄢ]提[ㄊㄧˊ]示[ㄕˋ]")}` : `👻 ${zy("提[ㄊㄧˊ]示[ㄕˋ]")}`;
-      if (nextShow) {
-        tipEl.className = "hw-pad-tip";
-        tipEl.innerHTML = zy("開[ㄎㄞ]提[ㄊㄧˊ]示[ㄕˋ]最[ㄗㄨㄟˋ]高[ㄍㄠ] 75 分[ㄈㄣ]");
-      }
+      hintBtn.textContent = nextShow ? "🙈 關提示" : "👻 提示";
     });
 
     hw.pads.push(entry);
@@ -1806,22 +1792,11 @@
     entry.lastResult = r;
     entry.card.classList.remove("state-pass", "state-ugly", "state-wrong");
 
-    if (r.isCorrect && r.breakdown) {
-      entry.breakdownEl.innerHTML = `
-        <span class="hw-breakdown-chip">字形 ${r.breakdown.shape}/45</span>
-        <span class="hw-breakdown-chip">構圖 ${r.breakdown.layout}/25</span>
-        <span class="hw-breakdown-chip">筆畫比例 ${r.breakdown.structure}/20</span>
-        <span class="hw-breakdown-chip">平穩 ${r.breakdown.smoothness}/10</span>
-      `;
-    } else {
-      entry.breakdownEl.innerHTML = "";
-    }
-
+    const plainTips = (r.reasonsZy || []).map((t) => stripZy(t)).filter(Boolean);
     const panel = $("hw-feedback-panel");
     panel.style.display = "";
 
     if (r.pass) {
-      // 過關！一次一字即過一關
       entry.passed = true;
       entry.pad.setLocked(true);
       entry.pad.setShowAnswer(false);
@@ -1832,12 +1807,11 @@
       entry.scorePill.className = "hw-pad-score-pill pass";
       entry.scorePill.textContent = `⭕ ${r.score} 分`;
       entry.tipEl.className = "hw-pad-tip pass";
-      entry.tipEl.innerHTML = (r.reasonsZy || []).map((t) => zy(t)).join("<br>");
+      entry.tipEl.textContent = plainTips[0] || "寫得很棒！";
 
       hw.stagePassed = true;
       await handleHandwritingStageClear(r.score);
     } else {
-      // 寫錯或太醜（< 60）皆沒過關，不累計次數
       Audio.playSfx("wrong");
       entry.pad.setLocked(true);
       entry.pad.setShowAnswer(true);
@@ -1845,29 +1819,26 @@
       if (r.isCorrect) {
         entry.card.classList.add("state-ugly");
         entry.scorePill.className = "hw-pad-score-pill ugly";
-        entry.scorePill.textContent = `⚠️ ${r.score} 分（太醜沒過）`;
+        entry.scorePill.textContent = `⚠️ ${r.score} 分`;
         entry.tipEl.className = "hw-pad-tip ugly";
       } else {
         entry.card.classList.add("state-wrong");
         entry.scorePill.className = "hw-pad-score-pill wrong";
-        entry.scorePill.textContent = "❌ 0 分（寫錯）";
+        entry.scorePill.textContent = "❌ 寫錯";
         entry.tipEl.className = "hw-pad-tip wrong";
       }
-      entry.tipEl.innerHTML = (r.reasonsZy || []).map((t) => zy(t)).join("<br>");
+      entry.tipEl.textContent = plainTips.join(" ");
 
-      const headline = r.isCorrect
-        ? zy(`字[ㄗˋ]太[ㄊㄞˋ]醜[ㄔㄡˇ]未[ㄨㄟˋ]滿[ㄇㄢˇ] ${hw.passScore} 分[ㄈㄣ]，沒[ㄇㄟˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]！`)
-        : zy("寫[ㄒㄧㄝˇ]錯[ㄘㄨㄛˋ]字[ㄗˋ]囉[˙ㄌㄛ]，沒[ㄇㄟˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]！");
-
+      const headline = r.isCorrect ? "寫太醜囉，沒過關！" : "寫錯字囉，沒過關！";
       panel.innerHTML = `
         <div style="color:#ffa8a8;font-size:1.12rem;margin-bottom:4px;">❌ ${headline}</div>
-        <div style="color:#ffe066;font-size:0.92rem;">${zy("參[ㄘㄢ]考[ㄎㄠˇ]淡[ㄉㄢˋ]紅[ㄏㄨㄥˊ]範[ㄈㄢˋ]本[ㄅㄣˇ]再[ㄗㄞˋ]寫[ㄒㄧㄝˇ]一[ㄧ]次[ㄘˋ]！")}</div>
+        <div style="color:#ffe066;font-size:0.92rem;">參考淡紅範本再寫一次</div>
       `;
 
       $("btn-hw-submit").style.display = "none";
       $("btn-hw-retry").style.display = "";
       $("btn-hw-next").style.display = "";
-      $("btn-hw-next").innerHTML = "🔀 " + zy("換[ㄏㄨㄢˋ]一[ㄧ]題[ㄊㄧˊ]");
+      $("btn-hw-next").textContent = "🔀 換一題";
     }
   }
 
@@ -1894,7 +1865,6 @@
     const stars = score >= 90 ? "⭐⭐⭐" : (score >= 80 ? "⭐⭐" : "⭐");
     const panel = $("hw-feedback-panel");
 
-    // 剛好累積達 5 次且尚未領獎 → 頒發技能與大獎！
     if (nextCount >= req && !alreadyRewarded) {
       Audio.playSfx("victory");
       p.clearedStages.push(stage.id);
@@ -1929,19 +1899,18 @@
 
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.2rem;">
-          🎉 ${stars} ${score} ${zy("分[ㄈㄣ]！累[ㄌㄟˇ]積[ㄐㄧ]破[ㄆㄛˋ]關[ㄍㄨㄢ]")} ${req}/${req}！
+          🎉 ${stars} ${score} 分！累積破關 ${req}/${req}！
         </div>
       `;
       $("btn-hw-submit").style.display = "none";
       $("btn-hw-retry").style.display = "none";
       $("btn-hw-next").style.display = "";
-      $("btn-hw-next").innerHTML = "➡️ " + zy("繼[ㄐㄧˋ]續[ㄒㄩˋ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]");
+      $("btn-hw-next").textContent = "➡️ 繼續練習";
 
       openHandwritingRewardModal({ score, totalExpGain, bonusExp, leveledUp, newSkill, req });
       return;
     }
 
-    // 未滿 5 次：記錄累積進度，繼續下一關
     Audio.playSfx("correct");
     if (alreadyRewarded) {
       const pExp = stage.practiceExp || 5;
@@ -1955,21 +1924,19 @@
       await syncCurrentPlayer(true);
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.18rem;margin-bottom:4px;">
-          ${stars} ${score} ${zy("分[ㄈㄣ]！本[ㄅㄣˇ]關[ㄍㄨㄢ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]！")}
+          ${stars} ${score} 分！過關！
         </div>
-        <div style="color:#d6e4ff;font-size:0.94rem;">
-          ✨ ${zy("練[ㄌㄧㄢˋ]習[ㄒㄧˊ]經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${pExp}
-        </div>
+        <div style="color:#d6e4ff;font-size:0.94rem;">✨ 經驗值 +${pExp}</div>
       `;
     } else {
       await syncCurrentPlayer(true);
       const remain = req - nextCount;
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.18rem;margin-bottom:4px;">
-          ${stars} ${score} ${zy("分[ㄈㄣ]！本[ㄅㄣˇ]關[ㄍㄨㄢ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]！")}
+          ${stars} ${score} 分！過關！
         </div>
         <div style="color:#ffe066;font-size:0.96rem;">
-          🏆 ${zy("累[ㄌㄟˇ]積[ㄐㄧ]破[ㄆㄛˋ]關[ㄍㄨㄢ]")} ${nextCount} / ${req}，${zy(`再[ㄗㄞˋ] ${remain} 次[ㄘˋ]領[ㄌㄧㄥˇ]獎[ㄐㄧㄤˇ]勵[ㄌㄧˋ]！`)}
+          🏆 破關進度 ${nextCount} / ${req}，再 ${remain} 次領獎勵！
         </div>
       `;
     }
@@ -1977,27 +1944,27 @@
     $("btn-hw-submit").style.display = "none";
     $("btn-hw-retry").style.display = "none";
     $("btn-hw-next").style.display = "";
-    $("btn-hw-next").innerHTML = "➡️ " + zy("下[ㄒㄧㄚˋ]一[ㄧ]關[ㄍㄨㄢ]");
+    $("btn-hw-next").textContent = "➡️ 下一關";
   }
 
   function openHandwritingRewardModal({ score, totalExpGain, bonusExp, leveledUp, newSkill, req }) {
     const stars = score >= 90 ? "⭐⭐⭐" : (score >= 80 ? "⭐⭐" : "⭐");
-    $("result-title").innerHTML = "🎉 " + zy(`累[ㄌㄟˇ]積[ㄐㄧ]破[ㄆㄛˋ]關[ㄍㄨㄢ] ${req} 次[ㄘˋ]！`);
+    $("result-title").textContent = `🎉 累積破關 ${req} 次！`;
 
     let bodyHtml = `
       <div class="parchment-box" style="padding:14px;margin-bottom:12px;">
         <div style="font-size:1.25rem;font-weight:900;margin-bottom:6px;">
-          ${stars} ${zy("本[ㄅㄣˇ]關[ㄍㄨㄢ]分[ㄈㄣ]數[ㄕㄨˋ]")}：${score} ${zy("分[ㄈㄣ]")}
+          ${stars} 本關分數：${score} 分
         </div>
         <div style="font-size:1.08rem;font-weight:900;margin-bottom:6px;">
-          ✨ ${zy("獲[ㄏㄨㄛˋ]得[ㄉㄜˊ]經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${totalExpGain}${bonusExp ? `（${zy("美[ㄇㄟˇ]字[ㄗˋ]加[ㄐㄧㄚ]成[ㄔㄥˊ]")} +${bonusExp}）` : ""}
+          ✨ 獲得經驗值 +${totalExpGain}${bonusExp ? `（美字加成 +${bonusExp}）` : ""}
         </div>
-        ${leveledUp ? `<div style="font-size:1.18rem;font-weight:900;color:#d9480f;">🆙 ${zy("升[ㄕㄥ]級[ㄐㄧˊ]囉[˙ㄌㄛ]！")} Lv.${State.player.level}！</div>` : ""}
+        ${leveledUp ? `<div style="font-size:1.18rem;font-weight:900;color:#d9480f;">🆙 升級囉！Lv.${State.player.level}！</div>` : ""}
       </div>
     `;
 
     if (newSkill) {
-      bodyHtml += `<div style="font-weight:900;color:#74c0fc;margin-bottom:8px;">⚡ ${zy("領[ㄌㄧㄥˇ]取[ㄑㄩˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]技[ㄐㄧˋ]能[ㄋㄥˊ]！")}</div>`;
+      bodyHtml += `<div style="font-weight:900;color:#74c0fc;margin-bottom:8px;">⚡ 領取專屬技能！</div>`;
       bodyHtml += `<div id="result-skill-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;"></div>`;
     }
 
@@ -2014,7 +1981,7 @@
       sBox.style.gap = "4px";
       sBox.innerHTML = `
         <canvas class="pixel-canvas" style="width:52px;height:52px;"></canvas>
-        <div style="font-weight:900;">${zy(newSkill.nameZy)}</div>
+        <div style="font-weight:900;">${escapeHtml(stripZy(newSkill.nameZy))}</div>
       `;
       Art.drawCardArt(sBox.querySelector("canvas"), newSkill.artUrl || newSkill.art, newSkill.art);
       sWrap.appendChild(sBox);
@@ -2027,7 +1994,7 @@
       const skillBtn = document.createElement("button");
       skillBtn.type = "button";
       skillBtn.className = "px-btn orange";
-      skillBtn.innerHTML = "⚡ " + zy("查[ㄔㄚˊ]看[ㄎㄢˋ]技[ㄐㄧˋ]能[ㄋㄥˊ]");
+      skillBtn.textContent = "⚡ 查看技能";
       skillBtn.addEventListener("click", () => {
         Audio.playSfx("click");
         closeModal("modal-result");
@@ -2041,7 +2008,7 @@
     const nextBtn = document.createElement("button");
     nextBtn.type = "button";
     nextBtn.className = "px-btn gold";
-    nextBtn.innerHTML = "✍️ " + zy("繼[ㄐㄧˋ]續[ㄒㄩˋ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]");
+    nextBtn.textContent = "✍️ 繼續練習";
     nextBtn.addEventListener("click", () => {
       Audio.playSfx("click");
       closeModal("modal-result");
@@ -2052,7 +2019,7 @@
     const townBtn = document.createElement("button");
     townBtn.type = "button";
     townBtn.className = "px-btn green";
-    townBtn.innerHTML = "🏘️ " + zy("回[ㄏㄨㄟˊ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]");
+    townBtn.textContent = "🏘️ 回新竹市";
     townBtn.addEventListener("click", () => {
       Audio.playSfx("click");
       closeModal("modal-result");
@@ -2075,10 +2042,9 @@
     entry.pad.clear();
     entry.card.classList.remove("state-wrong", "state-ugly");
     entry.scorePill.className = "hw-pad-score-pill";
-    entry.scorePill.innerHTML = zy("再[ㄗㄞˋ]寫[ㄒㄧㄝˇ]一[ㄧ]次[ㄘˋ]");
+    entry.scorePill.textContent = "再寫一次";
     entry.tipEl.className = "hw-pad-tip";
-    entry.tipEl.innerHTML = zy("寫[ㄒㄧㄝˇ]在[ㄗㄞˋ]格[ㄍㄜˊ]子[˙ㄗ]正[ㄓㄥˋ]中[ㄓㄨㄥ]間[ㄐㄧㄢ]喔[˙ㄛ]！");
-    entry.breakdownEl.innerHTML = "";
+    entry.tipEl.textContent = "";
 
     $("hw-feedback-panel").style.display = "none";
     $("btn-hw-retry").style.display = "none";
