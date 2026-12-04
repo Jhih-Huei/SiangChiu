@@ -291,6 +291,19 @@
       basePower: 17,
       atkScale: 1.45,
       descZy: "超[ㄔㄠ]級[ㄐㄧˊ]強[ㄑㄧㄤˊ]力[ㄌㄧˋ]的[˙ㄉㄜ]星[ㄒㄧㄥ]星[ㄒㄧㄥ]衝[ㄔㄨㄥ]擊[ㄐㄧˊ]！"
+    },
+    {
+      id: "ink_slash",
+      nameZy: "神[ㄕㄣˊ]筆[ㄅㄧˇ]破[ㄆㄛˋ]魔[ㄇㄛˊ]斬[ㄓㄢˇ]",
+      type: "attack",
+      art: "brush",
+      sfx: "slash",
+      color: "gold",
+      isSkill: true,
+      unlockStageId: "town_writing_1",
+      basePower: 12,
+      atkScale: 1.25,
+      descZy: "在[ㄗㄞˋ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]習[ㄒㄧˊ]得[ㄉㄜˊ]的[˙ㄉㄜ]神[ㄕㄣˊ]筆[ㄅㄧˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
     }
   ];
 
@@ -467,6 +480,163 @@
           introZy: "最[ㄗㄨㄟˋ]終[ㄓㄨㄥ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！小[ㄒㄧㄠˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]，用[ㄩㄥˋ]智[ㄓˋ]慧[ㄏㄨㄟˋ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]吧[˙ㄅㄚ]！"
         }
       ]
+    }
+  ];
+
+  // ---- 城鎮系統：新竹市（非打怪小關卡集合，破關可習得專屬技能） ----
+  const TOWN_HUB = {
+    id: "hsinchu_town",
+    kind: "town",
+    icon: "🏘️",
+    theme: "town",
+    nameZy: "新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]",
+    subtitleZy: "風[ㄈㄥ]城[ㄔㄥˊ]修[ㄒㄧㄡ]煉[ㄌㄧㄢˋ]小[ㄒㄧㄠˇ]鎮[ㄓㄣˋ]・挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]各[ㄍㄜˋ]種[ㄓㄨㄥˇ]小[ㄒㄧㄠˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]學[ㄒㄩㄝˊ]習[ㄒㄧˊ]特[ㄊㄜˋ]別[ㄅㄧㄝˊ]技[ㄐㄧˋ]能[ㄋㄥˊ]！",
+    stages: [
+      {
+        id: "town_writing_1",
+        minigameType: "handwriting",
+        icon: "✍️",
+        nameZy: "書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]",
+        subtitleZy: "看[ㄎㄢˋ]注[ㄓㄨˋ]音[ㄧㄣ]寫[ㄒㄧㄝˇ]語[ㄩˇ]詞[ㄘˊ]",
+        descZy: "看[ㄎㄢˋ]注[ㄓㄨˋ]音[ㄧㄣ]寫[ㄒㄧㄝˇ]出[ㄔㄨ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]的[˙ㄉㄜ]國[ㄍㄨㄛˊ]字[ㄗˋ]語[ㄩˇ]詞[ㄘˊ]！每[ㄇㄟˇ]個[˙ㄍㄜ]字[ㄗˋ]都[ㄉㄡ]要[ㄧㄠˋ]寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]且[ㄑㄧㄝˇ]工[ㄍㄨㄥ]整[ㄓㄥˇ]（滿[ㄇㄢˇ] 60 分[ㄈㄣ]）才[ㄘㄞˊ]算[ㄙㄨㄢˋ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]喔[˙ㄛ]！",
+        rounds: 3,
+        passScore: 60,
+        maxHearts: 3,
+        exp: 35,
+        available: true
+      },
+      {
+        id: "town_listening_soon",
+        minigameType: "coming_soon",
+        icon: "🎵",
+        nameZy: "風[ㄈㄥ]城[ㄔㄥˊ]聽[ㄊㄧㄥ]音[ㄧㄣ]館[ㄍㄨㄢˇ]",
+        subtitleZy: "聲[ㄕㄥ]調[ㄉㄧㄠˋ]大[ㄉㄚˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]",
+        descZy: "聽[ㄊㄧㄥ]聲[ㄕㄥ]音[ㄧㄣ]辨[ㄅㄧㄢˋ]別[ㄅㄧㄝˊ]注[ㄓㄨˋ]音[ㄧㄣ]與[ㄩˇ]聲[ㄕㄥ]調[ㄉㄧㄠˋ]（籌[ㄔㄡˊ]備[ㄅㄟˋ]中[ㄓㄨㄥ]，敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]！）",
+        exp: 30,
+        available: false
+      },
+      {
+        id: "town_puzzle_soon",
+        minigameType: "coming_soon",
+        icon: "🧩",
+        nameZy: "迎[ㄧㄥˊ]曦[ㄒㄧ]造[ㄗㄠˋ]詞[ㄘˊ]屋[ㄨ]",
+        subtitleZy: "國[ㄍㄨㄛˊ]字[ㄗˋ]拼[ㄆㄧㄣ]拼[ㄆㄧㄣ]看[ㄎㄢˋ]",
+        descZy: "把[ㄅㄚˇ]國[ㄍㄨㄛˊ]字[ㄗˋ]拼[ㄆㄧㄣ]成[ㄔㄥˊ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]語[ㄩˇ]詞[ㄘˊ]（籌[ㄔㄡˊ]備[ㄅㄟˋ]中[ㄓㄨㄥ]，敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]！）",
+        exp: 30,
+        available: false
+      }
+    ]
+  };
+
+  // ---- 看注音寫語詞題庫（小一常見詞語 + 標準筆畫數 + 混淆字對照組） ----
+  const HANDWRITING_WORDS = [
+    {
+      id: "hw_1", word: "大人", zhuyin: ["ㄉㄚˋ", "ㄖㄣˊ"], hintIcon: "🧑",
+      speakText: "大人，長大了的大人",
+      strokes: [3, 2],
+      confusables: [["太", "天", "犬", "木", "人"], ["入", "八", "大", "天"]]
+    },
+    {
+      id: "hw_2", word: "大小", zhuyin: ["ㄉㄚˋ", "ㄒㄧㄠˇ"], hintIcon: "⚖️",
+      speakText: "大小，大和小",
+      strokes: [3, 3],
+      confusables: [["太", "天", "犬", "人"], ["少", "水", "心", "山"]]
+    },
+    {
+      id: "hw_3", word: "上下", zhuyin: ["ㄕㄤˋ", "ㄒㄧㄚˋ"], hintIcon: "⬆️",
+      speakText: "上下，上面和下面",
+      strokes: [3, 3],
+      confusables: [["下", "土", "十", "工"], ["上", "不", "卜", "十"]]
+    },
+    {
+      id: "hw_4", word: "山水", zhuyin: ["ㄕㄢ", "ㄕㄨㄟˇ"], hintIcon: "🏞️",
+      speakText: "山水，高山和流水",
+      strokes: [3, 4],
+      confusables: [["出", "小", "土", "王"], ["小", "木", "火", "永"]]
+    },
+    {
+      id: "hw_5", word: "火山", zhuyin: ["ㄏㄨㄛˇ", "ㄕㄢ"], hintIcon: "🌋",
+      speakText: "火山，噴火的火山",
+      strokes: [4, 3],
+      confusables: [["人", "大", "水", "木"], ["出", "小", "土", "王"]]
+    },
+    {
+      id: "hw_6", word: "日月", zhuyin: ["ㄖˋ", "ㄩㄝˋ"], hintIcon: "🌗",
+      speakText: "日月，太陽和月亮",
+      strokes: [4, 4],
+      confusables: [["目", "口", "田", "白"], ["目", "日", "用", "門"]]
+    },
+    {
+      id: "hw_7", word: "白天", zhuyin: ["ㄅㄞˊ", "ㄊㄧㄢ"], hintIcon: "🌞",
+      speakText: "白天，太陽出來的白天",
+      strokes: [5, 4],
+      confusables: [["日", "百", "自", "田"], ["大", "夫", "太", "人"]]
+    },
+    {
+      id: "hw_8", word: "太陽", zhuyin: ["ㄊㄞˋ", "ㄧㄤˊ"], hintIcon: "☀️",
+      speakText: "太陽，天上亮亮的太陽",
+      strokes: [4, 12],
+      confusables: [["大", "犬", "天", "木"], ["陰", "隊", "易", "日"]]
+    },
+    {
+      id: "hw_9", word: "水田", zhuyin: ["ㄕㄨㄟˇ", "ㄊㄧㄢˊ"], hintIcon: "🌾",
+      speakText: "水田，種稻子的水田",
+      strokes: [4, 5],
+      confusables: [["小", "木", "火", "人"], ["日", "口", "由", "甲"]]
+    },
+    {
+      id: "hw_10", word: "木頭", zhuyin: ["ㄇㄨˋ", "ㄊㄡˊ"], hintIcon: "🪵",
+      speakText: "木頭，大樹的木頭",
+      strokes: [4, 16],
+      confusables: [["本", "禾", "大", "十"], ["豆", "頁", "買", "須"]]
+    },
+    {
+      id: "hw_11", word: "小狗", zhuyin: ["ㄒㄧㄠˇ", "ㄍㄡˇ"], hintIcon: "🐶",
+      speakText: "小狗，汪汪叫的小狗",
+      strokes: [3, 8],
+      confusables: [["少", "水", "心", "山"], ["句", "包", "貓", "抱"]]
+    },
+    {
+      id: "hw_12", word: "小羊", zhuyin: ["ㄒㄧㄠˇ", "ㄧㄤˊ"], hintIcon: "🐑",
+      speakText: "小羊，咩咩叫的小羊",
+      strokes: [3, 6],
+      confusables: [["少", "水", "心", "山"], ["半", "王", "牛", "美"]]
+    },
+    {
+      id: "hw_13", word: "牛羊", zhuyin: ["ㄋㄧㄡˊ", "ㄧㄤˊ"], hintIcon: "🐄",
+      speakText: "牛羊，草原上的牛和羊",
+      strokes: [4, 6],
+      confusables: [["午", "生", "手", "十"], ["半", "王", "美", "牛"]]
+    },
+    {
+      id: "hw_14", word: "王子", zhuyin: ["ㄨㄤˊ", "ㄗˇ"], hintIcon: "🤴",
+      speakText: "王子，城堡裡的王子",
+      strokes: [4, 3],
+      confusables: [["玉", "土", "工", "三"], ["了", "字", "手", "小"]]
+    },
+    {
+      id: "hw_15", word: "門口", zhuyin: ["ㄇㄣˊ", "ㄎㄡˇ"], hintIcon: "🚪",
+      speakText: "門口，教室的門口",
+      strokes: [8, 3],
+      confusables: [["問", "間", "月", "日"], ["日", "田", "回", "中"]]
+    },
+    {
+      id: "hw_16", word: "左右", zhuyin: ["ㄗㄨㄛˇ", "ㄧㄡˋ"], hintIcon: "↔️",
+      speakText: "左右，左邊和右邊",
+      strokes: [5, 5],
+      confusables: [["右", "在", "友", "石"], ["左", "石", "古", "友"]]
+    },
+    {
+      id: "hw_17", word: "手心", zhuyin: ["ㄕㄡˇ", "ㄒㄧㄣ"], hintIcon: "✋",
+      speakText: "手心，手掌的中心",
+      strokes: [4, 4],
+      confusables: [["毛", "牛", "午", "千"], ["必", "小", "火", "水"]]
+    },
+    {
+      id: "hw_18", word: "雨天", zhuyin: ["ㄩˇ", "ㄊㄧㄢ"], hintIcon: "🌧️",
+      speakText: "雨天，下雨的天氣",
+      strokes: [8, 4],
+      confusables: [["兩", "雪", "雲", "門"], ["大", "夫", "太", "人"]]
     }
   ];
 
@@ -740,9 +910,15 @@
   function getStageById(stageId) {
     for (const w of WORLDS) {
       const s = w.stages.find((st) => st.id === stageId);
-      if (s) return { world: w, stage: s };
+      if (s) return { world: w, stage: s, isTown: false };
     }
+    const ts = TOWN_HUB.stages.find((st) => st.id === stageId);
+    if (ts) return { world: TOWN_HUB, stage: ts, isTown: true };
     return null;
+  }
+
+  function getTownStageById(stageId) {
+    return TOWN_HUB.stages.find((st) => st.id === stageId) || null;
   }
 
   function expForNextLevel(level) {
@@ -1015,6 +1191,8 @@
     EQUIPMENT,
     CARDS,
     WORLDS,
+    TOWN_HUB,
+    HANDWRITING_WORDS,
     DEFAULT_QUESTIONS,
     SUBJECT_LABELS,
     getItemById,
@@ -1026,6 +1204,7 @@
     getActiveSkillIds,
     getWorldById,
     getStageById,
+    getTownStageById,
     expForNextLevel,
     calcHeroStats,
     getHeroDeck,

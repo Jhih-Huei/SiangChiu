@@ -667,6 +667,7 @@ canvas.pixel-canvas {
 .map-node.theme-volcano .map-pin-medallion { background: linear-gradient(160deg, #e05226 0%, #8a2410 100%); }
 .map-node.theme-coast   .map-pin-medallion { background: linear-gradient(160deg, #22abab 0%, #125c66 100%); }
 .map-node.theme-castle  .map-pin-medallion { background: linear-gradient(160deg, #7e3bb0 0%, #3d185c 100%); }
+.map-node.theme-town    .map-pin-medallion { background: linear-gradient(160deg, #f59f00 0%, #c92a2a 100%); }
 
 .map-node:hover:not(.locked) .map-pin-medallion {
   border-color: #fff3b0;
@@ -1803,3 +1804,409 @@ canvas.pixel-canvas {
     font-size: 1.05rem;
   }
 }
+
+/* ============================================================
+   畫面 6：新竹市城鎮大廳（非打怪小關卡）
+   ============================================================ */
+.town-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #2c2052 0%, #5c2b29 55%, #8f3d23 100%);
+}
+
+.town-banner-icon {
+  font-size: 2.8rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+.town-banner-name {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.town-banner-sub {
+  font-size: 0.98rem;
+  color: #fff3d6;
+  line-height: 1.6;
+}
+
+.town-stage-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.town-stage-card {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.town-stage-card.coming-soon {
+  opacity: 0.72;
+  filter: saturate(0.65);
+}
+
+.town-stage-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 3px solid var(--pixel-outline);
+  background: linear-gradient(160deg, #fff3bf 0%, #ffd43b 100%);
+  box-shadow: 0 4px 0 var(--pixel-outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3rem;
+}
+
+.town-stage-card.coming-soon .town-stage-icon {
+  background: linear-gradient(160deg, #e9ecef 0%, #ced4da 100%);
+}
+
+.town-stage-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #1f2433;
+}
+
+.town-stage-sub {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #8f3d23;
+}
+
+.town-stage-desc {
+  font-size: 0.92rem;
+  color: #4a3f32;
+  line-height: 1.65;
+}
+
+.town-meta-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #5a4d3c;
+}
+
+.town-meta-row > span {
+  background: rgba(143, 61, 35, 0.1);
+  border: 1px solid rgba(143, 61, 35, 0.28);
+  border-radius: 99px;
+  padding: 2px 9px;
+}
+
+/* ============================================================
+   畫面 7：書法學堂（看注音寫語詞手寫關卡）
+   ============================================================ */
+.hw-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hw-hud-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hw-pill {
+  background: #17274d;
+  color: #fffdf5;
+  border: 2px solid var(--gold);
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--pixel-outline);
+}
+
+.hw-pill.hearts {
+  letter-spacing: 2px;
+  background: #3d182b;
+  border-color: #ff8787;
+}
+
+.hw-pill.score {
+  background: #1f4434;
+  border-color: #69db7c;
+  color: #d8ffe7;
+}
+
+.hw-prompt-card {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.hw-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.hw-prompt-badge {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.hw-zhuyin-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.hw-hint-emoji {
+  font-size: 3rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+.hw-zhuyin-word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hw-zhuyin-tile {
+  min-width: 78px;
+  min-height: 86px;
+  padding: 10px 16px;
+  background: #fffdf5;
+  color: #18223a;
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 var(--pixel-outline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.hw-zhuyin-tile .zy-bopo {
+  font-size: 1em;
+  line-height: 1.05;
+  color: #18223a;
+}
+
+.hw-zhuyin-tile .zy-tone {
+  font-size: 0.85em;
+  color: #c92a2a;
+}
+
+.hw-zhuyin-tile .zy-dot {
+  color: #c92a2a;
+}
+
+.hw-rule-hint {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: #cfe0ff;
+}
+
+.hw-pads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.hw-pad-card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hw-pad-card.state-pass {
+  box-shadow: 0 0 0 3px #2f9e44, 0 6px 0 var(--pixel-outline);
+}
+
+.hw-pad-card.state-ugly {
+  box-shadow: 0 0 0 3px #f08c00, 0 6px 0 var(--pixel-outline);
+}
+
+.hw-pad-card.state-wrong {
+  box-shadow: 0 0 0 3px #e03131, 0 6px 0 var(--pixel-outline);
+}
+
+.hw-pad-header {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hw-pad-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 1.02rem;
+  color: #1f2433;
+}
+
+.hw-pad-zy-mini {
+  min-height: 54px;
+  min-width: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff3bf;
+  border: 2px solid #d9480f;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #18223a;
+}
+
+.hw-pad-score-pill {
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #e9ecef;
+  color: #495057;
+  border: 2px solid var(--pixel-outline);
+}
+
+.hw-pad-score-pill.pass {
+  background: #d3f9d8;
+  color: #1b5e20;
+}
+
+.hw-pad-score-pill.ugly {
+  background: #fff3bf;
+  color: #9c4221;
+}
+
+.hw-pad-score-pill.wrong {
+  background: #ffe3e3;
+  color: #a61e4d;
+}
+
+.hw-canvas-wrap {
+  position: relative;
+  width: min(100%, 270px);
+  aspect-ratio: 1 / 1;
+  border: 4px solid #8f3d23;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fffdf5;
+  box-shadow: inset 0 0 0 2px rgba(143, 61, 35, 0.25), 0 4px 0 var(--pixel-outline);
+}
+
+.hw-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hw-pad-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hw-pad-tip {
+  width: 100%;
+  min-height: 24px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.5;
+  color: #4a3f32;
+}
+
+.hw-pad-tip.pass { color: #1b5e20; }
+.hw-pad-tip.ugly { color: #b45309; }
+.hw-pad-tip.wrong { color: #c92a2a; }
+
+.hw-breakdown-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #495057;
+}
+
+.hw-breakdown-chip {
+  background: #f1f3f5;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.hw-feedback-panel {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.65;
+}
+
+.hw-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  .hw-canvas-wrap {
+    width: min(100%, 240px);
+  }
+  .hw-zhuyin-tile {
+    min-width: 66px;
+    min-height: 74px;
+    font-size: 1.55rem;
+    padding: 8px 12px;
+  }
+  .hw-hint-emoji {
+    font-size: 2.3rem;
+  }
+}
+

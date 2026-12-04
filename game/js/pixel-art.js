@@ -1031,6 +1031,24 @@
           ".oYYo......oYYo.",
           ".ooo........ooo."
         ]
+      },
+      brush: {
+        pal: { o: OUTLINE, b: "#8d5524", B: "#c68642", Y: "#ffd43b", W: "#fffdf5", k: "#1f2937", C: "#4dabf7" },
+        rows: [
+          "...........ooo..",
+          "..........oBbo..",
+          ".........oBbo...",
+          "........oBbo....",
+          "..oo...oBbo.....",
+          ".oCCo.oYYo......",
+          "..oo.oWWYo..oo..",
+          "....oWWko..oCCo.",
+          "...oWkko....oo..",
+          "..oWkkko........",
+          "..okkko.........",
+          "..okko..........",
+          "...oo..........."
+        ]
       }
     };
     const def = arts[artId] || arts.slash;

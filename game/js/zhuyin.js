@@ -85,6 +85,7 @@
   window.Zhuyin = {
     zy,
     stripZy,
-    escapeHtml
+    escapeHtml,
+    formatBopomofo
   };
 })();

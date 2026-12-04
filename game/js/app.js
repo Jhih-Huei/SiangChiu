@@ -2,11 +2,12 @@
 // 小一勇者卡牌大冒險 - 主遊戲控制器 (Main Game App Controller)
 // ============================================================
 (function () {
-  const { zy, stripZy, escapeHtml } = window.Zhuyin;
+  const { zy, stripZy, escapeHtml, formatBopomofo } = window.Zhuyin;
   const Audio = window.GameAudio;
   const Art = window.PixelArt;
   const Data = window.GameData;
   const Storage = window.GameStorage;
+  const Handwriting = window.HandwritingEvaluator;
 
   const $ = (id) => document.getElementById(id);
 
@@ -22,6 +23,7 @@
     selectedWorldId: null,
     wardrobeSlot: "weapon",
     battle: null,
+    handwriting: null,
     // PIN 視窗狀態
     pinMode: null, // "seat" | "gm"
     pinTargetSeat: null,
@@ -91,6 +93,11 @@
     $("wardrobe-style-label").innerHTML = zy("髮[ㄈㄚˇ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
     $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
     $("battle-hand-heading").innerHTML = "🃏 " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]卡[ㄎㄚˇ]牌[ㄆㄞˊ]");
+    $("btn-town-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
+    $("btn-hw-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]");
+    $("btn-hw-submit").innerHTML = "✅ " + zy("寫[ㄒㄧㄝˇ]好[ㄏㄠˇ]了[˙ㄌㄜ]！送[ㄙㄨㄥˋ]出[ㄔㄨ]評[ㄆㄧㄥˊ]分[ㄈㄣ]");
+    $("btn-hw-retry").innerHTML = "✏️ " + zy("重[ㄔㄨㄥˊ]寫[ㄒㄧㄝˇ]沒[ㄇㄟˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]的[˙ㄉㄜ]字[ㄗˋ]");
+    $("btn-hw-next").innerHTML = "➡️ " + zy("下[ㄒㄧㄚˋ]一[ㄧ]題[ㄊㄧˊ]");
 
     // 標題橫幅上的範例勇者與大魔王像素圖
     Art.drawHero(
@@ -141,10 +148,12 @@
 
     $("btn-logout-seat").addEventListener("click", () => {
       Audio.playSfx("click");
+      cleanupHandwritingPads();
       State.player = null;
       State.currentSeatId = null;
       State.currentPin = null;
       State.battle = null;
+      State.handwriting = null;
       closeModal("modal-pin");
       closeModal("modal-quiz");
       closeModal("modal-result");
@@ -175,6 +184,33 @@
       Audio.playSfx("click");
       Audio.playBgm("town");
       openStagesScreen(State.selectedWorldId);
+    });
+
+    $("btn-town-back").addEventListener("click", () => {
+      Audio.playSfx("click");
+      renderHubScreen();
+      showScreen("screen-hub");
+    });
+
+    $("btn-hw-back").addEventListener("click", () => {
+      Audio.playSfx("click");
+      cleanupHandwritingPads();
+      State.handwriting = null;
+      openTownScreen();
+    });
+
+    $("btn-hw-submit").addEventListener("click", () => {
+      submitHandwritingRound();
+    });
+
+    $("btn-hw-retry").addEventListener("click", () => {
+      Audio.playSfx("click");
+      retryFailedHandwritingPads();
+    });
+
+    $("btn-hw-next").addEventListener("click", () => {
+      Audio.playSfx("click");
+      advanceHandwritingRound();
     });
 
     // 鍵盤支援數字密碼輸入 (電腦版更順手)
@@ -528,6 +564,32 @@
       });
       grid.appendChild(node);
     });
+
+    // 渲染城鎮節點：新竹市（非打怪小關卡集合）
+    if (Data.TOWN_HUB) {
+      const town = Data.TOWN_HUB;
+      const playableStages = town.stages.filter((st) => st.available !== false);
+      const townDone = playableStages.filter((st) => cleared.has(st.id)).length;
+      const townAllCleared = playableStages.length > 0 && townDone === playableStages.length;
+
+      const townNode = document.createElement("button");
+      townNode.type = "button";
+      townNode.className = `map-node theme-${town.theme}` + (townAllCleared ? " cleared" : "");
+      townNode.style.left = "50%";
+      townNode.style.top = "18%";
+      townNode.innerHTML = `
+        <span class="map-pin-medallion" style="animation-delay:0.15s;">${town.icon}</span>
+        <span class="map-node-label">
+          <span class="map-node-title">${zy(town.nameZy)}</span>
+          <span class="map-node-stars">${townAllCleared ? "✅" : `⭐ ${townDone}/${playableStages.length}`}</span>
+        </span>
+      `;
+      townNode.addEventListener("click", () => {
+        Audio.playSfx("click");
+        openTownScreen();
+      });
+      grid.appendChild(townNode);
+    }
   }
 
   // ============================================================
@@ -776,8 +838,10 @@
       else if (sk.type === "heal") powerText = `❤️ +${val.heal}`;
 
       const stageInfo = sk.unlockStageId ? Data.getStageById(sk.unlockStageId) : null;
+      const isTownUnlock = !!(stageInfo && stageInfo.isTown);
       const monsterNameZy = stageInfo ? stageInfo.stage.nameZy : "怪[ㄍㄨㄞˋ]物[ㄨˋ]";
       const monsterNamePlain = stripZy(monsterNameZy);
+      const unlockActionZy = isTownUnlock ? "通[ㄊㄨㄥ]過[ㄍㄨㄛˋ]" : "打[ㄉㄚˇ]敗[ㄅㄞˋ]";
 
       const card = document.createElement("button");
       card.type = "button";
@@ -790,7 +854,7 @@
         <div class="card-power-pill">${powerText}</div>
         <div class="skill-status-pill">${
           !isLearned
-            ? `🔒 ${zy("打[ㄉㄚˇ]敗[ㄅㄞˋ]")}「${zy(monsterNameZy)}」`
+            ? `🔒 ${zy(unlockActionZy)}「${zy(monsterNameZy)}」`
             : (isActive ? `✅ ${zy("使[ㄕˇ]用[ㄩㄥˋ]中[ㄓㄨㄥ]")}` : `💤 ${zy("未[ㄨㄟˋ]啟[ㄑㄧˇ]用[ㄩㄥˋ]")}`)
         }</div>
       `;
@@ -800,7 +864,11 @@
       card.addEventListener("click", () => {
         if (!isLearned) {
           Audio.playSfx("pinErr");
-          showToast(`打敗「${monsterNamePlain}」就能習得這個技能！`);
+          showToast(
+            isTownUnlock
+              ? `前往「新竹市」通過「${monsterNamePlain}」就能習得這個技能！`
+              : `打敗「${monsterNamePlain}」就能習得這個技能！`
+          );
           return;
         }
         Audio.playSfx("equip");
@@ -1383,6 +1451,662 @@
       showScreen("screen-hub");
     });
     actions.appendChild(backBtn);
+
+    openModal("modal-result");
+  }
+
+  // ============================================================
+  // 畫面 6：新竹市城鎮大廳（非打怪小關卡集合）
+  // ============================================================
+  function openTownScreen() {
+    const town = Data.TOWN_HUB;
+    const cleared = new Set((State.player && State.player.clearedStages) || []);
+    const learnedSkills = new Set(Data.getLearnedSkillIds(State.player));
+
+    $("town-title").innerHTML = `${town.icon} ${zy(town.nameZy)}`;
+    $("town-banner-name").innerHTML = `${town.icon} ${zy(town.nameZy)}`;
+    $("town-banner-sub").innerHTML = zy(town.subtitleZy);
+
+    const list = $("town-stage-list");
+    list.innerHTML = "";
+
+    town.stages.forEach((st) => {
+      const isAvailable = st.available !== false;
+      const isCleared = cleared.has(st.id);
+      const rewardSkill = Data.getSkillByStageId(st.id);
+      const skillLearned = rewardSkill && learnedSkills.has(rewardSkill.id);
+
+      const card = document.createElement("div");
+      card.className = "parchment-box town-stage-card" + (!isAvailable ? " coming-soon" : "");
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">
+          ${isAvailable
+            ? `<span class="seat-num-pill">${zy("小[ㄒㄧㄠˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]")}</span>`
+            : `<span class="seat-num-pill" style="background:#6c757d;">🚧 ${zy("籌[ㄔㄡˊ]備[ㄅㄟˋ]中[ㄓㄨㄥ]")}</span>`}
+          ${isCleared ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ ${zy("已[ㄧˇ]通[ㄊㄨㄥ]關[ㄍㄨㄢ]")}</span>` : ""}
+        </div>
+        <div class="town-stage-icon">${st.icon || "🏮"}</div>
+        <div class="town-stage-title">${zy(st.nameZy)}</div>
+        ${st.subtitleZy ? `<div class="town-stage-sub">${zy(st.subtitleZy)}</div>` : ""}
+        <div class="town-stage-desc">${zy(st.descZy || "")}</div>
+        ${isAvailable && st.minigameType === "handwriting" ? `
+          <div class="town-meta-row">
+            <span>📝 ${st.rounds || 3} ${zy("題[ㄊㄧˊ]語[ㄩˇ]詞[ㄘˊ]")}</span>
+            <span>🎯 ${zy("每[ㄇㄟˇ]字[ㄗˋ]滿[ㄇㄢˇ]")} ${st.passScore || 60} ${zy("分[ㄈㄣ]")}</span>
+            <span>✨ EXP +${st.exp || 30}</span>
+          </div>
+        ` : ""}
+        ${rewardSkill ? `
+          <div class="stage-skill-box">
+            <canvas class="pixel-canvas reward-icon-canvas town-skill-icon"></canvas>
+            <span>⚡ ${zy("破[ㄆㄛˋ]關[ㄍㄨㄢ]技[ㄐㄧˋ]能[ㄋㄥˊ]")}：${zy(rewardSkill.nameZy)}${skillLearned ? " ✅" : ""}</span>
+          </div>
+        ` : ""}
+        <button class="px-btn ${isAvailable ? "orange" : "ghost"} lg" style="width:100%;" type="button" ${isAvailable ? "" : "disabled"}>
+          ${isAvailable
+            ? `✍️ ${zy(isCleared ? "再[ㄗㄞˋ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]一[ㄧ]次[ㄘˋ]" : "進[ㄐㄧㄣˋ]入[ㄖㄨˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]！")}`
+            : `🔒 ${zy("敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]")}`}
+        </button>
+      `;
+
+      if (rewardSkill) {
+        const iconCanvas = card.querySelector(".town-skill-icon");
+        if (iconCanvas) {
+          Art.drawCardArt(iconCanvas, rewardSkill.artUrl || rewardSkill.art, rewardSkill.art);
+        }
+      }
+
+      if (isAvailable) {
+        card.querySelector("button").addEventListener("click", () => {
+          Audio.playSfx("card");
+          launchTownStage(st);
+        });
+      }
+
+      list.appendChild(card);
+    });
+
+    showScreen("screen-town");
+  }
+
+  function launchTownStage(stage) {
+    switch (stage.minigameType) {
+      case "handwriting":
+        startHandwritingStage(stage);
+        break;
+      default:
+        showToast("這個小關卡還在籌備中喔！");
+        break;
+    }
+  }
+
+  // ============================================================
+  // 畫面 7：書法學堂（看注音寫語詞手寫關卡）
+  // ============================================================
+  function cleanupHandwritingPads() {
+    if (State.handwriting && Array.isArray(State.handwriting.pads)) {
+      State.handwriting.pads.forEach((entry) => {
+        if (entry && entry.pad && entry.pad.destroy) entry.pad.destroy();
+      });
+      State.handwriting.pads = [];
+    }
+  }
+
+  function pickHandwritingWords(count) {
+    const pool = [...(Data.HANDWRITING_WORDS || [])];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, Math.min(count, pool.length));
+  }
+
+  function startHandwritingStage(stage) {
+    cleanupHandwritingPads();
+    const rounds = Math.max(1, Number(stage.rounds) || 3);
+    const maxHearts = Math.max(1, Number(stage.maxHearts) || 3);
+    const passScore = Math.max(40, Number(stage.passScore) || 60);
+    const words = pickHandwritingWords(rounds);
+
+    State.handwriting = {
+      stage,
+      words,
+      roundIdx: 0,
+      hearts: maxHearts,
+      maxHearts,
+      passScore,
+      totalScore: 0,
+      roundScores: [],
+      pads: [],
+      locked: false,
+      roundPassed: false
+    };
+
+    showScreen("screen-handwriting");
+    renderHandwritingRound();
+  }
+
+  function updateHandwritingHud() {
+    const hw = State.handwriting;
+    if (!hw) return;
+    $("hw-round-pill").textContent = `第 ${hw.roundIdx + 1} / ${hw.words.length} 題`;
+    const heartsStr = "❤️".repeat(Math.max(0, hw.hearts)) + "🖤".repeat(Math.max(0, hw.maxHearts - hw.hearts));
+    $("hw-hearts-pill").textContent = heartsStr;
+    $("hw-score-pill").textContent = `⭐ ${hw.totalScore} 分`;
+  }
+
+  function renderHandwritingRound() {
+    const hw = State.handwriting;
+    if (!hw) return;
+    cleanupHandwritingPads();
+
+    const item = hw.words[hw.roundIdx];
+    const chars = Array.from(item.word);
+    hw.locked = false;
+    hw.roundPassed = false;
+
+    updateHandwritingHud();
+
+    $("hw-prompt-badge").innerHTML = `✍️ ${zy(hw.stage.nameZy)} ｜ ${zy("請[ㄑㄧㄥˇ]看[ㄎㄢˋ]注[ㄓㄨˋ]音[ㄧㄣ]寫[ㄒㄧㄝˇ]出[ㄔㄨ]國[ㄍㄨㄛˊ]字[ㄗˋ]")}`;
+    $("hw-hint-emoji").textContent = item.hintIcon || "📝";
+    $("hw-zhuyin-word").innerHTML = item.zhuyin
+      .map((bopo) => `<span class="hw-zhuyin-tile">${formatBopomofo(bopo)}</span>`)
+      .join("");
+    $("hw-rule-hint").innerHTML = zy(`每[ㄇㄟˇ]個[˙ㄍㄜ]字[ㄗˋ]寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]且[ㄑㄧㄝˇ]滿[ㄇㄢˇ] ${hw.passScore} 分[ㄈㄣ]才[ㄘㄞˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]，寫[ㄒㄧㄝˇ]太[ㄊㄞˋ]醜[ㄔㄡˇ]會[ㄏㄨㄟˋ]扣[ㄎㄡˋ]愛[ㄞˋ]心[ㄒㄧㄣ]喔[˙ㄛ]！`);
+
+    $("btn-hw-speak").onclick = () => {
+      Audio.speak(item.speakText || item.word, "zh-TW");
+    };
+
+    const grid = $("hw-pads-grid");
+    grid.innerHTML = "";
+    hw.pads = [];
+
+    chars.forEach((ch, idx) => {
+      const bopo = item.zhuyin[idx] || "";
+      const expectedStrokes = (item.strokes && item.strokes[idx]) || 4;
+      const confusables = (item.confusables && item.confusables[idx]) || [];
+
+      const card = document.createElement("div");
+      card.className = "parchment-box hw-pad-card";
+      card.innerHTML = `
+        <div class="hw-pad-header">
+          <div class="hw-pad-label">
+            <span>${zy(`第[ㄉㄧˋ] ${idx + 1} 字[ㄗˋ]`)}</span>
+            <span class="hw-pad-zy-mini">${formatBopomofo(bopo)}</span>
+          </div>
+          <span class="hw-pad-score-pill" data-role="score-pill">${zy("待[ㄉㄞˋ]作[ㄗㄨㄛˋ]答[ㄉㄚˊ]")}</span>
+        </div>
+        <div class="hw-canvas-wrap">
+          <canvas class="hw-canvas"></canvas>
+        </div>
+        <div class="hw-pad-toolbar">
+          <button class="px-btn ghost sm" type="button" data-action="undo">↩️ ${zy("退[ㄊㄨㄟˋ]一[ㄧ]筆[ㄅㄧˇ]")}</button>
+          <button class="px-btn ghost sm" type="button" data-action="clear">🗑️ ${zy("重[ㄔㄨㄥˊ]寫[ㄒㄧㄝˇ]")}</button>
+          <button class="px-btn gold sm" type="button" data-action="hint">👻 ${zy("提[ㄊㄧˊ]示[ㄕˋ]")}</button>
+        </div>
+        <div class="hw-pad-tip" data-role="tip"></div>
+        <div class="hw-breakdown-chips" data-role="breakdown"></div>
+      `;
+
+      grid.appendChild(card);
+
+      const canvas = card.querySelector("canvas");
+      const scorePill = card.querySelector('[data-role="score-pill"]');
+      const tipEl = card.querySelector('[data-role="tip"]');
+      const breakdownEl = card.querySelector('[data-role="breakdown"]');
+      const undoBtn = card.querySelector('[data-action="undo"]');
+      const clearBtn = card.querySelector('[data-action="clear"]');
+      const hintBtn = card.querySelector('[data-action="hint"]');
+
+      const pad = Handwriting.createWritingPad(canvas, {
+        char: ch,
+        onChange: () => {
+          if (!entry.passed) {
+            scorePill.className = "hw-pad-score-pill";
+            scorePill.innerHTML = pad.hasInk() ? zy("書[ㄕㄨ]寫[ㄒㄧㄝˇ]中[ㄓㄨㄥ]") : zy("待[ㄉㄞˋ]作[ㄗㄨㄛˋ]答[ㄉㄚˊ]");
+          }
+        }
+      });
+
+      const entry = {
+        idx,
+        char: ch,
+        bopo,
+        expectedStrokes,
+        confusables,
+        card,
+        canvas,
+        pad,
+        scorePill,
+        tipEl,
+        breakdownEl,
+        undoBtn,
+        clearBtn,
+        hintBtn,
+        passed: false,
+        lastResult: null
+      };
+
+      undoBtn.addEventListener("click", () => {
+        if (entry.passed || hw.locked) return;
+        Audio.playSfx("click");
+        pad.undo();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        if (entry.passed || hw.locked) return;
+        Audio.playSfx("click");
+        pad.clear();
+        card.classList.remove("state-wrong", "state-ugly");
+        tipEl.textContent = "";
+        breakdownEl.innerHTML = "";
+      });
+
+      hintBtn.addEventListener("click", () => {
+        if (entry.passed || hw.locked) return;
+        Audio.playSfx("click");
+        const nextShow = !pad.isHintShown();
+        pad.setShowHint(nextShow);
+        hintBtn.innerHTML = nextShow ? `🙈 ${zy("關[ㄍㄨㄢ]提[ㄊㄧˊ]示[ㄕˋ]")}` : `👻 ${zy("提[ㄊㄧˊ]示[ㄕˋ]")}`;
+        if (nextShow) {
+          tipEl.className = "hw-pad-tip";
+          tipEl.innerHTML = zy("已[ㄧˇ]開[ㄎㄞ]啟[ㄑㄧˇ]描[ㄇㄧㄠˊ]紅[ㄏㄨㄥˊ]提[ㄊㄧˊ]示[ㄕˋ]（此[ㄘˇ]字[ㄗˋ]最[ㄗㄨㄟˋ]高[ㄍㄠ] 75 分[ㄈㄣ]）");
+        }
+      });
+
+      hw.pads.push(entry);
+    });
+
+    // 等版面完成排版後重繪一次確保高清對齊
+    requestAnimationFrame(() => {
+      hw.pads.forEach((entry) => entry.pad.redraw());
+    });
+
+    $("hw-feedback-panel").style.display = "none";
+    $("hw-feedback-panel").innerHTML = "";
+    $("btn-hw-submit").style.display = "";
+    $("btn-hw-submit").disabled = false;
+    $("btn-hw-retry").style.display = "none";
+    $("btn-hw-next").style.display = "none";
+
+    // 自動唸一次語詞，協助小一小朋友理解詞意
+    setTimeout(() => {
+      if (State.handwriting === hw) {
+        Audio.speak(item.speakText || item.word, "zh-TW");
+      }
+    }, 300);
+  }
+
+  async function submitHandwritingRound() {
+    const hw = State.handwriting;
+    if (!hw || hw.locked) return;
+
+    // 檢查是否每一格都有下筆
+    const missing = hw.pads.find((e) => !e.passed && !e.pad.hasInk());
+    if (missing) {
+      Audio.playSfx("pinErr");
+      showToast(`第 ${missing.idx + 1} 個字還沒寫喔！`);
+      return;
+    }
+
+    hw.locked = true;
+    $("btn-hw-submit").disabled = true;
+
+    const item = hw.words[hw.roundIdx];
+    const evalInputs = hw.pads.map((e) => ({
+      char: e.char,
+      strokes: e.pad.getStrokes(),
+      canvas: e.canvas,
+      expectedStrokes: e.expectedStrokes,
+      confusables: e.confusables,
+      usedHint: e.pad.hasUsedHint(),
+      alreadyPassed: e.passed,
+      cachedResult: e.lastResult
+    }));
+
+    // 已過關的字保留原成績，其餘送入評分器（支援非同步 AI 介面）
+    const charResults = [];
+    for (let i = 0; i < evalInputs.length; i++) {
+      const inp = evalInputs[i];
+      if (inp.alreadyPassed && inp.cachedResult) {
+        charResults.push(inp.cachedResult);
+      } else {
+        const res = await Handwriting.evaluateChar({
+          char: inp.char,
+          strokes: inp.strokes,
+          canvas: inp.canvas,
+          expectedStrokes: inp.expectedStrokes,
+          confusables: inp.confusables,
+          passScore: hw.passScore,
+          usedHint: inp.usedHint
+        });
+        charResults.push(res);
+      }
+    }
+
+    const allCorrect = charResults.every((r) => r.isCorrect);
+    const allPassed = charResults.every((r) => r.pass);
+    const avgScore = Math.round(charResults.reduce((sum, r) => sum + r.score, 0) / charResults.length);
+
+    // 更新每格顯示與回饋
+    hw.pads.forEach((entry, i) => {
+      const r = charResults[i];
+      entry.lastResult = r;
+      entry.card.classList.remove("state-pass", "state-ugly", "state-wrong");
+
+      if (r.pass) {
+        entry.passed = true;
+        entry.pad.setLocked(true);
+        entry.pad.setShowAnswer(false);
+        entry.undoBtn.disabled = true;
+        entry.clearBtn.disabled = true;
+        entry.hintBtn.disabled = true;
+        entry.card.classList.add("state-pass");
+        entry.scorePill.className = "hw-pad-score-pill pass";
+        entry.scorePill.textContent = `⭕ ${r.score} 分`;
+        entry.tipEl.className = "hw-pad-tip pass";
+        entry.tipEl.innerHTML = (r.reasonsZy || []).map((t) => zy(t)).join("<br>");
+      } else if (r.isCorrect) {
+        // 寫對了但太醜（分數 < 60）一樣沒過關！
+        entry.pad.setLocked(true);
+        entry.pad.setShowAnswer(true);
+        entry.card.classList.add("state-ugly");
+        entry.scorePill.className = "hw-pad-score-pill ugly";
+        entry.scorePill.textContent = `⚠️ ${r.score} 分（太醜沒過）`;
+        entry.tipEl.className = "hw-pad-tip ugly";
+        entry.tipEl.innerHTML = (r.reasonsZy || []).map((t) => zy(t)).join("<br>");
+      } else {
+        entry.pad.setLocked(true);
+        entry.pad.setShowAnswer(true);
+        entry.card.classList.add("state-wrong");
+        entry.scorePill.className = "hw-pad-score-pill wrong";
+        entry.scorePill.textContent = "❌ 0 分（寫錯）";
+        entry.tipEl.className = "hw-pad-tip wrong";
+        entry.tipEl.innerHTML = (r.reasonsZy || []).map((t) => zy(t)).join("<br>");
+      }
+
+      if (r.isCorrect && r.breakdown) {
+        entry.breakdownEl.innerHTML = `
+          <span class="hw-breakdown-chip">字形 ${r.breakdown.shape}/45</span>
+          <span class="hw-breakdown-chip">構圖 ${r.breakdown.layout}/25</span>
+          <span class="hw-breakdown-chip">筆畫比例 ${r.breakdown.structure}/20</span>
+          <span class="hw-breakdown-chip">平穩 ${r.breakdown.smoothness}/10</span>
+        `;
+      } else {
+        entry.breakdownEl.innerHTML = "";
+      }
+    });
+
+    const panel = $("hw-feedback-panel");
+    panel.style.display = "";
+
+    if (allPassed) {
+      Audio.playSfx("correct");
+      hw.roundPassed = true;
+      hw.totalScore += avgScore;
+      hw.roundScores.push(avgScore);
+      updateHandwritingHud();
+
+      const stars = avgScore >= 90 ? "⭐⭐⭐" : (avgScore >= 80 ? "⭐⭐" : "⭐");
+      panel.innerHTML = `
+        <div style="color:#8ce99a;font-size:1.2rem;margin-bottom:4px;">
+          ${stars} ${zy("過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]得[ㄉㄜˊ]分[ㄈㄣ]！")}「${escapeHtml(item.word)}」+${avgScore} ${zy("分[ㄈㄣ]")}
+        </div>
+        <div style="color:#d6e4ff;font-size:0.95rem;">
+          ${avgScore >= 90
+            ? zy("太[ㄊㄞˋ]厲[ㄌㄧˋ]害[ㄏㄞˋ]了[˙ㄌㄜ]！字[ㄗˋ]跡[ㄐㄧ]超[ㄔㄠ]級[ㄐㄧˊ]工[ㄍㄨㄥ]整[ㄓㄥˇ]！")
+            : (avgScore >= 80
+              ? zy("寫[ㄒㄧㄝˇ]得[˙ㄉㄜ]又[ㄧㄡˋ]對[ㄉㄨㄟˋ]又[ㄧㄡˋ]漂[ㄆㄧㄠˋ]亮[ㄌㄧㄤˋ]！")
+              : zy("寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]囉[˙ㄌㄛ]！下[ㄒㄧㄚˋ]一[ㄧ]題[ㄊㄧˊ]繼[ㄐㄧˋ]續[ㄒㄩˋ]加[ㄐㄧㄚ]油[ㄧㄡˊ]！"))}
+        </div>
+      `;
+
+      $("btn-hw-submit").style.display = "none";
+      $("btn-hw-retry").style.display = "none";
+      $("btn-hw-next").style.display = "";
+      $("btn-hw-next").innerHTML = hw.roundIdx + 1 >= hw.words.length
+        ? "🎉 " + zy("領[ㄌㄧㄥˇ]取[ㄑㄩˇ]破[ㄆㄛˋ]關[ㄍㄨㄢ]獎[ㄐㄧㄤˇ]勵[ㄌㄧˋ]！")
+        : "➡️ " + zy("下[ㄒㄧㄚˋ]一[ㄧ]題[ㄊㄧˊ]");
+    } else {
+      Audio.playSfx("wrong");
+      hw.hearts = Math.max(0, hw.hearts - 1);
+      updateHandwritingHud();
+
+      const hasWrong = !allCorrect;
+      const failHeadline = hasWrong
+        ? zy("有[ㄧㄡˇ]字[ㄗˋ]寫[ㄒㄧㄝˇ]錯[ㄘㄨㄛˋ]囉[˙ㄌㄛ]！扣[ㄎㄡˋ]一[ㄧ]顆[ㄎㄜ]愛[ㄞˋ]心[ㄒㄧㄣ]")
+        : zy(`雖[ㄙㄨㄟ]然[ㄖㄢˊ]寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]字[ㄗˋ]，但[ㄉㄢˋ]寫[ㄒㄧㄝˇ]太[ㄊㄞˋ]醜[ㄔㄡˇ]未[ㄨㄟˋ]滿[ㄇㄢˇ] ${hw.passScore} 分[ㄈㄣ]！扣[ㄎㄡˋ]一[ㄧ]顆[ㄎㄜ]愛[ㄞˋ]心[ㄒㄧㄣ]`);
+
+      panel.innerHTML = `
+        <div style="color:#ffa8a8;font-size:1.12rem;margin-bottom:4px;">❌ ${failHeadline}</div>
+        <div style="color:#ffe066;font-size:0.94rem;">
+          ${hw.hearts > 0
+            ? zy("請[ㄑㄧㄥˇ]參[ㄘㄢ]考[ㄎㄠˇ]格[ㄍㄜˊ]子[˙ㄗ]裡[ㄌㄧˇ]的[˙ㄉㄜ]淡[ㄉㄢˋ]紅[ㄏㄨㄥˊ]範[ㄈㄢˋ]本[ㄅㄣˇ]，重[ㄔㄨㄥˊ]寫[ㄒㄧㄝˇ]沒[ㄇㄟˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]的[˙ㄉㄜ]字[ㄗˋ]吧[˙ㄅㄚ]！")
+            : zy("愛[ㄞˋ]心[ㄒㄧㄣ]用[ㄩㄥˋ]完[ㄨㄢˊ]了[˙ㄌㄜ]！本[ㄅㄣˇ]次[ㄘˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]沒[ㄇㄟˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]！")}
+        </div>
+      `;
+
+      $("btn-hw-submit").style.display = "none";
+      $("btn-hw-next").style.display = "none";
+
+      if (hw.hearts <= 0) {
+        $("btn-hw-retry").style.display = "none";
+        setTimeout(() => finishHandwritingStage(false), 1100);
+      } else {
+        $("btn-hw-retry").style.display = "";
+      }
+    }
+  }
+
+  function retryFailedHandwritingPads() {
+    const hw = State.handwriting;
+    if (!hw) return;
+    hw.locked = false;
+
+    hw.pads.forEach((entry) => {
+      if (!entry.passed) {
+        entry.pad.setLocked(false);
+        entry.pad.clear();
+        entry.card.classList.remove("state-wrong", "state-ugly");
+        entry.scorePill.className = "hw-pad-score-pill";
+        entry.scorePill.innerHTML = zy("再[ㄗㄞˋ]寫[ㄒㄧㄝˇ]一[ㄧ]次[ㄘˋ]");
+        entry.tipEl.className = "hw-pad-tip";
+        entry.tipEl.innerHTML = zy("加[ㄐㄧㄚ]油[ㄧㄡˊ]！寫[ㄒㄧㄝˇ]在[ㄗㄞˋ]格[ㄍㄜˊ]子[˙ㄗ]中[ㄓㄨㄥ]間[ㄐㄧㄢ]喔[˙ㄛ]！");
+        entry.breakdownEl.innerHTML = "";
+      }
+    });
+
+    $("hw-feedback-panel").style.display = "none";
+    $("btn-hw-retry").style.display = "none";
+    $("btn-hw-submit").style.display = "";
+    $("btn-hw-submit").disabled = false;
+  }
+
+  function advanceHandwritingRound() {
+    const hw = State.handwriting;
+    if (!hw) return;
+    if (hw.roundIdx + 1 >= hw.words.length) {
+      finishHandwritingStage(true);
+    } else {
+      hw.roundIdx++;
+      renderHandwritingRound();
+    }
+  }
+
+  async function finishHandwritingStage(victory) {
+    const hw = State.handwriting;
+    if (!hw) return;
+    const stage = hw.stage;
+    const p = State.player;
+    const avgAll = hw.roundScores.length
+      ? Math.round(hw.roundScores.reduce((a, b) => a + b, 0) / hw.roundScores.length)
+      : 0;
+
+    if (!victory) {
+      Audio.playSfx("defeat");
+      $("result-title").innerHTML = "📝 " + zy("本[ㄅㄣˇ]次[ㄘˋ]沒[ㄇㄟˊ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]");
+      $("result-body").innerHTML = `
+        <div class="parchment-box" style="padding:14px;">
+          <div style="font-size:1.1rem;font-weight:900;margin-bottom:6px;">
+            ⭐ ${zy("累[ㄌㄟˇ]積[ㄐㄧ]分[ㄈㄣ]數[ㄕㄨˋ]")}：${hw.totalScore} ${zy("分[ㄈㄣ]")}
+          </div>
+          <div style="font-size:0.98rem;font-weight:800;line-height:1.7;">
+            ${zy("寫[ㄒㄧㄝˇ]字[ㄗˋ]不[ㄅㄨˋ]要[ㄧㄠˋ]急[ㄐㄧˊ]，把[ㄅㄚˇ]每[ㄇㄟˇ]個[˙ㄍㄜ]字[ㄗˋ]寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]又[ㄧㄡˋ]寫[ㄒㄧㄝˇ]正[ㄓㄥˋ]，再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]一[ㄧ]次[ㄘˋ]吧[˙ㄅㄚ]！")}
+          </div>
+        </div>
+      `;
+      const actions = $("result-actions");
+      actions.innerHTML = "";
+
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "px-btn green";
+      retryBtn.innerHTML = "✍️ " + zy("再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]一[ㄧ]次[ㄘˋ]");
+      retryBtn.addEventListener("click", () => {
+        Audio.playSfx("click");
+        closeModal("modal-result");
+        startHandwritingStage(stage);
+      });
+      actions.appendChild(retryBtn);
+
+      const townBtn = document.createElement("button");
+      townBtn.type = "button";
+      townBtn.className = "px-btn ghost";
+      townBtn.innerHTML = "🏘️ " + zy("回[ㄏㄨㄟˊ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]");
+      townBtn.addEventListener("click", () => {
+        Audio.playSfx("click");
+        closeModal("modal-result");
+        cleanupHandwritingPads();
+        State.handwriting = null;
+        openTownScreen();
+      });
+      actions.appendChild(townBtn);
+
+      openModal("modal-result");
+      return;
+    }
+
+    // 破關勝利結算：經驗值 + 習得技能 + 雲端／本機存檔
+    Audio.playSfx("victory");
+    const bonusExp = avgAll >= 85 ? 10 : 0;
+    const totalExpGain = (stage.exp || 35) + bonusExp;
+
+    let leveledUp = false;
+    if (!p.isSuperAccount) {
+      p.exp = (p.exp || 0) + totalExpGain;
+      while (p.exp >= Data.expForNextLevel(p.level)) {
+        p.exp -= Data.expForNextLevel(p.level);
+        p.level += 1;
+        leveledUp = true;
+      }
+    }
+    if (leveledUp) {
+      setTimeout(() => Audio.playSfx("levelup"), 450);
+    }
+
+    if (!Array.isArray(p.clearedStages)) p.clearedStages = [];
+    if (!p.clearedStages.includes(stage.id)) {
+      p.clearedStages.push(stage.id);
+    }
+
+    // 檢查破關習得技能
+    const stageSkill = Data.getSkillByStageId(stage.id);
+    if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
+    let newSkill = null;
+    if (stageSkill && !p.learnedSkills.includes(stageSkill.id)) {
+      p.learnedSkills.push(stageSkill.id);
+      if (Array.isArray(p.disabledSkills)) {
+        p.disabledSkills = p.disabledSkills.filter((id) => id !== stageSkill.id);
+      }
+      newSkill = stageSkill;
+    }
+
+    await syncCurrentPlayer(false);
+
+    const stars = avgAll >= 90 ? "⭐⭐⭐" : (avgAll >= 80 ? "⭐⭐" : "⭐");
+    $("result-title").innerHTML = "🎉 " + zy("書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]破[ㄆㄛˋ]關[ㄍㄨㄢ]！");
+
+    let bodyHtml = `
+      <div class="parchment-box" style="padding:14px;margin-bottom:12px;">
+        <div style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">
+          ${stars} ${zy("平[ㄆㄧㄥˊ]均[ㄐㄩㄣ]分[ㄈㄣ]數[ㄕㄨˋ]")}：${avgAll} ${zy("分[ㄈㄣ]")}（${zy("總[ㄗㄨㄥˇ]分[ㄈㄣ]")} ${hw.totalScore}）
+        </div>
+        <div style="font-size:1.1rem;font-weight:900;margin-bottom:6px;">
+          ✨ ${zy("獲[ㄏㄨㄛˋ]得[ㄉㄜˊ]經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${totalExpGain}${bonusExp ? `（${zy("美[ㄇㄟˇ]字[ㄗˋ]加[ㄐㄧㄚ]成[ㄔㄥˊ]")} +${bonusExp}）` : ""}
+        </div>
+        ${leveledUp ? `<div style="font-size:1.2rem;font-weight:900;color:#d9480f;">🆙 ${zy("升[ㄕㄥ]級[ㄐㄧˊ]囉[˙ㄌㄛ]！變[ㄅㄧㄢˋ]成[ㄔㄥˊ]")} Lv.${p.level}！</div>` : ""}
+      </div>
+    `;
+
+    if (newSkill) {
+      bodyHtml += `<div style="font-weight:900;color:#74c0fc;margin-bottom:8px;">⚡ ${zy("習[ㄒㄧˊ]得[ㄉㄜˊ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]技[ㄐㄧˋ]能[ㄋㄥˊ]！")}</div>`;
+      bodyHtml += `<div id="result-skill-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;"></div>`;
+    }
+
+    $("result-body").innerHTML = bodyHtml;
+
+    if (newSkill) {
+      const sWrap = $("result-skill-wrap");
+      const sBox = document.createElement("div");
+      sBox.className = "parchment-box";
+      sBox.style.padding = "10px 16px";
+      sBox.style.display = "flex";
+      sBox.style.flexDirection = "column";
+      sBox.style.alignItems = "center";
+      sBox.style.gap = "4px";
+      sBox.innerHTML = `
+        <canvas class="pixel-canvas" style="width:52px;height:52px;"></canvas>
+        <div style="font-weight:900;">${zy(newSkill.nameZy)}</div>
+      `;
+      Art.drawCardArt(sBox.querySelector("canvas"), newSkill.artUrl || newSkill.art, newSkill.art);
+      sWrap.appendChild(sBox);
+    }
+
+    const actions = $("result-actions");
+    actions.innerHTML = "";
+
+    if (newSkill) {
+      const skillBtn = document.createElement("button");
+      skillBtn.type = "button";
+      skillBtn.className = "px-btn orange";
+      skillBtn.innerHTML = "⚡ " + zy("查[ㄔㄚˊ]看[ㄎㄢˋ]技[ㄐㄧˋ]能[ㄋㄥˊ]");
+      skillBtn.addEventListener("click", () => {
+        Audio.playSfx("click");
+        closeModal("modal-result");
+        cleanupHandwritingPads();
+        State.handwriting = null;
+        openSkillsScreen();
+      });
+      actions.appendChild(skillBtn);
+    }
+
+    const townBtn = document.createElement("button");
+    townBtn.type = "button";
+    townBtn.className = "px-btn gold";
+    townBtn.innerHTML = "🏘️ " + zy("回[ㄏㄨㄟˊ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]");
+    townBtn.addEventListener("click", () => {
+      Audio.playSfx("click");
+      closeModal("modal-result");
+      cleanupHandwritingPads();
+      State.handwriting = null;
+      openTownScreen();
+    });
+    actions.appendChild(townBtn);
+
+    const mapBtn = document.createElement("button");
+    mapBtn.type = "button";
+    mapBtn.className = "px-btn green";
+    mapBtn.innerHTML = "🗺️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
+    mapBtn.addEventListener("click", () => {
+      Audio.playSfx("click");
+      closeModal("modal-result");
+      cleanupHandwritingPads();
+      State.handwriting = null;
+      renderHubScreen();
+      showScreen("screen-hub");
+    });
+    actions.appendChild(mapBtn);
 
     openModal("modal-result");
   }
