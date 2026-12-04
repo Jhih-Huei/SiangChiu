@@ -59,6 +59,82 @@
     </section>
   </main>
 
-  <footer><a href="qr.html">產生本頁或遊戲 QR Code</a></footer>
+  <footer>
+    <div><a href="qr.html">產生本頁或遊戲 QR Code</a></div>
+    <div id="build-version-meta" style="margin-top:8px;font-size:0.78em;color:#8c95a6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">
+      版本檢查中...
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const el = document.getElementById("build-version-meta");
+      if (!el) return;
+      const REPO = "Jhih-Huei/SiangChiu";
+      const isHexSha = (s) => typeof s === "string" && /^[0-9a-f]{7,40}$/i.test(s.trim());
+      const shortSha = (s) => String(s || "").trim().slice(0, 7);
+      const escapeHtml = (s) => String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      async function fetchDeployedMeta() {
+        try {
+          const res = await fetch("./build-meta.json?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) return null;
+          const text = await res.text();
+          const data = JSON.parse(text);
+          if (data && isHexSha(data.commit)) {
+            return { commit: data.commit.trim(), builtAt: data.builtAt || "" };
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      async function fetchLatestGitHubCommit() {
+        try {
+          const res = await fetch("https://api.github.com/repos/" + REPO + "/commits/main", {
+            cache: "no-store",
+            headers: { Accept: "application/vnd.github+json" }
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (data && isHexSha(data.sha)) {
+            const firstLine = String((data.commit && data.commit.message) || "").split("\n")[0];
+            return { sha: data.sha.trim(), message: firstLine };
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function shaLink(sha) {
+        const s = shortSha(sha);
+        return '<a href="https://github.com/' + REPO + '/commit/' + encodeURIComponent(sha) +
+          '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">' + escapeHtml(s) + "</a>";
+      }
+
+      Promise.all([fetchDeployedMeta(), fetchLatestGitHubCommit()]).then(([deployed, latest]) => {
+        if (deployed && latest) {
+          const same = deployed.commit.toLowerCase() === latest.sha.toLowerCase();
+          if (same) {
+            el.innerHTML = "✅ 最新版 · commit " + shaLink(deployed.commit) +
+              (latest.message ? " — " + escapeHtml(latest.message) : "");
+          } else {
+            el.style.color = "#c96a00";
+            el.innerHTML = "⏳ 尚非最新 · 目前頁面 " + shaLink(deployed.commit) +
+              " ／ GitHub 最新 " + shaLink(latest.sha) + "（部署中，請稍候重整）";
+          }
+        } else if (deployed) {
+          el.innerHTML = "目前頁面 commit：" + shaLink(deployed.commit);
+        } else if (latest) {
+          el.innerHTML = "本機預覽 · GitHub 最新 commit：" + shaLink(latest.sha) +
+            (latest.message ? " — " + escapeHtml(latest.message) : "");
+        } else {
+          el.textContent = "版本：本機離線模式";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
