@@ -303,7 +303,7 @@
       unlockStageId: "town_writing_1",
       basePower: 12,
       atkScale: 1.25,
-      descZy: "新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+      descZy: "新竹市書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
     }
   ];
 
@@ -314,7 +314,7 @@
       subject: "chinese",
       icon: "📖",
       theme: "forest",
-      nameZy: "國[ㄍㄨㄛˊ]文[ㄨㄣˊ]森[ㄙㄣ]林[ㄌㄧㄣˊ]",
+      nameZy: "國文森林",
       subtitleZy: "注[ㄓㄨˋ]音[ㄧㄣ]與[ㄩˇ]認[ㄖㄣˋ]字[ㄗˋ]大[ㄉㄚˋ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]",
       stages: [
         {
@@ -349,7 +349,7 @@
       subject: "english",
       icon: "🔤",
       theme: "meadow",
-      nameZy: "英[ㄧㄥ]文[ㄨㄣˊ]草[ㄘㄠˇ]原[ㄩㄢˊ]",
+      nameZy: "英文草原",
       subtitleZy: "A B C 單[ㄉㄢ]字[ㄗˋ]探[ㄊㄢˋ]險[ㄒㄧㄢˇ]",
       stages: [
         {
@@ -384,7 +384,7 @@
       subject: "math",
       icon: "🔢",
       theme: "volcano",
-      nameZy: "數[ㄕㄨˋ]學[ㄒㄩㄝˊ]火[ㄏㄨㄛˇ]山[ㄕㄢ]",
+      nameZy: "數學火山",
       subtitleZy: "加[ㄐㄧㄚ]減[ㄐㄧㄢˇ]算[ㄙㄨㄢˋ]數[ㄕㄨˋ]大[ㄉㄚˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]",
       stages: [
         {
@@ -419,7 +419,7 @@
       subject: "science",
       icon: "🌿",
       theme: "coast",
-      nameZy: "自[ㄗˋ]然[ㄖㄢˊ]海[ㄏㄞˇ]岸[ㄢˋ]",
+      nameZy: "自然海岸",
       subtitleZy: "動[ㄉㄨㄥˋ]植[ㄓˊ]物[ㄨˋ]與[ㄩˇ]生[ㄕㄥ]活[ㄏㄨㄛˊ]小[ㄒㄧㄠˇ]百[ㄅㄞˇ]科[ㄎㄜ]",
       stages: [
         {
@@ -489,7 +489,7 @@
     kind: "town",
     icon: "🏘️",
     theme: "town",
-    nameZy: "新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]",
+    nameZy: "新竹市",
     namePlain: "新竹市",
     subtitle: "挑戰小關卡，破關領技能！",
     stages: [
@@ -1153,16 +1153,19 @@
     }
 
     if (Array.isArray(catalog.worlds) && catalog.worlds.length && Array.isArray(catalog.monsters) && catalog.monsters.length) {
+      const PLAIN_WORLD_IDS = new Set(["chinese", "english", "math", "science"]);
       const worldMap = new Map();
       const nextWorlds = catalog.worlds
         .filter((w) => w && w.id)
         .map((w) => {
+          const id = String(w.id);
+          const rawName = String(w.nameZy || w.id);
           const obj = {
-            id: String(w.id),
+            id,
             subject: String(w.subject || "chinese"),
             icon: String(w.icon || "🗺️"),
             theme: String(w.theme || "forest"),
-            nameZy: String(w.nameZy || w.id),
+            nameZy: PLAIN_WORLD_IDS.has(id) ? rawName.replace(/\[[^\]]+\]/g, "") : rawName,
             subtitleZy: String(w.subtitleZy || ""),
             requiresBosses: Array.isArray(w.requiresBosses) && w.requiresBosses.length ? w.requiresBosses : undefined,
             stages: []
