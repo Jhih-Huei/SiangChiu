@@ -1302,7 +1302,7 @@
         <div style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">
           ✨ ${zy("獲[ㄏㄨㄛˋ]得[ㄉㄜˊ]經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${b.stage.exp}
         </div>
-        ${leveledUp ? `<div style="font-size:1.25rem;font-weight:900;color:#d9480f;margin-bottom:6px;">🆙 ${zy("升[ㄕㄥ]級[ㄐㄧˊ]囉[˙ㄌㄛ]！變[ㄅㄧㄢˋ]成[ㄔㄥˊ]")} Lv.${p.level}！</div>` : ""}
+        ${leveledUp ? `<div style="font-size:1.25rem;font-weight:900;color:#d9480f;margin-bottom:6px;">🆙 ${zy("升[ㄕㄥ]級[ㄐㄧˊ]了[˙ㄌㄜ]！變[ㄅㄧㄢˋ]成[ㄔㄥˊ]")} Lv.${p.level}！</div>` : ""}
         ${b.stage.isFinalBoss ? `<div style="font-size:1.15rem;font-weight:900;color:#2b8a3e;">🏆 ${zy("你[ㄋㄧˇ]是[ㄕˋ]全[ㄑㄩㄢˊ]班[ㄅㄢ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]智[ㄓˋ]慧[ㄏㄨㄟˋ]勇[ㄩㄥˇ]者[ㄓㄜˇ]！")}</div>` : ""}
       </div>
     `;
@@ -1428,7 +1428,7 @@
     $("result-body").innerHTML = `
       <div class="parchment-box" style="padding:14px;">
         <div style="font-size:1.1rem;font-weight:800;line-height:1.7;">
-          ${zy("休[ㄒㄧㄡ]息[˙ㄒㄧ]一[ㄧ]下[ㄒㄧㄚˋ]，再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]一[ㄧ]次[ㄘˋ]吧[˙ㄅㄚ]！")}
+          ${zy("休[ㄒㄧㄡ]息[ㄒㄧˊ]一[ㄧ]下[ㄒㄧㄚˋ]，再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]一[ㄧ]次[ㄘˋ]吧[˙ㄅㄚ]！")}
         </div>
       </div>
     `;

@@ -451,7 +451,7 @@
         pass: false,
         status: "empty",
         score: 0,
-        reasonsZy: ["還[ㄏㄞˊ]沒[ㄇㄟˊ]寫[ㄒㄧㄝˇ]完[ㄨㄢˊ]喔[˙ㄛ]！"],
+        reasonsZy: ["還[ㄏㄞˊ]沒[ㄇㄟˊ]寫[ㄒㄧㄝˇ]完[ㄨㄢˊ]喔[ㄛ]！"],
         breakdown: { shape: 0, layout: 0, structure: 0, smoothness: 0 }
       };
     }
@@ -465,7 +465,7 @@
         pass: false,
         status: "wrong",
         score: 0,
-        reasonsZy: ["畫[ㄏㄨㄚˋ]太[ㄊㄞˋ]多[ㄉㄨㄛ]亂[ㄌㄨㄢˋ]線[ㄒㄧㄢˋ]囉[˙ㄌㄛ]，請[ㄑㄧㄥˇ]一[ㄧ]筆[ㄅㄧˇ]一[ㄧ]畫[ㄏㄨㄚˋ]寫[ㄒㄧㄝˇ]！"],
+        reasonsZy: ["畫[ㄏㄨㄚˋ]太[ㄊㄞˋ]多[ㄉㄨㄛ]亂[ㄌㄨㄢˋ]線[ㄒㄧㄢˋ]了[˙ㄌㄜ]，請[ㄑㄧㄥˇ]一[ㄧ]筆[ㄅㄧˇ]一[ㄧ]畫[ㄏㄨㄚˋ]寫[ㄒㄧㄝˇ]！"],
         breakdown: { shape: 0, layout: 0, structure: 0, smoothness: 0 }
       };
     }
@@ -503,13 +503,13 @@
     if (tooDifferent || looksLikeOther || extremeStrokeMismatch) {
       const reasonsZy = [];
       if (looksLikeOther) {
-        reasonsZy.push(`看[ㄎㄢˋ]起[ㄑㄧˇ]來[ㄌㄞˊ]像[ㄒㄧㄤˋ]「${bestOther.char}」，不[ㄅㄨˋ]是[ㄕˋ]「${char}」喔[˙ㄛ]！`);
+        reasonsZy.push(`看[ㄎㄢˋ]起[ㄑㄧˇ]來[ㄌㄞˊ]像[ㄒㄧㄤˋ]「${bestOther.char}」，不[ㄅㄨˋ]是[ㄕˋ]「${char}」喔[ㄛ]！`);
       } else if (targetSim.recall < 0.40) {
-        reasonsZy.push(`少[ㄕㄠˇ]了[˙ㄌㄜ]筆[ㄅㄧˇ]畫[ㄏㄨㄚˋ]，不[ㄅㄨˋ]像[ㄒㄧㄤˋ]「${char}」喔[˙ㄛ]！`);
+        reasonsZy.push(`少[ㄕㄠˇ]了[˙ㄌㄜ]筆[ㄅㄧˇ]畫[ㄏㄨㄚˋ]，不[ㄅㄨˋ]像[ㄒㄧㄤˋ]「${char}」喔[ㄛ]！`);
       } else if (targetSim.precision < 0.40) {
         reasonsZy.push(`多[ㄉㄨㄛ]了[˙ㄌㄜ]不[ㄅㄨˋ]對[ㄉㄨㄟˋ]的[˙ㄉㄜ]筆[ㄅㄧˇ]畫[ㄏㄨㄚˋ]，再[ㄗㄞˋ]試[ㄕˋ]一[ㄧ]次[ㄘˋ]！`);
       } else {
-        reasonsZy.push(`這[ㄓㄜˋ]個[˙ㄍㄜ]字[ㄗˋ]寫[ㄒㄧㄝˇ]錯[ㄘㄨㄛˋ]囉[˙ㄌㄛ]，正[ㄓㄥˋ]確[ㄑㄩㄝˋ]是[ㄕˋ]「${char}」！`);
+        reasonsZy.push(`這[ㄓㄜˋ]個[˙ㄍㄜ]字[ㄗˋ]寫[ㄒㄧㄝˇ]錯[ㄘㄨㄛˋ]了[˙ㄌㄜ]，正[ㄓㄥˋ]確[ㄑㄩㄝˋ]是[ㄕˋ]「${char}」！`);
       }
       return {
         char,
@@ -543,7 +543,7 @@
     const centerDist = Math.hypot(nb.cx - 0.5, nb.cy - 0.5);
     const centerScore = Math.round(13 * Math.max(0, Math.min(1, 1 - Math.max(0, centerDist - 0.06) / 0.22)));
     if (centerDist > 0.14) {
-      reasonsZy.push("字[ㄗˋ]寫[ㄒㄧㄝˇ]偏[ㄆㄧㄢ]了[˙ㄌㄜ]，要[ㄧㄠˋ]寫[ㄒㄧㄝˇ]在[ㄗㄞˋ]格[ㄍㄜˊ]子[˙ㄗ]正[ㄓㄥˋ]中[ㄓㄨㄥ]間[ㄐㄧㄢ]喔[˙ㄛ]！");
+      reasonsZy.push("字[ㄗˋ]寫[ㄒㄧㄝˇ]偏[ㄆㄧㄢ]了[˙ㄌㄜ]，要[ㄧㄠˋ]寫[ㄒㄧㄝˇ]在[ㄗㄞˋ]格[ㄍㄜˊ]子[˙ㄗ]正[ㄓㄥˋ]中[ㄓㄨㄥ]間[ㄐㄧㄢ]喔[ㄛ]！");
     }
 
     const sizeSpan = Math.max(nb.w, nb.h);
@@ -556,7 +556,7 @@
     } else if (sizeSpan > 0.88) {
       sizeScore = Math.round(12 * Math.max(0.25, 1 - (sizeSpan - 0.88) / 0.16));
       if (sizeSpan > 0.92) {
-        reasonsZy.push("字[ㄗˋ]太[ㄊㄞˋ]貼[ㄊㄧㄝ]邊[ㄅㄧㄢ]框[ㄎㄨㄤ]囉[˙ㄌㄛ]，留[ㄌㄧㄡˊ]一[ㄧ]點[ㄉㄧㄢˇ]白[ㄅㄞˊ]邊[ㄅㄧㄢ]會[ㄏㄨㄟˋ]更[ㄍㄥˋ]美[ㄇㄟˇ]！");
+        reasonsZy.push("字[ㄗˋ]太[ㄊㄞˋ]貼[ㄊㄧㄝ]邊[ㄅㄧㄢ]框[ㄎㄨㄤ]了[˙ㄌㄜ]，留[ㄌㄧㄡˊ]一[ㄧ]點[ㄉㄧㄢˇ]白[ㄅㄞˊ]邊[ㄅㄧㄢ]會[ㄏㄨㄟˋ]更[ㄍㄥˋ]美[ㄇㄟˇ]！");
       }
     }
     const layoutScore = Math.min(25, centerScore + sizeScore);
@@ -575,7 +575,7 @@
 
     const aspectScore = Math.round(8 * Math.max(0, Math.min(1, (targetSim.aspectSim - 0.35) / 0.58)));
     if (targetSim.aspectSim < 0.62) {
-      reasonsZy.push("字[ㄗˋ]的[˙ㄉㄜ]胖[ㄆㄤˋ]瘦[ㄕㄡˋ]比[ㄅㄧˇ]例[ㄌㄧˋ]有[ㄧㄡˇ]點[ㄉㄧㄢˇ]走[ㄗㄡˇ]鐘[ㄓㄨㄥ]囉[˙ㄌㄛ]！");
+      reasonsZy.push("字[ㄗˋ]的[˙ㄉㄜ]胖[ㄆㄤˋ]瘦[ㄕㄡˋ]比[ㄅㄧˇ]例[ㄌㄧˋ]有[ㄧㄡˇ]點[ㄉㄧㄢˇ]走[ㄗㄡˇ]鐘[ㄓㄨㄥ]了[˙ㄌㄜ]！");
     }
     const structureScore = Math.min(20, strokeScore + aspectScore);
 
@@ -602,9 +602,9 @@
     const pass = total >= passScore;
     if (reasonsZy.length === 0) {
       if (total >= 90) reasonsZy.push("超[ㄔㄠ]級[ㄐㄧˊ]端[ㄉㄨㄢ]正[ㄓㄥˋ]！小[ㄒㄧㄠˇ]小[ㄒㄧㄠˇ]書[ㄕㄨ]法[ㄈㄚˇ]家[ㄐㄧㄚ]！");
-      else if (total >= 80) reasonsZy.push("寫[ㄒㄧㄝˇ]得[˙ㄉㄜ]很[ㄏㄣˇ]漂[ㄆㄧㄠˋ]亮[ㄌㄧㄤˋ]喔[˙ㄛ]！");
-      else if (pass) reasonsZy.push("寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]囉[˙ㄌㄛ]！再[ㄗㄞˋ]工[ㄍㄨㄥ]整[ㄓㄥˇ]一[ㄧ]點[ㄉㄧㄢˇ]會[ㄏㄨㄟˋ]更[ㄍㄥˋ]高[ㄍㄠ]分[ㄈㄣ]！");
-      else reasonsZy.push("寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]字[ㄗˋ]但[ㄉㄢˋ]不[ㄅㄨˋ]夠[ㄍㄡˋ]工[ㄍㄨㄥ]整[ㄓㄥˇ]，再[ㄗㄞˋ]漂[ㄆㄧㄠˋ]亮[ㄌㄧㄤˋ]一[ㄧ]點[ㄉㄧㄢˇ]試[ㄕˋ]試[ㄕˋ]看[ㄎㄢˋ]！");
+      else if (total >= 80) reasonsZy.push("寫[ㄒㄧㄝˇ]得[˙ㄉㄜ]很[ㄏㄣˇ]漂[ㄆㄧㄠˋ]亮[ㄌㄧㄤˋ]喔[ㄛ]！");
+      else if (pass) reasonsZy.push("寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！再[ㄗㄞˋ]工[ㄍㄨㄥ]整[ㄓㄥˇ]一[ㄧ]點[ㄉㄧㄢˇ]會[ㄏㄨㄟˋ]更[ㄍㄥˋ]高[ㄍㄠ]分[ㄈㄣ]！");
+      else reasonsZy.push("寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]字[ㄗˋ]但[ㄉㄢˋ]不[ㄅㄨˋ]夠[ㄍㄡˋ]工[ㄍㄨㄥ]整[ㄓㄥˇ]，再[ㄗㄞˋ]漂[ㄆㄧㄠˋ]亮[ㄌㄧㄤˋ]一[ㄧ]點[ㄉㄧㄢˇ]試[ㄕˋ]試[˙ㄕ]看[ㄎㄢˋ]！");
     }
 
     return {
