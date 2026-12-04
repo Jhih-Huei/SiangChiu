@@ -512,20 +512,20 @@
       <span class="stat-chip">🏆 ${zy("勝[ㄕㄥˋ]利[ㄌㄧˋ]")} ${p.wins || 0}</span>
     `;
 
-    // 渲染互動式冒險世界地圖地標節點
+    // 渲染互動式冒險世界地圖地標節點（精簡無浮動徽章，手機版面更整潔）
     const WORLD_MAP_COORDS = {
-      english: { x: 23, y: 36 },
-      chinese: { x: 23, y: 76 },
-      math:    { x: 77, y: 37 },
-      science: { x: 77, y: 76 },
-      castle:  { x: 50, y: 58 }
+      english: { x: 23, y: 38 },
+      chinese: { x: 23, y: 79 },
+      math:    { x: 77, y: 38 },
+      science: { x: 77, y: 79 },
+      castle:  { x: 50, y: 61 }
     };
     const FALLBACK_COORDS = [
-      { x: 23, y: 76 },
-      { x: 23, y: 36 },
-      { x: 77, y: 37 },
-      { x: 77, y: 76 },
-      { x: 50, y: 58 }
+      { x: 23, y: 79 },
+      { x: 23, y: 38 },
+      { x: 77, y: 38 },
+      { x: 77, y: 79 },
+      { x: 50, y: 61 }
     ];
 
     const grid = $("world-grid");
@@ -547,9 +547,8 @@
       node.style.left = `${pos.x}%`;
       node.style.top = `${pos.y}%`;
       node.innerHTML = `
-        <span class="map-pin-medallion" style="animation-delay:${(idx * 0.28).toFixed(2)}s;">${locked ? "🔒" : world.icon}</span>
         <span class="map-node-label">
-          <span class="map-node-title">${zy(world.nameZy)}</span>
+          <span class="map-node-title">${locked ? "🔒 " : ""}${zy(world.nameZy)}</span>
           <span class="map-node-stars">${locked ? zy("未[ㄨㄟˋ]開[ㄎㄞ]啟[ㄑㄧˇ]") : (isAllCleared ? "✅" : `⭐ ${doneCount}/${world.stages.length}`)}</span>
         </span>
       `;
@@ -584,9 +583,8 @@
       townNode.type = "button";
       townNode.className = `map-node theme-${town.theme}` + (townAllCleared ? " cleared" : "");
       townNode.style.left = "50%";
-      townNode.style.top = "18%";
+      townNode.style.top = "15%";
       townNode.innerHTML = `
-        <span class="map-pin-medallion" style="animation-delay:0.15s;">${town.icon}</span>
         <span class="map-node-label">
           <span class="map-node-title">${zy(town.nameZy)}</span>
           <span class="map-node-stars">${progressLabel}</span>
