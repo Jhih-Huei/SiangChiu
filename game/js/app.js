@@ -506,7 +506,7 @@
     $("hub-exp-fill").style.width = p.isSuperAccount ? "100%" : `${Math.min(100, Math.round((p.exp / needExp) * 100))}%`;
 
     $("hub-stat-chips").innerHTML = `
-      <span class="stat-chip">❤️ ${zy("血[ㄒㄩㄝˇ]量[ㄌㄧㄤˋ]")} ${stats.maxHp}</span>
+      <span class="stat-chip">❤️ ${zy("血[ㄒㄧㄝˇ]量[ㄌㄧㄤˋ]")} ${stats.maxHp}</span>
       <span class="stat-chip">⚔️ ${zy("攻[ㄍㄨㄥ]擊[ㄐㄧˊ]")} ${stats.atk}</span>
       <span class="stat-chip">🛡️ ${zy("防[ㄈㄤˊ]禦[ㄩˋ]")} ${stats.def}</span>
       <span class="stat-chip">🏆 ${zy("勝[ㄕㄥˋ]利[ㄌㄧˋ]")} ${p.wins || 0}</span>
