@@ -303,7 +303,7 @@
       unlockStageId: "town_writing_1",
       basePower: 12,
       atkScale: 1.25,
-      descZy: "在[ㄗㄞˋ]新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]習[ㄒㄧˊ]得[ㄉㄜˊ]的[˙ㄉㄜ]神[ㄕㄣˊ]筆[ㄅㄧˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+      descZy: "新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
     }
   ];
 
@@ -483,26 +483,26 @@
     }
   ];
 
-  // ---- 城鎮系統：新竹市（非打怪小關卡集合，破關可習得專屬技能） ----
+  // ---- 城鎮系統：新竹市（非打怪小關卡集合，累積破關可習得專屬技能） ----
   const TOWN_HUB = {
     id: "hsinchu_town",
     kind: "town",
     icon: "🏘️",
     theme: "town",
     nameZy: "新[ㄒㄧㄣ]竹[ㄓㄨˊ]市[ㄕˋ]",
-    subtitleZy: "風[ㄈㄥ]城[ㄔㄥˊ]修[ㄒㄧㄡ]煉[ㄌㄧㄢˋ]小[ㄒㄧㄠˇ]鎮[ㄓㄣˋ]・挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]各[ㄍㄜˋ]種[ㄓㄨㄥˇ]小[ㄒㄧㄠˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]學[ㄒㄩㄝˊ]習[ㄒㄧˊ]特[ㄊㄜˋ]別[ㄅㄧㄝˊ]技[ㄐㄧˋ]能[ㄋㄥˊ]！",
+    subtitleZy: "挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]小[ㄒㄧㄠˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]，破[ㄆㄛˋ]關[ㄍㄨㄢ]領[ㄌㄧㄥˇ]技[ㄐㄧˋ]能[ㄋㄥˊ]！",
     stages: [
       {
         id: "town_writing_1",
         minigameType: "handwriting",
         icon: "✍️",
         nameZy: "書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]",
-        subtitleZy: "看[ㄎㄢˋ]注[ㄓㄨˋ]音[ㄧㄣ]寫[ㄒㄧㄝˇ]語[ㄩˇ]詞[ㄘˊ]",
-        descZy: "看[ㄎㄢˋ]注[ㄓㄨˋ]音[ㄧㄣ]寫[ㄒㄧㄝˇ]出[ㄔㄨ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]的[˙ㄉㄜ]國[ㄍㄨㄛˊ]字[ㄗˋ]語[ㄩˇ]詞[ㄘˊ]！每[ㄇㄟˇ]個[˙ㄍㄜ]字[ㄗˋ]都[ㄉㄡ]要[ㄧㄠˋ]寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]且[ㄑㄧㄝˇ]工[ㄍㄨㄥ]整[ㄓㄥˇ]（滿[ㄇㄢˇ] 60 分[ㄈㄣ]）才[ㄘㄞˊ]算[ㄙㄨㄢˋ]過[ㄍㄨㄛˋ]關[ㄍㄨㄢ]喔[˙ㄛ]！",
-        rounds: 3,
+        subtitleZy: "看[ㄎㄢˋ]注[ㄓㄨˋ]音[ㄧㄣ]寫[ㄒㄧㄝˇ]國[ㄍㄨㄛˊ]字[ㄗˋ]",
+        descZy: "寫[ㄒㄧㄝˇ]對[ㄉㄨㄟˋ]滿[ㄇㄢˇ]60分[ㄈㄣ]，累[ㄌㄟˇ]積[ㄐㄧ]5次[ㄘˋ]領[ㄌㄧㄥˇ]獎[ㄐㄧㄤˇ]勵[ㄌㄧˋ]！",
         passScore: 60,
-        maxHearts: 3,
+        requiredClears: 5,
         exp: 35,
+        practiceExp: 5,
         available: true
       },
       {
@@ -511,7 +511,7 @@
         icon: "🎵",
         nameZy: "風[ㄈㄥ]城[ㄔㄥˊ]聽[ㄊㄧㄥ]音[ㄧㄣ]館[ㄍㄨㄢˇ]",
         subtitleZy: "聲[ㄕㄥ]調[ㄉㄧㄠˋ]大[ㄉㄚˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]",
-        descZy: "聽[ㄊㄧㄥ]聲[ㄕㄥ]音[ㄧㄣ]辨[ㄅㄧㄢˋ]別[ㄅㄧㄝˊ]注[ㄓㄨˋ]音[ㄧㄣ]與[ㄩˇ]聲[ㄕㄥ]調[ㄉㄧㄠˋ]（籌[ㄔㄡˊ]備[ㄅㄟˋ]中[ㄓㄨㄥ]，敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]！）",
+        descZy: "聽[ㄊㄧㄥ]聲[ㄕㄥ]音[ㄧㄣ]選[ㄒㄩㄢˇ]注[ㄓㄨˋ]音[ㄧㄣ]，敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]！",
         exp: 30,
         available: false
       },
@@ -521,7 +521,7 @@
         icon: "🧩",
         nameZy: "迎[ㄧㄥˊ]曦[ㄒㄧ]造[ㄗㄠˋ]詞[ㄘˊ]屋[ㄨ]",
         subtitleZy: "國[ㄍㄨㄛˊ]字[ㄗˋ]拼[ㄆㄧㄣ]拼[ㄆㄧㄣ]看[ㄎㄢˋ]",
-        descZy: "把[ㄅㄚˇ]國[ㄍㄨㄛˊ]字[ㄗˋ]拼[ㄆㄧㄣ]成[ㄔㄥˊ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]語[ㄩˇ]詞[ㄘˊ]（籌[ㄔㄡˊ]備[ㄅㄟˋ]中[ㄓㄨㄥ]，敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]！）",
+        descZy: "拼[ㄆㄧㄣ]出[ㄔㄨ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]語[ㄩˇ]詞[ㄘˊ]，敬[ㄐㄧㄥˋ]請[ㄑㄧㄥˇ]期[ㄑㄧˊ]待[ㄉㄞˋ]！",
         exp: 30,
         available: false
       }
@@ -921,6 +921,17 @@
     return TOWN_HUB.stages.find((st) => st.id === stageId) || null;
   }
 
+  function getTownClearCount(player, stageId, requiredClears) {
+    const req = Math.max(1, Number(requiredClears) || 5);
+    const cleared = new Set(Array.isArray(player && player.clearedStages) ? player.clearedStages : []);
+    if (cleared.has(stageId)) return req;
+    let count = 0;
+    for (let i = 1; i <= req; i++) {
+      if (cleared.has(`${stageId}#${i}`)) count = i;
+    }
+    return count;
+  }
+
   function expForNextLevel(level) {
     return 20 + (level - 1) * 15;
   }
@@ -1205,6 +1216,7 @@
     getWorldById,
     getStageById,
     getTownStageById,
+    getTownClearCount,
     expForNextLevel,
     calcHeroStats,
     getHeroDeck,

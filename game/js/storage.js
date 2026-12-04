@@ -160,7 +160,7 @@
         name: p.name,
         level: p.level,
         wins: p.wins || 0,
-        clearedCount: (p.clearedStages || []).length,
+        clearedCount: (p.clearedStages || []).filter((id) => !String(id).includes("#")).length,
         appearance: p.appearance,
         equipment: p.equipment
       }));

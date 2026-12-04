@@ -219,15 +219,14 @@
     </section>
 
     <!-- =====================================================
-         畫面 7：書法學堂（看注音寫語詞手寫關卡）
+         畫面 7：書法學堂（一次一字・累積破關 5 次領獎勵）
          ===================================================== -->
     <section class="screen" id="screen-handwriting">
       <div class="hw-top-bar">
         <button class="px-btn ghost sm" id="btn-hw-back" type="button"></button>
         <div class="hw-hud-pills">
-          <span class="hw-pill" id="hw-round-pill">第 1 / 3 題</span>
-          <span class="hw-pill hearts" id="hw-hearts-pill">❤️❤️❤️</span>
-          <span class="hw-pill score" id="hw-score-pill">⭐ 0 分</span>
+          <span class="hw-pill progress" id="hw-progress-pill">🏆 破關 0 / 5</span>
+          <span class="hw-pill stars" id="hw-stars-pill">⚪⚪⚪⚪⚪</span>
         </div>
       </div>
 
@@ -243,7 +242,7 @@
         <div class="hw-rule-hint" id="hw-rule-hint"></div>
       </div>
 
-      <div class="hw-pads-grid" id="hw-pads-grid"></div>
+      <div class="hw-pads-grid single-pad" id="hw-pads-grid"></div>
 
       <div class="jrpg-box hw-feedback-panel" id="hw-feedback-panel" style="display:none;"></div>
 
