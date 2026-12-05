@@ -1031,10 +1031,10 @@
 
     const totalStr = baseStr + gearStr;
     const totalInt = baseInt + gearInt;
-    // 血量(vit)與最大HP直接掛勾；魔力(mp)決定最大MP；力量(str)直接提升戰鬥抽牌攻擊力
-    const maxHp = 20 + baseVit * 10 + (lv - 1) * 4 + gearHp;
-    const maxMp = 6 + baseMp * 5 + gearMp;
-    const atk = 3 + totalStr * 3 + (lv - 1) + gearAtk;
+    // 血量(vit)、魔力(mp)、力量(str)、智慧(int) 每配 1 點皆提升 1
+    const maxHp = 29 + baseVit + (lv - 1) * 4 + gearHp;
+    const maxMp = 10 + baseMp + gearMp;
+    const atk = 5 + totalStr + (lv - 1) + gearAtk;
     const def = 2 + gearDef;
 
     return { maxHp, maxMp, atk, def, vit: baseVit, mpStat: baseMp, baseInt, baseStr, int: totalInt, str: totalStr };
