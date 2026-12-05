@@ -1080,6 +1080,16 @@
 
   function dealNewHand() {
     const b = State.battle;
+    drawHand();
+    // 決定敵人下一回合預告傷害
+    const variance = Math.floor(Math.random() * 3) - 1; // -1 ~ +1
+    b.nextEnemyAtk = Math.max(2, b.enemyAtk + variance);
+    renderBattleHand();
+  }
+
+  // 重新抽 3 張手牌（每使用一張卡片就整手重抽）
+  function drawHand() {
+    const b = State.battle;
     const deck = Data.getHeroDeck(State.player);
     // 基礎攻擊與技能混合，隨機抽 3 張；至少保留一張 0 魔力基礎攻擊，避免魔力不足卡關
     const picked = ["hero_slash"];
@@ -1089,11 +1099,6 @@
     // 隨機洗牌順序
     picked.sort(() => Math.random() - 0.5);
     b.hand = picked;
-
-    // 決定敵人下一回合預告傷害
-    const variance = Math.floor(Math.random() * 3) - 1; // -1 ~ +1
-    b.nextEnemyAtk = Math.max(2, b.enemyAtk + variance);
-    renderBattleHand();
   }
 
   function updateBattleHud() {
@@ -1353,6 +1358,9 @@
 
   function resolvePlayerCard(card, isCorrect) {
     const b = State.battle;
+    // 使用卡片後立刻整手重抽
+    drawHand();
+    renderBattleHand();
     const mult = isCorrect ? 1 : 0.5;
     const val = calcCardEffectValues(card);
 
@@ -1448,7 +1456,10 @@
         // 每回合自動回復 3 點魔力，鼓勵策略搭配抽牌與絕招
         b.heroMp = Math.min(b.heroMaxMp, b.heroMp + 3);
         b.busy = false;
-        dealNewHand();
+        // 手牌已在出牌時重抽，這裡只更新敵人下一回合預告傷害
+        const variance = Math.floor(Math.random() * 3) - 1;
+        b.nextEnemyAtk = Math.max(2, b.enemyAtk + variance);
+        renderBattleHand();
         renderBattleSkills();
         updateBattleHud();
       }, 650);
