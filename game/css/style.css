@@ -2484,3 +2484,5 @@ canvas.pixel-canvas {
   font-weight: 800;
   color: #cfe3ff;
 }
+
+.battle-log-box:empty { display: none; }

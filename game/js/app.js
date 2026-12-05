@@ -1074,7 +1074,7 @@
     dealNewHand();
     renderBattleSkills();
     updateBattleHud();
-    setBattleLog(stage.introZy);
+    $("battle-log-box").innerHTML = "";
     showScreen("screen-battle");
   }
 
