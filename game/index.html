@@ -125,7 +125,7 @@
     </section>
 
     <!-- =====================================================
-         畫面 4B：技能 (打敗怪物習得)
+         畫面 4B：技能樹與能力配點 (升級配點・智慧解鎖・魔力施放)
          ===================================================== -->
     <section class="screen" id="screen-skills">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
@@ -135,6 +135,22 @@
           <span class="skills-count-pill" id="skills-count-pill"></span>
         </div>
       </div>
+
+      <!-- 剩餘能力點數與角色總覽橫幅 -->
+      <div class="jrpg-box points-banner" id="skills-points-banner">
+        <div>
+          <div class="points-banner-title" id="skills-points-title"></div>
+          <div class="points-banner-hint" id="skills-points-hint"></div>
+        </div>
+        <div class="stat-chips" id="skills-summary-chips" style="margin:0;"></div>
+      </div>
+
+      <!-- 四大能力配點區 (血量 / 魔力 / 智慧 / 力量) -->
+      <h3 class="section-heading" id="skills-alloc-heading" style="font-size:1.18rem;"></h3>
+      <div class="stat-alloc-grid" id="stat-alloc-grid"></div>
+
+      <!-- 智慧技能樹區 -->
+      <h3 class="section-heading" id="skills-tree-heading" style="font-size:1.18rem;margin-top:18px;"></h3>
       <div class="skill-grid" id="skills-grid"></div>
     </section>
 
@@ -161,11 +177,18 @@
                 <span class="shield-tag" id="battle-hero-shield" style="display:none;">🛡️ 0</span>
               </div>
               <div class="bar-label">
-                <span>HP</span>
+                <span>❤️ HP</span>
                 <span id="battle-hero-hp-text">30 / 30</span>
               </div>
               <div class="pixel-bar">
                 <div class="pixel-bar-fill hp" id="battle-hero-hp-bar" style="width:100%;"></div>
+              </div>
+              <div class="bar-label" style="margin-top:6px;">
+                <span>💧 MP</span>
+                <span id="battle-hero-mp-text">11 / 11</span>
+              </div>
+              <div class="pixel-bar" style="height:14px;">
+                <div class="pixel-bar-fill mp" id="battle-hero-mp-bar" style="width:100%;"></div>
               </div>
             </div>
           </div>
@@ -195,9 +218,15 @@
       <!-- 經典 JRPG 對話視窗 -->
       <div class="jrpg-box battle-log-box" id="battle-log-box"></div>
 
-      <!-- 玩家手牌區 -->
+      <!-- 玩家手牌區 (0 MP 抽牌，攻擊受力量加成) -->
       <div class="hand-heading" id="battle-hand-heading"></div>
       <div class="card-hand" id="battle-card-hand"></div>
+
+      <!-- 勇者技能列 (消耗魔力，高破壞力絕招) -->
+      <div class="battle-skills-section" id="battle-skills-section" style="display:none;">
+        <div class="hand-heading" id="battle-skills-heading" style="margin-top:16px;"></div>
+        <div class="battle-skill-row" id="battle-skill-row"></div>
+      </div>
     </section>
 
     <!-- =====================================================
@@ -313,7 +342,7 @@
       <div class="gm-super-bar">
         <div>
           <strong style="color:var(--gold);font-size:1.05rem;">👑 Super Account</strong>
-          <span class="gm-super-meta">Lv.50 ｜ ❤️ 999 ｜ ⚔️ 999 ｜ 🛡️ 999 ｜ 全裝備・全技能・全關卡</span>
+          <span class="gm-super-meta">Lv.50 ｜ ❤️ 999 ｜ 💧 999 ｜ ⚔️ 999 ｜ 🛡️ 999 ｜ 全裝備・全技能・全關卡</span>
         </div>
         <button class="px-btn gold sm" id="btn-gm-super-account" type="button">⚡ 進入 Super Account</button>
       </div>
@@ -355,6 +384,26 @@
             <div class="gm-field">
               <label>經驗值 (EXP)</label>
               <input class="gm-input" id="gm-ed-exp" type="number" min="0">
+            </div>
+            <div class="gm-field">
+              <label>剩餘能力點數</label>
+              <input class="gm-input" id="gm-ed-pts" type="number" min="0" max="99">
+            </div>
+            <div class="gm-field">
+              <label>❤️ 血量點數 (vit)</label>
+              <input class="gm-input" id="gm-ed-vit" type="number" min="1" max="99">
+            </div>
+            <div class="gm-field">
+              <label>💧 魔力點數 (mp)</label>
+              <input class="gm-input" id="gm-ed-mp" type="number" min="1" max="99">
+            </div>
+            <div class="gm-field">
+              <label>🧠 智慧點數 (int)</label>
+              <input class="gm-input" id="gm-ed-int" type="number" min="1" max="99">
+            </div>
+            <div class="gm-field">
+              <label>💪 力量點數 (str)</label>
+              <input class="gm-input" id="gm-ed-str" type="number" min="1" max="99">
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">

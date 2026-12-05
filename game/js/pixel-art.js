@@ -425,12 +425,76 @@
     return null;
   }
 
+  function drawBootsLayer(ctx, bootsId) {
+    if (!bootsId || bootsId === "none") return;
+    if (bootsId === "leather_boots") {
+      drawGrid(ctx, 8, 19, [
+        "ooo..ooo",
+        "oBBoBBBo",
+        "oYYooYYo",
+        "oooooooo"
+      ], { o: OUTLINE, B: "#9c5e35", Y: "#e3b26f" });
+    } else if (bootsId === "swift_boots") {
+      drawGrid(ctx, 7, 19, [
+        ".ooo..ooo.",
+        "oWCCooCCWo",
+        "oCCCooCCCo",
+        ".oooooooo."
+      ], { o: OUTLINE, C: "#38d9a9", W: "#ffffff" });
+    } else if (bootsId === "star_boots") {
+      drawGrid(ctx, 7, 19, [
+        ".ooo..ooo.",
+        "oYPPooPPYo",
+        "oPPYooYPPo",
+        ".oooooooo."
+      ], { o: OUTLINE, P: "#3b5bdb", Y: "#ffe066" });
+    } else if (bootsId === "dragon_boots") {
+      drawGrid(ctx, 7, 19, [
+        ".ooo..ooo.",
+        "oYRRooRRYo",
+        "oRRYooYRRo",
+        ".oooooooo."
+      ], { o: OUTLINE, R: "#e03131", Y: "#ffd43b" });
+    }
+  }
+
+  function drawGlovesLayer(ctx, glovesId) {
+    if (!glovesId || glovesId === "none") return;
+    if (glovesId === "cloth_gloves") {
+      drawGrid(ctx, 6, 15, [
+        ".oo......oo.",
+        "oWBo....oBWo",
+        ".oo......oo."
+      ], { o: OUTLINE, W: "#f8f9fa", B: "#74c0fc" });
+    } else if (glovesId === "leather_gloves") {
+      drawGrid(ctx, 6, 15, [
+        ".oo......oo.",
+        "oBYo....oYBo",
+        ".oo......oo."
+      ], { o: OUTLINE, B: "#9c5e35", Y: "#ffd43b" });
+    } else if (glovesId === "knight_gauntlets") {
+      drawGrid(ctx, 6, 15, [
+        ".oo......oo.",
+        "oSWo....oWSo",
+        "oSSo....oSSo"
+      ], { o: OUTLINE, S: "#adb5bd", W: "#ffffff" });
+    } else if (glovesId === "dragon_gauntlets") {
+      drawGrid(ctx, 6, 15, [
+        ".oo......oo.",
+        "oRYo....oYRo",
+        "oRRo....oRRo"
+      ], { o: OUTLINE, R: "#e03131", Y: "#ffd43b" });
+    }
+  }
+
   function drawHero(canvas, appearance, equipment) {
     const eq = equipment || {};
     const slots = [
       { key: "cape", drawBuiltin: drawCapeLayer },
       { key: "__body__", drawBuiltin: null },
+      { key: "boots", drawBuiltin: drawBootsLayer },
       { key: "armor", drawBuiltin: drawArmorLayer },
+      { key: "gloves", drawBuiltin: drawGlovesLayer },
       { key: "helmet", drawBuiltin: drawHelmetLayer },
       { key: "shield", drawBuiltin: drawShieldLayer },
       { key: "weapon", drawBuiltin: drawWeaponLayer }
@@ -440,7 +504,7 @@
     const customUrls = {};
     let hasCustomLayer = false;
     if (window.GameData && typeof window.GameData.getItemById === "function") {
-      ["cape", "armor", "helmet", "shield", "weapon"].forEach((slot) => {
+      ["cape", "boots", "armor", "gloves", "helmet", "shield", "weapon"].forEach((slot) => {
         const itemId = eq[slot];
         if (!itemId || itemId === "none") return;
         const item = window.GameData.getItemById(itemId, slot);
@@ -455,7 +519,9 @@
       const ctx = setupCanvas(canvas, 24, 24);
       drawCapeLayer(ctx, eq.cape);
       drawHeroBase(ctx, appearance);
+      drawBootsLayer(ctx, eq.boots);
       drawArmorLayer(ctx, eq.armor);
+      drawGlovesLayer(ctx, eq.gloves);
       drawHelmetLayer(ctx, eq.helmet);
       drawShieldLayer(ctx, eq.shield);
       drawWeaponLayer(ctx, eq.weapon);
@@ -885,6 +951,118 @@
           "..oYYggYYggYYo..",
           "...ooggYYggoo...",
           "....oooooooo...."
+        ]
+      },
+      cloth_gloves: {
+        pal: { o: OUTLINE, W: "#f1f6fc", B: "#74c0fc", b: "#339af0" },
+        rows: [
+          ".....oo.oo.oo...",
+          "....oWWoWWoWWo..",
+          "..oooWWWWWWWWo..",
+          ".oWWoWWWWWWWWo..",
+          ".oWWWWWWWWWWWo..",
+          "..oWWWWWWWWWWo..",
+          "...oBBBBBBBBo...",
+          "...obbbbbbbbo...",
+          "....oooooooo...."
+        ]
+      },
+      leather_gloves: {
+        pal: { o: OUTLINE, L: "#a6683c", d: "#704225", Y: "#ffd43b" },
+        rows: [
+          ".....oo.oo.oo...",
+          "....oLLoLLoLLo..",
+          "..oooLLLLLLLLo..",
+          ".oLLoLLLLLLLLo..",
+          ".oLLLLLLLLLLLo..",
+          "..oLLLLLLLLLLo..",
+          "...oYYYYYYYYo...",
+          "...oddddddddo...",
+          "....oooooooo...."
+        ]
+      },
+      knight_gauntlets: {
+        pal: { o: OUTLINE, S: "#adb5bd", W: "#f1f6fc", s: "#6c757d", Y: "#ffd43b" },
+        rows: [
+          ".....oo.oo.oo...",
+          "....oWWoWWoWWo..",
+          "..oooSWWWWWWWo..",
+          ".oSWoSSSSSSSSo..",
+          ".oSSSWWWSSSSSo..",
+          "..oSSSSSSSSSSo..",
+          "...oYYYYYYYYo...",
+          "...osssssssso...",
+          "....oooooooo...."
+        ]
+      },
+      dragon_gauntlets: {
+        pal: { o: OUTLINE, R: "#e03131", r: "#9c1919", Y: "#ffd43b", O: "#ff922b" },
+        rows: [
+          ".....oo.oo.oo...",
+          "....oYYoYYoYYo..",
+          "..oooRRRRRRRRo..",
+          ".oRRoROORRRRRo..",
+          ".oRRRRYYRRRRRo..",
+          "..oRRRRRRRRRRo..",
+          "...oYYYYYYYYo...",
+          "...orrrrrrrro...",
+          "....oooooooo...."
+        ]
+      },
+      leather_boots: {
+        pal: { o: OUTLINE, B: "#a6683c", d: "#6e4228", Y: "#e3b26f" },
+        rows: [
+          ".....oooooo.....",
+          ".....oYYYYo.....",
+          ".....oBBBBo.....",
+          ".....oBBBBo.....",
+          "....ooBBBBoo....",
+          "...oBBBBBBBBo...",
+          "..oBBBBBBBBBo...",
+          "..odddddddddo...",
+          "..ooooooooooo..."
+        ]
+      },
+      swift_boots: {
+        pal: { o: OUTLINE, C: "#20c997", W: "#ffffff", c: "#0ca678" },
+        rows: [
+          "..oo.oooooo.....",
+          ".oWWoCCCCCCo....",
+          "..oooCWWWWCo....",
+          ".....oCCCCo.....",
+          "....ooCCCCoo....",
+          "...oCCCCCCCCo...",
+          "..oCCCCCCCCCo...",
+          "..occccccccco...",
+          "..ooooooooooo..."
+        ]
+      },
+      star_boots: {
+        pal: { o: OUTLINE, P: "#3b5bdb", p: "#5c7cfa", Y: "#ffe066" },
+        rows: [
+          ".....oooooo.....",
+          ".....oYYYYo.....",
+          ".....oPPpPo.....",
+          ".....oPYPPo.....",
+          "....ooPPPPoo....",
+          "...oPPYPPPPPo...",
+          "..oPPPPPPPPPo...",
+          "..oYYYYYYYYYo...",
+          "..ooooooooooo..."
+        ]
+      },
+      dragon_boots: {
+        pal: { o: OUTLINE, R: "#e03131", r: "#871414", Y: "#ffd43b" },
+        rows: [
+          ".....oooooo.....",
+          ".....oYYYYo.....",
+          ".....oRRRRo.....",
+          ".....oRYYRo.....",
+          "....ooRRRRoo....",
+          "...oRRYRRRRRo...",
+          "..oRRRRRRRRRo...",
+          "..orrrrrrrrro...",
+          "..ooooooooooo..."
         ]
       }
     };

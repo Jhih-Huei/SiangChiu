@@ -1,15 +1,16 @@
 /**
  * ============================================================
- * 小一勇者卡牌大冒險 - Google Sheets 7 分頁圖文驅動後端 (Apps Script)
+ * 小一勇者卡牌大冒險 - Google Sheets 8 分頁圖文驅動後端 (Apps Script)
  * ============================================================
- * 自動建立並美化 7 張可維護資料表（含 =IMAGE() 圖片預覽公式）：
- * 1. Players   : 1~50 號學生座號、密碼、等級、紙娃娃裝備與通關進度
+ * 自動建立並美化 8 張可維護資料表（含 =IMAGE() 圖片預覽公式）：
+ * 1. Players   : 1~50 號學生座號、密碼、等級、升級點數、四大能力(血/魔/智/力)、7部位紙娃娃裝備、技能與通關進度
  * 2. Config    : GM 密碼與全域設定
  * 3. Worlds    : 5 大冒險世界（國文、英文、數學、自然、魔王城堡）
- * 4. Monsters  : 14 隻怪獸與大魔王（含數值、掉落裝備與圖片預覽）
- * 5. Equipment : 22 件紙娃娃裝備（含圖示預覽與角色疊圖預覽）
- * 6. Cards     : 6 張戰鬥卡牌（含威力公式與卡面圖預覽）
- * 7. Questions : 40 題小一四科題庫（純欄位 opt1/opt2/opt3 + 選填題目圖片預覽）
+ * 4. Monsters  : 14 隻怪獸與大魔王（含數值、掉落裝備含手套/鞋子與圖片預覽）
+ * 5. Equipment : 30 件 7 部位紙娃娃裝備（含手套/鞋子、能力加成與能力需求限制、圖示與角色疊圖預覽）
+ * 6. Cards     : 3 張基礎戰鬥抽牌（0 MP，攻擊吃力量加成）
+ * 7. Skills    : 7 個智慧技能樹絕招（含智慧門檻、MP 消耗、高破壞力公式與圖示預覽）
+ * 8. Questions : 40 題小一四科題庫（純欄位 opt1/opt2/opt3 + 選填題目圖片預覽）
  */
 
 var TOTAL_SEATS = 50;
@@ -24,26 +25,26 @@ function onOpen() {
   try {
     SpreadsheetApp.getUi()
       .createMenu("🎮 勇者遊戲工具")
-      .addItem("✨ 一鍵建立／補齊 7 張資料表（含預設圖文）", "setupAllSheets")
+      .addItem("✨ 一鍵建立／補齊 8 張資料表（含預設圖文）", "setupAllSheets")
       .addToUi();
   } catch (e) {}
 }
 
 /**
- * 可直接在 Apps Script 編輯器選取此函式按「執行」，立刻建好 7 張表供逐一檢查！
+ * 可直接在 Apps Script 編輯器選取此函式按「執行」，立刻建好 8 張表供逐一檢查！
  */
 function setupAllSheets() {
   ensureSheetsInitialized();
   try {
-    SpreadsheetApp.getUi().alert("✅ 已完成 7 張遊戲資料表建立與預設圖文填入（Players, Config, Worlds, Monsters, Equipment, Cards, Questions）！");
+    SpreadsheetApp.getUi().alert("✅ 已完成 8 張遊戲資料表建立與預設圖文填入（Players, Config, Worlds, Monsters, Equipment, Cards, Skills, Questions）！");
   } catch (e) {}
 }
 
 function doGet() {
   return jsonResponse({
     ok: true,
-    service: "SiangChiu RPG 7-Sheet Data+Image Backend",
-    sheets: ["Players", "Config", "Worlds", "Monsters", "Equipment", "Cards", "Questions"]
+    service: "SiangChiu RPG 8-Sheet Data+Image Backend",
+    sheets: ["Players", "Config", "Worlds", "Monsters", "Equipment", "Cards", "Skills", "Questions"]
   });
 }
 
@@ -61,7 +62,7 @@ function doPost(e) {
         ok: true,
         mode: "google_sheets",
         seats: TOTAL_SEATS,
-        sheets: ["Players", "Config", "Worlds", "Monsters", "Equipment", "Cards", "Questions"],
+        sheets: ["Players", "Config", "Worlds", "Monsters", "Equipment", "Cards", "Skills", "Questions"],
         serverTime: new Date().toISOString()
       });
     }
@@ -76,7 +77,7 @@ function doPost(e) {
           name: p.name,
           level: p.level,
           wins: p.wins || 0,
-          clearedCount: (p.clearedStages || []).length,
+          clearedCount: (p.clearedStages || []).filter(function (id) { return String(id).indexOf("#") === -1; }).length,
           appearance: p.appearance,
           equipment: p.equipment
         };
@@ -220,18 +221,19 @@ function styleHeader(sheet, colCount) {
 }
 
 // ============================================================
-// 初始化 7 張資料表（若已存在則保留使用者的修改不覆蓋）
+// 初始化 8 張資料表（若已存在則保留使用者的修改不覆蓋）
 // ============================================================
 function ensureSheetsInitialized() {
   var ss = getSS();
 
-  // 1. Players
+  // 1. Players (15 欄)
   var pSheet = ss.getSheetByName("Players");
   if (!pSheet) {
     pSheet = ss.insertSheet("Players");
     var pHeaders = [
-      "seatId", "name", "pin", "level", "exp", "wins",
-      "appearanceJson", "equipmentJson", "ownedItemsJson", "clearedStagesJson", "updatedAt"
+      "seatId", "name", "pin", "level", "exp", "wins", "statPoints", "statsJson",
+      "appearanceJson", "equipmentJson", "ownedItemsJson", "learnedSkillsJson",
+      "disabledSkillsJson", "clearedStagesJson", "updatedAt"
     ];
     pSheet.getRange(1, 1, 1, pHeaders.length).setValues([pHeaders]);
     styleHeader(pSheet, pHeaders.length);
@@ -286,17 +288,19 @@ function ensureSheetsInitialized() {
     mSheet.getRange(2, 1, mRows.length, mHeaders.length).setValues(mRows);
     mSheet.setRowHeights(2, mRows.length, 72);
     mSheet.setColumnWidth(6, 210);
+    mSheet.setColumnWidth(12, 220);
     mSheet.setColumnWidth(13, 280);
     mSheet.setColumnWidth(14, 300);
     mSheet.setColumnWidth(15, 86);
   }
 
-  // 5. Equipment（含圖示網址 + 預覽 + 紙娃娃疊圖網址 + 預覽）
+  // 5. Equipment（30 件 7 部位，含能力加成、能力門檻與雙圖預覽）
   var eSheet = ss.getSheetByName("Equipment");
   if (!eSheet) {
     eSheet = ss.insertSheet("Equipment");
     var eHeaders = [
-      "id", "slot", "nameZy", "atk", "def", "hp", "bonusCard", "starter", "descZy",
+      "id", "slot", "reqLevel", "nameZy", "atk", "def", "hp", "mp", "str", "int",
+      "reqVit", "reqMp", "reqInt", "reqStr", "bonusCard", "starter", "descZy",
       "iconUrl", "iconPreview", "dollLayerUrl", "dollPreview"
     ];
     eSheet.getRange(1, 1, 1, eHeaders.length).setValues([eHeaders]);
@@ -304,15 +308,15 @@ function ensureSheetsInitialized() {
     var eRows = seedEquipmentRows();
     eSheet.getRange(2, 1, eRows.length, eHeaders.length).setValues(eRows);
     eSheet.setRowHeights(2, eRows.length, 68);
-    eSheet.setColumnWidth(3, 210);
-    eSheet.setColumnWidth(9, 250);
-    eSheet.setColumnWidth(10, 290);
-    eSheet.setColumnWidth(11, 80);
-    eSheet.setColumnWidth(12, 290);
-    eSheet.setColumnWidth(13, 80);
+    eSheet.setColumnWidth(4, 210);
+    eSheet.setColumnWidth(17, 250);
+    eSheet.setColumnWidth(18, 290);
+    eSheet.setColumnWidth(19, 80);
+    eSheet.setColumnWidth(20, 290);
+    eSheet.setColumnWidth(21, 80);
   }
 
-  // 6. Cards（含卡面圖網址 + =IMAGE() 預覽欄）
+  // 6. Cards（3 張基礎 0 MP 抽牌）
   var cardSheet = ss.getSheetByName("Cards");
   if (!cardSheet) {
     cardSheet = ss.insertSheet("Cards");
@@ -332,7 +336,27 @@ function ensureSheetsInitialized() {
     cardSheet.setColumnWidth(16, 80);
   }
 
-  // 7. Questions（好維護純欄位 + 選填題目附圖預覽）
+  // 7. Skills（7 個智慧技能樹絕招，含智慧門檻、MP 消耗與高破壞力公式）
+  var skSheet = ss.getSheetByName("Skills");
+  if (!skSheet) {
+    skSheet = ss.insertSheet("Skills");
+    var skHeaders = [
+      "id", "nameZy", "type", "art", "sfx", "color", "reqInt", "mpCost",
+      "basePower", "atkScale", "intScale", "baseShield", "defScale", "chipDamage",
+      "baseHeal", "hpScale", "unlockStageId", "descZy", "iconUrl", "iconPreview"
+    ];
+    skSheet.getRange(1, 1, 1, skHeaders.length).setValues([skHeaders]);
+    styleHeader(skSheet, skHeaders.length);
+    var skRows = seedSkillsRows();
+    skSheet.getRange(2, 1, skRows.length, skHeaders.length).setValues(skRows);
+    skSheet.setRowHeights(2, skRows.length, 68);
+    skSheet.setColumnWidth(2, 200);
+    skSheet.setColumnWidth(18, 280);
+    skSheet.setColumnWidth(19, 290);
+    skSheet.setColumnWidth(20, 80);
+  }
+
+  // 8. Questions（好維護純欄位 + 選填題目附圖預覽）
   var qSheet = ss.getSheetByName("Questions");
   if (!qSheet) {
     qSheet = ss.insertSheet("Questions");
@@ -358,7 +382,8 @@ function readFullCatalog() {
     worlds: readWorlds(),
     monsters: readMonsters(),
     equipment: readEquipment(),
-    cards: readCards()
+    cards: readCards(),
+    skills: readSkills()
   };
 }
 
@@ -408,11 +433,38 @@ function readMonsters() {
 function readEquipment() {
   var sheet = getSS().getSheetByName("Equipment");
   if (!sheet || sheet.getLastRow() < 2) return [];
-  var vals = sheet.getRange(2, 1, sheet.getLastRow() - 1, 12).getValues();
+  var cols = sheet.getLastColumn();
+  var vals = sheet.getRange(2, 1, sheet.getLastRow() - 1, Math.min(cols, 21)).getValues();
   return vals.filter(function (r) { return r[0] && r[1]; }).map(function (r) {
+    // 支援 21 欄新版（含 reqLevel/mp/str/int/reqVit/reqMp/reqInt/reqStr）
+    if (cols >= 20) {
+      return {
+        id: String(r[0]),
+        slot: String(r[1]),
+        reqLevel: Math.max(1, Number(r[2]) || 1),
+        nameZy: String(r[3] || r[0]),
+        atk: Number(r[4]) || 0,
+        def: Number(r[5]) || 0,
+        hp: Number(r[6]) || 0,
+        mp: Number(r[7]) || 0,
+        str: Number(r[8]) || 0,
+        int: Number(r[9]) || 0,
+        reqVit: Number(r[10]) || 0,
+        reqMp: Number(r[11]) || 0,
+        reqInt: Number(r[12]) || 0,
+        reqStr: Number(r[13]) || 0,
+        bonusCard: String(r[14] || "").trim(),
+        starter: String(r[15]).toLowerCase() === "true",
+        descZy: String(r[16] || ""),
+        iconUrl: String(r[17] || "").trim(),
+        dollLayerUrl: String(r[19] || "").trim()
+      };
+    }
+    // 相容舊版 13 欄
     return {
       id: String(r[0]),
       slot: String(r[1]),
+      reqLevel: 1,
       nameZy: String(r[2] || r[0]),
       atk: Number(r[3]) || 0,
       def: Number(r[4]) || 0,
@@ -451,6 +503,35 @@ function readCards() {
   });
 }
 
+function readSkills() {
+  var sheet = getSS().getSheetByName("Skills");
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  var vals = sheet.getRange(2, 1, sheet.getLastRow() - 1, 19).getValues();
+  return vals.filter(function (r) { return r[0]; }).map(function (r) {
+    return {
+      id: String(r[0]),
+      nameZy: String(r[1] || r[0]),
+      type: String(r[2] || "attack"),
+      art: String(r[3] || "star"),
+      sfx: String(r[4] || "fire"),
+      color: String(r[5] || "gold"),
+      reqInt: Number(r[6]) || 1,
+      mpCost: Number(r[7]) || 4,
+      basePower: Number(r[8]) || 0,
+      atkScale: Number(r[9]) || 1.2,
+      intScale: Number(r[10]) || 4,
+      baseShield: Number(r[11]) || 0,
+      defScale: Number(r[12]) || 1.4,
+      chipDamage: Number(r[13]) || 0,
+      baseHeal: Number(r[14]) || 0,
+      hpScale: Number(r[15]) || 0.3,
+      unlockStageId: String(r[16] || "").trim(),
+      descZy: String(r[17] || ""),
+      iconUrl: String(r[18] || "").trim()
+    };
+  });
+}
+
 // ============================================================
 // Players / Questions / Config 讀寫工具
 // ============================================================
@@ -464,15 +545,31 @@ function defaultPlayer(seatId, pin) {
     level: 1,
     exp: 0,
     wins: 0,
+    statPoints: 0,
+    stats: { vit: 1, mp: 1, int: 1, str: 1 },
     appearance: { hairStyle: styleList[seatId % 3], hairColor: hairList[seatId % 4] },
-    equipment: { weapon: "wood_sword", shield: "none", armor: "cloth_tunic", helmet: "none", cape: "none" },
-    ownedItems: ["wood_sword", "cloth_tunic"],
+    equipment: {
+      weapon: "wood_sword",
+      shield: "none",
+      armor: "cloth_tunic",
+      helmet: "none",
+      cape: "none",
+      gloves: "cloth_gloves",
+      boots: "leather_boots"
+    },
+    ownedItems: ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"],
+    learnedSkills: [],
+    disabledSkills: [],
     clearedStages: [],
     updatedAt: ""
   };
 }
 
 function playerToRow(p) {
+  var eq = p.equipment || {
+    weapon: "wood_sword", shield: "none", armor: "cloth_tunic",
+    helmet: "none", cape: "none", gloves: "cloth_gloves", boots: "leather_boots"
+  };
   return [
     Number(p.seatId),
     String(p.name || (p.seatId + " 號勇者")),
@@ -480,9 +577,13 @@ function playerToRow(p) {
     Number(p.level) || 1,
     Number(p.exp) || 0,
     Number(p.wins) || 0,
+    Number(p.statPoints) || 0,
+    JSON.stringify(p.stats || { vit: 1, mp: 1, int: 1, str: 1 }),
     JSON.stringify(p.appearance || { hairStyle: "short", hairColor: "brown" }),
-    JSON.stringify(p.equipment || { weapon: "wood_sword", shield: "none", armor: "cloth_tunic", helmet: "none", cape: "none" }),
-    JSON.stringify(p.ownedItems || ["wood_sword", "cloth_tunic"]),
+    JSON.stringify(eq),
+    JSON.stringify(p.ownedItems || ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"]),
+    JSON.stringify(p.learnedSkills || []),
+    JSON.stringify(p.disabledSkills || []),
     JSON.stringify(p.clearedStages || []),
     String(p.updatedAt || "")
   ];
@@ -490,6 +591,30 @@ function playerToRow(p) {
 
 function rowToPlayer(row) {
   var seatId = Number(row[0]);
+  // 支援 15 欄新版（含 statPoints / statsJson / learnedSkillsJson / disabledSkillsJson）
+  if (row.length >= 15) {
+    return {
+      seatId: seatId,
+      name: String(row[1] || (seatId + " 號勇者")),
+      pin: String(row[2] === "" ? DEFAULT_PLAYER_PIN : row[2]).padStart(4, "0"),
+      level: Number(row[3]) || 1,
+      exp: Number(row[4]) || 0,
+      wins: Number(row[5]) || 0,
+      statPoints: Number(row[6]) || 0,
+      stats: safeJson(row[7], { vit: 1, mp: 1, int: 1, str: 1 }),
+      appearance: safeJson(row[8], { hairStyle: "short", hairColor: "brown" }),
+      equipment: safeJson(row[9], {
+        weapon: "wood_sword", shield: "none", armor: "cloth_tunic",
+        helmet: "none", cape: "none", gloves: "cloth_gloves", boots: "leather_boots"
+      }),
+      ownedItems: safeJson(row[10], ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"]),
+      learnedSkills: safeJson(row[11], []),
+      disabledSkills: safeJson(row[12], []),
+      clearedStages: safeJson(row[13], []),
+      updatedAt: String(row[14] || "")
+    };
+  }
+  // 相容舊版 11 欄
   return {
     seatId: seatId,
     name: String(row[1] || (seatId + " 號勇者")),
@@ -497,9 +622,16 @@ function rowToPlayer(row) {
     level: Number(row[3]) || 1,
     exp: Number(row[4]) || 0,
     wins: Number(row[5]) || 0,
+    statPoints: 0,
+    stats: { vit: 1, mp: 1, int: 1, str: 1 },
     appearance: safeJson(row[6], { hairStyle: "short", hairColor: "brown" }),
-    equipment: safeJson(row[7], { weapon: "wood_sword", shield: "none", armor: "cloth_tunic", helmet: "none", cape: "none" }),
-    ownedItems: safeJson(row[8], ["wood_sword", "cloth_tunic"]),
+    equipment: safeJson(row[7], {
+      weapon: "wood_sword", shield: "none", armor: "cloth_tunic",
+      helmet: "none", cape: "none", gloves: "cloth_gloves", boots: "leather_boots"
+    }),
+    ownedItems: safeJson(row[8], ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"]),
+    learnedSkills: [],
+    disabledSkills: [],
     clearedStages: safeJson(row[9], []),
     updatedAt: String(row[10] || "")
   };
@@ -509,20 +641,21 @@ function readAllPlayers() {
   var sheet = getSS().getSheetByName("Players");
   var lastRow = sheet.getLastRow();
   if (lastRow < 2) return [];
-  return sheet.getRange(2, 1, lastRow - 1, 11).getValues().map(rowToPlayer);
+  var cols = Math.min(sheet.getLastColumn(), 15);
+  return sheet.getRange(2, 1, lastRow - 1, cols).getValues().map(rowToPlayer);
 }
 
 function writeAllPlayers(players) {
   var sheet = getSS().getSheetByName("Players");
   var rows = players.map(playerToRow);
-  sheet.getRange(2, 1, rows.length, 11).setValues(rows);
+  sheet.getRange(2, 1, rows.length, 15).setValues(rows);
   sheet.getRange(2, 3, rows.length, 1).setNumberFormat("@");
 }
 
 function writeSinglePlayer(seatId, player) {
   var sheet = getSS().getSheetByName("Players");
   var rowNum = Number(seatId) + 1;
-  sheet.getRange(rowNum, 1, 1, 11).setValues([playerToRow(player)]);
+  sheet.getRange(rowNum, 1, 1, 15).setValues([playerToRow(player)]);
   sheet.getRange(rowNum, 3, 1, 1).setNumberFormat("@");
 }
 
@@ -541,7 +674,6 @@ function readAllQuestions() {
   return values
     .filter(function (r) { return r[0] && r[2]; })
     .map(function (r) {
-      // 相容舊版 optionsJson 或新版 opt1/opt2/opt3
       if (cols <= 6) {
         return {
           id: String(r[0]),
@@ -621,7 +753,7 @@ function safeJson(str, fallback) {
 }
 
 // ============================================================
-// 預設種子資料（與前端 Beta 完全同步，含 GitHub Pages 圖片網址與 =IMAGE() 公式）
+// 預設種子資料（與前端 game-data.js 完全同步，含 GitHub Pages 圖片網址與 =IMAGE() 公式）
 // ============================================================
 function seedWorldsRows() {
   return [
@@ -636,19 +768,19 @@ function seedWorldsRows() {
 function seedMonstersRows() {
   var list = [
     ["zh_1", "chinese", 1, false, false, "錯[ㄘㄨㄛˋ]字[ㄗˋ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]", "slime_zh", 20, 4, 18, "wood_shield", "", "軟[ㄖㄨㄢˇ]綿[ㄇㄧㄢˊ]綿[ㄇㄧㄢˊ]的[˙ㄉㄜ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]擋[ㄉㄤˇ]住[ㄓㄨˋ]了[˙ㄌㄜ]路[ㄌㄨˋ]！"],
-    ["zh_2", "chinese", 2, false, false, "注[ㄓㄨˋ]音[ㄧㄣ]小[ㄒㄧㄠˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]", "bat_zh", 30, 6, 26, "red_bandana", "", "愛[ㄞˋ]搗[ㄉㄠˇ]蛋[ㄉㄢˋ]的[˙ㄉㄜ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]飛[ㄈㄟ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]啦[˙ㄌㄚ]！"],
+    ["zh_2", "chinese", 2, false, false, "注[ㄓㄨˋ]音[ㄧㄣ]小[ㄒㄧㄠˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]", "bat_zh", 30, 6, 26, "red_bandana", "leather_gloves", "愛[ㄞˋ]搗[ㄉㄠˇ]蛋[ㄉㄢˋ]的[˙ㄉㄜ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]飛[ㄈㄟ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]啦[˙ㄌㄚ]！"],
     ["zh_3", "chinese", 3, true,  false, "文[ㄨㄣˊ]字[ㄗˋ]石[ㄕˊ]巨[ㄐㄩˋ]人[ㄖㄣˊ]", "golem_zh", 46, 8, 42, "iron_sword", "", "森[ㄙㄣ]林[ㄌㄧㄣˊ]頭[ㄊㄡˊ]目[ㄇㄨˋ]出[ㄔㄨ]現[ㄒㄧㄢˋ]了[˙ㄌㄜ]！答[ㄉㄚˊ]對[ㄉㄨㄟˋ]國[ㄍㄨㄛˊ]文[ㄨㄣˊ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]！"],
     ["en_1", "english", 1, false, false, "字[ㄗˋ]母[ㄇㄨˇ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]", "slime_en", 22, 5, 20, "leather_vest", "", "黃[ㄏㄨㄤˊ]澄[ㄔㄥˊ]澄[ㄔㄥˊ]的[˙ㄉㄜ]字[ㄗˋ]母[ㄇㄨˇ]怪[ㄍㄨㄞˋ]跳[ㄊㄧㄠˋ]出[ㄔㄨ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"],
-    ["en_2", "english", 2, false, false, "單[ㄉㄢ]字[ㄗˋ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]", "fox_en", 34, 7, 30, "straw_hat", "", "機[ㄐㄧ]靈[ㄌㄧㄥˊ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]要[ㄧㄠˋ]考[ㄎㄠˇ]你[ㄋㄧˇ]英[ㄧㄥ]文[ㄨㄣˊ]喔[ㄛ]！"],
+    ["en_2", "english", 2, false, false, "單[ㄉㄢ]字[ㄗˋ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]", "fox_en", 34, 7, 30, "straw_hat", "swift_boots", "機[ㄐㄧ]靈[ㄌㄧㄥˊ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]要[ㄧㄠˋ]考[ㄎㄠˇ]你[ㄋㄧˇ]英[ㄧㄥ]文[ㄨㄣˊ]喔[ㄛ]！"],
     ["en_3", "english", 3, true,  false, "ABC 貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]王[ㄨㄤˊ]", "owl_en", 50, 9, 48, "red_cape", "", "草[ㄘㄠˇ]原[ㄩㄢˊ]頭[ㄊㄡˊ]目[ㄇㄨˋ]展[ㄓㄢˇ]開[ㄎㄞ]翅[ㄔˋ]膀[ㄅㄤˇ]！準[ㄓㄨㄣˇ]備[ㄅㄟˋ]迎[ㄧㄥˊ]戰[ㄓㄢˋ]！"],
     ["ma_1", "math",    1, false, false, "加[ㄐㄧㄚ]法[ㄈㄚˇ]小[ㄒㄧㄠˇ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]", "dragon_math", 26, 6, 24, "iron_shield", "", "噴[ㄆㄣ]著[˙ㄓㄜ]小[ㄒㄧㄠˇ]火[ㄏㄨㄛˇ]花[ㄏㄨㄚ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"],
-    ["ma_2", "math",    2, false, false, "減[ㄐㄧㄢˇ]法[ㄈㄚˇ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]", "rock_math", 38, 8, 34, "iron_helm", "", "硬[ㄧㄥˋ]邦[ㄅㄤ]邦[ㄅㄤ]的[˙ㄉㄜ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]滾[ㄍㄨㄣˇ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"],
+    ["ma_2", "math",    2, false, false, "減[ㄐㄧㄢˇ]法[ㄈㄚˇ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]", "rock_math", 38, 8, 34, "iron_helm", "knight_gauntlets", "硬[ㄧㄥˋ]邦[ㄅㄤ]邦[ㄅㄤ]的[˙ㄉㄜ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]滾[ㄍㄨㄣˇ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"],
     ["ma_3", "math",    3, true,  false, "數[ㄕㄨˋ]字[ㄗˋ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]王[ㄨㄤˊ]", "lava_math", 58, 10, 55, "flame_sword", "", "火[ㄏㄨㄛˇ]山[ㄕㄢ]頭[ㄊㄡˊ]目[ㄇㄨˋ]降[ㄐㄧㄤˋ]臨[ㄌㄧㄣˊ]！打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]拿[ㄋㄚˊ]烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]！"],
     ["sc_1", "science", 1, false, false, "泡[ㄆㄠˋ]泡[ㄆㄠˋ]小[ㄒㄧㄠˇ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]", "crab_sci", 28, 6, 26, "silver_armor", "", "吐[ㄊㄨˇ]著[˙ㄓㄜ]泡[ㄆㄠˋ]泡[ㄆㄠˋ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]橫[ㄏㄥˊ]著[˙ㄓㄜ]走[ㄗㄡˇ]來[ㄌㄞˊ]啦[˙ㄌㄚ]！"],
-    ["sc_2", "science", 2, false, false, "雷[ㄌㄟˊ]雲[ㄩㄣˊ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]", "jelly_sci", 40, 8, 36, "wizard_hat", "", "閃[ㄕㄢˇ]著[˙ㄓㄜ]藍[ㄌㄢˊ]光[ㄍㄨㄤ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]飄[ㄆㄧㄠ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"],
+    ["sc_2", "science", 2, false, false, "雷[ㄌㄟˊ]雲[ㄩㄣˊ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]", "jelly_sci", 40, 8, 36, "wizard_hat", "star_boots", "閃[ㄕㄢˇ]著[˙ㄓㄜ]藍[ㄌㄢˊ]光[ㄍㄨㄤ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]飄[ㄆㄧㄠ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"],
     ["sc_3", "science", 3, true,  false, "四[ㄙˋ]季[ㄐㄧˋ]大[ㄉㄚˋ]樹[ㄕㄨˋ]精[ㄐㄧㄥ]", "tree_sci", 62, 11, 60, "thunder_wand", "", "海[ㄏㄞˇ]岸[ㄢˋ]守[ㄕㄡˇ]護[ㄏㄨˋ]神[ㄕㄣˊ]樹[ㄕㄨˋ]考[ㄎㄠˇ]驗[ㄧㄢˋ]你[ㄋㄧˇ]的[˙ㄉㄜ]自[ㄗˋ]然[ㄖㄢˊ]知[ㄓ]識[ㄕˋ]！"],
-    ["boss_1", "castle", 1, true, false, "暗[ㄢˋ]黑[ㄏㄟ]騎[ㄑㄧˊ]士[ㄕˋ]", "knight_boss", 75, 12, 75, "holy_shield", "star_robe,star_cape", "魔[ㄇㄛˊ]王[ㄨㄤˊ]城[ㄔㄥˊ]的[˙ㄉㄜ]守[ㄕㄡˇ]門[ㄇㄣˊ]騎[ㄑㄧˊ]士[ㄕˋ]擋[ㄉㄤˇ]住[ㄓㄨˋ]去[ㄑㄩˋ]路[ㄌㄨˋ]！"],
-    ["boss_final", "castle", 2, true, true, "暗[ㄢˋ]黑[ㄏㄟ]題[ㄊㄧˊ]庫[ㄎㄨˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]", "demon_king", 100, 14, 120, "gold_crown", "star_blade,dragon_armor,rainbow_shield,gold_wings", "最[ㄗㄨㄟˋ]終[ㄓㄨㄥ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！小[ㄒㄧㄠˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]，用[ㄩㄥˋ]智[ㄓˋ]慧[ㄏㄨㄟˋ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]吧[˙ㄅㄚ]！"]
+    ["boss_1", "castle", 1, true, false, "暗[ㄢˋ]黑[ㄏㄟ]騎[ㄑㄧˊ]士[ㄕˋ]", "knight_boss", 80, 12, 80, "holy_shield", "star_robe,star_cape,dragon_gauntlets", "魔[ㄇㄛˊ]王[ㄨㄤˊ]城[ㄔㄥˊ]的[˙ㄉㄜ]守[ㄕㄡˇ]門[ㄇㄣˊ]騎[ㄑㄧˊ]士[ㄕˋ]擋[ㄉㄤˇ]住[ㄓㄨˋ]去[ㄑㄩˋ]路[ㄌㄨˋ]！"],
+    ["boss_final", "castle", 2, true, true, "暗[ㄢˋ]黑[ㄏㄟ]題[ㄊㄧˊ]庫[ㄎㄨˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]", "demon_king", 120, 15, 140, "gold_crown", "star_blade,dragon_armor,rainbow_shield,gold_wings,dragon_boots", "最[ㄗㄨㄟˋ]終[ㄓㄨㄥ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！小[ㄒㄧㄠˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]，用[ㄩㄥˋ]智[ㄓˋ]慧[ㄏㄨㄟˋ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]吧[˙ㄅㄚ]！"]
   ];
   return list.map(function (row, idx) {
     var rNum = idx + 2;
@@ -658,29 +790,44 @@ function seedMonstersRows() {
 }
 
 function seedEquipmentRows() {
+  // id, slot, reqLevel, nameZy, atk, def, hp, mp, str, int, reqVit, reqMp, reqInt, reqStr, bonusCard, starter, descZy
   var list = [
-    ["wood_sword",     "weapon", "木[ㄇㄨˋ]頭[˙ㄊㄡ]小[ㄒㄧㄠˇ]劍[ㄐㄧㄢˋ]", 2, 0, 0, "", true,  "新[ㄒㄧㄣ]手[ㄕㄡˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]的[˙ㄉㄜ]第[ㄉㄧˋ]一[ㄧ]把[ㄅㄚˇ]劍[ㄐㄧㄢˋ]"],
-    ["iron_sword",     "weapon", "亮[ㄌㄧㄤˋ]晶[ㄐㄧㄥ]晶[ㄐㄧㄥ]鐵[ㄊㄧㄝˇ]劍[ㄐㄧㄢˋ]", 5, 0, 0, "", false, "攻[ㄍㄨㄥ]擊[ㄐㄧˊ]力[ㄌㄧˋ]變[ㄅㄧㄢˋ]強[ㄑㄧㄤˊ]了[˙ㄌㄜ]！"],
-    ["flame_sword",    "weapon", "烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]", 8, 0, 5, "fireball", false, "帶[ㄉㄞˋ]著[˙ㄓㄜ]火[ㄏㄨㄛˇ]焰[ㄧㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]的[˙ㄉㄜ]神[ㄕㄣˊ]劍[ㄐㄧㄢˋ]"],
-    ["thunder_wand",   "weapon", "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]魔[ㄇㄛˊ]法[ㄈㄚˇ]杖[ㄓㄤˋ]", 10, 1, 5, "thunder", false, "召[ㄓㄠˋ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"],
-    ["star_blade",     "weapon", "星[ㄒㄧㄥ]辰[ㄔㄣˊ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]", 14, 2, 10, "star_burst", false, "打[ㄉㄚˇ]敗[ㄅㄞˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]！"],
-    ["wood_shield",    "shield", "小[ㄒㄧㄠˇ]木[ㄇㄨˋ]盾[ㄉㄨㄣˋ]", 0, 2, 4, "", false, "擋[ㄉㄤˇ]住[ㄓㄨˋ]小[ㄒㄧㄠˇ]怪[ㄍㄨㄞˋ]物[ㄨˋ]的[˙ㄉㄜ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]"],
-    ["iron_shield",    "shield", "騎[ㄑㄧˊ]士[ㄕˋ]鐵[ㄊㄧㄝˇ]盾[ㄉㄨㄣˋ]", 0, 4, 8, "", false, "非[ㄈㄟ]常[ㄔㄤˊ]堅[ㄐㄧㄢ]固[ㄍㄨˋ]的[˙ㄉㄜ]銀[ㄧㄣˊ]色[ㄙㄜˋ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]"],
-    ["holy_shield",    "shield", "聖[ㄕㄥˋ]光[ㄍㄨㄤ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]盾[ㄉㄨㄣˋ]", 1, 6, 12, "", false, "閃[ㄕㄢˇ]耀[ㄧㄠˋ]金[ㄐㄧㄣ]光[ㄍㄨㄤ]保[ㄅㄠˇ]護[ㄏㄨˋ]勇[ㄩㄥˇ]者[ㄓㄜˇ]"],
-    ["rainbow_shield", "shield", "彩[ㄘㄞˇ]虹[ㄏㄨㄥˊ]星[ㄒㄧㄥ]盾[ㄉㄨㄣˋ]", 2, 8, 16, "", false, "七[ㄑㄧ]彩[ㄘㄞˇ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]守[ㄕㄡˇ]護[ㄏㄨˋ]全[ㄑㄩㄢˊ]身[ㄕㄣ]！"],
-    ["cloth_tunic",    "armor",  "勇[ㄩㄥˇ]者[ㄓㄜˇ]布[ㄅㄨˋ]衣[ㄧ]", 0, 1, 5, "", true,  "舒[ㄕㄨ]服[ㄈㄨˊ]又[ㄧㄡˋ]好[ㄏㄠˇ]跑[ㄆㄠˇ]跳[ㄊㄧㄠˋ]的[˙ㄉㄜ]衣[ㄧ]服[ㄈㄨˊ]"],
-    ["leather_vest",   "armor",  "森[ㄙㄣ]林[ㄌㄧㄣˊ]皮[ㄆㄧˊ]甲[ㄐㄧㄚˇ]", 1, 2, 10, "", false, "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]家[ㄐㄧㄚ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]穿[ㄔㄨㄢ]的[˙ㄉㄜ]皮[ㄆㄧˊ]背[ㄅㄟˋ]心[ㄒㄧㄣ]"],
-    ["silver_armor",   "armor",  "白[ㄅㄞˊ]銀[ㄧㄣˊ]鎧[ㄎㄞˇ]甲[ㄐㄧㄚˇ]", 1, 4, 16, "", false, "亮[ㄌㄧㄤˋ]閃[ㄕㄢˇ]閃[ㄕㄢˇ]的[˙ㄉㄜ]騎[ㄑㄧˊ]士[ㄕˋ]盔[ㄎㄨㄟ]甲[ㄐㄧㄚˇ]"],
-    ["star_robe",      "armor",  "星[ㄒㄧㄥ]辰[ㄔㄣˊ]魔[ㄇㄛˊ]法[ㄈㄚˇ]袍[ㄆㄠˊ]", 3, 4, 18, "", false, "繡[ㄒㄧㄡˋ]滿[ㄇㄢˇ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]的[˙ㄉㄜ]神[ㄕㄣˊ]奇[ㄑㄧˊ]長[ㄔㄤˊ]袍[ㄆㄠˊ]"],
-    ["dragon_armor",   "armor",  "紅[ㄏㄨㄥˊ]龍[ㄌㄨㄥˊ]神[ㄕㄣˊ]甲[ㄐㄧㄚˇ]", 4, 7, 25, "", false, "最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]的[˙ㄉㄜ]龍[ㄌㄨㄥˊ]鱗[ㄌㄧㄣˊ]甲[ㄐㄧㄚˇ]"],
-    ["red_bandana",    "helmet", "熱[ㄖㄜˋ]血[ㄒㄧㄝˇ]紅[ㄏㄨㄥˊ]頭[ㄊㄡˊ]巾[ㄐㄧㄣ]", 2, 1, 4, "", false, "戴[ㄉㄞˋ]上[ㄕㄤˋ]就[ㄐㄧㄡˋ]充[ㄔㄨㄥ]滿[ㄇㄢˇ]勇[ㄩㄥˇ]氣[ㄑㄧˋ]！"],
-    ["straw_hat",      "helmet", "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]草[ㄘㄠˇ]帽[ㄇㄠˋ]", 1, 2, 8, "", false, "在[ㄗㄞˋ]草[ㄘㄠˇ]原[ㄩㄢˊ]探[ㄊㄢˋ]險[ㄒㄧㄢˇ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]帽[ㄇㄠˋ]子[˙ㄗ]"],
-    ["iron_helm",      "helmet", "騎[ㄑㄧˊ]士[ㄕˋ]頭[ㄊㄡˊ]盔[ㄎㄨㄟ]", 2, 4, 10, "", false, "保[ㄅㄠˇ]護[ㄏㄨˋ]腦[ㄋㄠˇ]袋[ㄉㄞˋ]不[ㄅㄨˋ]受[ㄕㄡˋ]傷[ㄕㄤ]"],
-    ["wizard_hat",     "helmet", "星[ㄒㄧㄥ]空[ㄎㄨㄥ]魔[ㄇㄛˊ]法[ㄈㄚˇ]帽[ㄇㄠˋ]", 4, 3, 12, "", false, "戴[ㄉㄞˋ]上[ㄕㄤˋ]會[ㄏㄨㄟˋ]變[ㄅㄧㄢˋ]聰[ㄘㄨㄥ]明[ㄇㄧㄥˊ]喔[ㄛ]！"],
-    ["gold_crown",     "helmet", "勇[ㄩㄥˇ]者[ㄓㄜˇ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]", 6, 5, 20, "", false, "打[ㄉㄚˇ]敗[ㄅㄞˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]榮[ㄖㄨㄥˊ]耀[ㄧㄠˋ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]！"],
-    ["red_cape",       "cape",   "勇[ㄩㄥˇ]者[ㄓㄜˇ]紅[ㄏㄨㄥˊ]披[ㄆㄧ]風[ㄈㄥ]", 2, 2, 6, "", false, "風[ㄈㄥ]吹[ㄔㄨㄟ]起[ㄑㄧˇ]來[ㄌㄞˊ]超[ㄔㄠ]級[ㄐㄧˊ]帥[ㄕㄨㄞˋ]！"],
-    ["star_cape",      "cape",   "星[ㄒㄧㄥ]光[ㄍㄨㄤ]披[ㄆㄧ]風[ㄈㄥ]", 3, 3, 12, "", false, "夜[ㄧㄝˋ]晚[ㄨㄢˇ]會[ㄏㄨㄟˋ]發[ㄈㄚ]亮[ㄌㄧㄤˋ]的[˙ㄉㄜ]披[ㄆㄧ]風[ㄈㄥ]"],
-    ["gold_wings",     "cape",   "天[ㄊㄧㄢ]使[ㄕˇ]金[ㄐㄧㄣ]翅[ㄔˋ]膀[ㄅㄤˇ]", 5, 5, 20, "", false, "帶[ㄉㄞˋ]著[˙ㄓㄜ]勇[ㄩㄥˇ]者[ㄓㄜˇ]飛[ㄈㄟ]向[ㄒㄧㄤˋ]勝[ㄕㄥˋ]利[ㄌㄧˋ]！"]
+    ["wood_sword",       "weapon", 1, "木[ㄇㄨˋ]頭[˙ㄊㄡ]小[ㄒㄧㄠˇ]劍[ㄐㄧㄢˋ]",           2, 0,  0,  0, 0, 0, 0, 0, 0, 0, "",           true,  "新[ㄒㄧㄣ]手[ㄕㄡˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]的[˙ㄉㄜ]第[ㄉㄧˋ]一[ㄧ]把[ㄅㄚˇ]劍[ㄐㄧㄢˋ]"],
+    ["iron_sword",       "weapon", 2, "亮[ㄌㄧㄤˋ]晶[ㄐㄧㄥ]晶[ㄐㄧㄥ]鐵[ㄊㄧㄝˇ]劍[ㄐㄧㄢˋ]", 5, 0,  0,  0, 1, 0, 0, 0, 0, 2, "",           false, "攻[ㄍㄨㄥ]擊[ㄐㄧˊ]力[ㄌㄧˋ]變[ㄅㄧㄢˋ]強[ㄑㄧㄤˊ]了[˙ㄌㄜ]！"],
+    ["flame_sword",      "weapon", 4, "烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]",           9, 0,  5,  2, 2, 0, 0, 0, 0, 3, "fireball",   false, "帶[ㄉㄞˋ]著[˙ㄓㄜ]火[ㄏㄨㄛˇ]焰[ㄧㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]的[˙ㄉㄜ]神[ㄕㄣˊ]劍[ㄐㄧㄢˋ]"],
+    ["thunder_wand",     "weapon", 6, "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]魔[ㄇㄛˊ]法[ㄈㄚˇ]杖[ㄓㄤˋ]",    10, 1,  5,  6, 0, 2, 0, 2, 3, 0, "thunder",    false, "召[ㄓㄠˋ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"],
+    ["star_blade",       "weapon", 8, "星[ㄒㄧㄥ]辰[ㄔㄣˊ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]",          15, 2, 10,  6, 3, 2, 0, 0, 3, 5, "star_burst", false, "打[ㄉㄚˇ]敗[ㄅㄞˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]！"],
+
+    ["wood_shield",      "shield", 1, "小[ㄒㄧㄠˇ]木[ㄇㄨˋ]盾[ㄉㄨㄣˋ]",                    0, 2,  4,  0, 0, 0, 0, 0, 0, 0, "",           false, "擋[ㄉㄤˇ]住[ㄓㄨˋ]小[ㄒㄧㄠˇ]怪[ㄍㄨㄞˋ]物[ㄨˋ]的[˙ㄉㄜ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]"],
+    ["iron_shield",      "shield", 3, "騎[ㄑㄧˊ]士[ㄕˋ]鐵[ㄊㄧㄝˇ]盾[ㄉㄨㄣˋ]",            0, 4,  8,  0, 0, 0, 2, 0, 0, 2, "",           false, "非[ㄈㄟ]常[ㄔㄤˊ]堅[ㄐㄧㄢ]固[ㄍㄨˋ]的[˙ㄉㄜ]銀[ㄧㄣˊ]色[ㄙㄜˋ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]"],
+    ["holy_shield",      "shield", 6, "聖[ㄕㄥˋ]光[ㄍㄨㄤ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]盾[ㄉㄨㄣˋ]", 1, 6, 14,  4, 0, 1, 3, 0, 2, 0, "",           false, "閃[ㄕㄢˇ]耀[ㄧㄠˋ]金[ㄐㄧㄣ]光[ㄍㄨㄤ]保[ㄅㄠˇ]護[ㄏㄨˋ]勇[ㄩㄥˇ]者[ㄓㄜˇ]"],
+    ["rainbow_shield",   "shield", 8, "彩[ㄘㄞˇ]虹[ㄏㄨㄥˊ]星[ㄒㄧㄥ]盾[ㄉㄨㄣˋ]",          2, 8, 18,  6, 1, 2, 4, 2, 0, 0, "",           false, "七[ㄑㄧ]彩[ㄘㄞˇ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]守[ㄕㄡˇ]護[ㄏㄨˋ]全[ㄑㄩㄢˊ]身[ㄕㄣ]！"],
+
+    ["cloth_tunic",      "armor",  1, "勇[ㄩㄥˇ]者[ㄓㄜˇ]布[ㄅㄨˋ]衣[ㄧ]",                  0, 1,  5,  0, 0, 0, 0, 0, 0, 0, "",           true,  "舒[ㄕㄨ]服[ㄈㄨˊ]又[ㄧㄡˋ]好[ㄏㄠˇ]跑[ㄆㄠˇ]跳[ㄊㄧㄠˋ]的[˙ㄉㄜ]衣[ㄧ]服[ㄈㄨˊ]"],
+    ["leather_vest",     "armor",  2, "森[ㄙㄣ]林[ㄌㄧㄣˊ]皮[ㄆㄧˊ]甲[ㄐㄧㄚˇ]",            1, 2, 10,  0, 0, 0, 0, 0, 0, 0, "",           false, "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]家[ㄐㄧㄚ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]穿[ㄔㄨㄢ]的[˙ㄉㄜ]皮[ㄆㄧˊ]背[ㄅㄟˋ]心[ㄒㄧㄣ]"],
+    ["silver_armor",     "armor",  4, "白[ㄅㄞˊ]銀[ㄧㄣˊ]鎧[ㄎㄞˇ]甲[ㄐㄧㄚˇ]",            1, 4, 16,  0, 1, 0, 2, 0, 0, 2, "",           false, "亮[ㄌㄧㄤˋ]閃[ㄕㄢˇ]閃[ㄕㄢˇ]的[˙ㄉㄜ]騎[ㄑㄧˊ]士[ㄕˋ]盔[ㄎㄨㄟ]甲[ㄐㄧㄚˇ]"],
+    ["star_robe",        "armor",  6, "星[ㄒㄧㄥ]辰[ㄔㄣˊ]魔[ㄇㄛˊ]法[ㄈㄚˇ]袍[ㄆㄠˊ]",      2, 4, 18, 10, 0, 3, 0, 3, 3, 0, "",           false, "繡[ㄒㄧㄡˋ]滿[ㄇㄢˇ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]的[˙ㄉㄜ]神[ㄕㄣˊ]奇[ㄑㄧˊ]長[ㄔㄤˊ]袍[ㄆㄠˊ]"],
+    ["dragon_armor",     "armor",  8, "紅[ㄏㄨㄥˊ]龍[ㄌㄨㄥˊ]神[ㄕㄣˊ]甲[ㄐㄧㄚˇ]",        4, 7, 28,  5, 2, 0, 4, 0, 0, 4, "",           false, "最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]的[˙ㄉㄜ]龍[ㄌㄨㄥˊ]鱗[ㄌㄧㄣˊ]甲[ㄐㄧㄚˇ]"],
+
+    ["red_bandana",      "helmet", 1, "熱[ㄖㄜˋ]血[ㄒㄧㄝˇ]紅[ㄏㄨㄥˊ]頭[ㄊㄡˊ]巾[ㄐㄧㄣ]",  2, 1,  4,  0, 1, 0, 0, 0, 0, 0, "",           false, "戴[ㄉㄞˋ]上[ㄕㄤˋ]就[ㄐㄧㄡˋ]充[ㄔㄨㄥ]滿[ㄇㄢˇ]勇[ㄩㄥˇ]氣[ㄑㄧˋ]！"],
+    ["straw_hat",        "helmet", 2, "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]草[ㄘㄠˇ]帽[ㄇㄠˋ]",              1, 2,  8,  2, 0, 0, 0, 0, 0, 0, "",           false, "在[ㄗㄞˋ]草[ㄘㄠˇ]原[ㄩㄢˊ]探[ㄊㄢˋ]險[ㄒㄧㄢˇ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]帽[ㄇㄠˋ]子[˙ㄗ]"],
+    ["iron_helm",        "helmet", 4, "騎[ㄑㄧˊ]士[ㄕˋ]頭[ㄊㄡˊ]盔[ㄎㄨㄟ]",                2, 4, 10,  0, 1, 0, 2, 0, 0, 2, "",           false, "保[ㄅㄠˇ]護[ㄏㄨˋ]腦[ㄋㄠˇ]袋[ㄉㄞˋ]不[ㄅㄨˋ]受[ㄕㄡˋ]傷[ㄕㄤ]"],
+    ["wizard_hat",       "helmet", 5, "星[ㄒㄧㄥ]空[ㄎㄨㄥ]魔[ㄇㄛˊ]法[ㄈㄚˇ]帽[ㄇㄠˋ]",      2, 3, 10,  8, 0, 3, 0, 2, 3, 0, "",           false, "戴[ㄉㄞˋ]上[ㄕㄤˋ]會[ㄏㄨㄟˋ]變[ㄅㄧㄢˋ]聰[ㄘㄨㄥ]明[ㄇㄧㄥˊ]喔[ㄛ]！"],
+    ["gold_crown",       "helmet", 8, "勇[ㄩㄥˇ]者[ㄓㄜˇ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]", 5, 5, 20, 10, 2, 3, 3, 0, 4, 0, "",   false, "打[ㄉㄚˇ]敗[ㄅㄞˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]榮[ㄖㄨㄥˊ]耀[ㄧㄠˋ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]！"],
+
+    ["red_cape",         "cape",   3, "勇[ㄩㄥˇ]者[ㄓㄜˇ]紅[ㄏㄨㄥˊ]披[ㄆㄧ]風[ㄈㄥ]",        2, 2,  6,  2, 1, 0, 0, 0, 0, 2, "",           false, "風[ㄈㄥ]吹[ㄔㄨㄟ]起[ㄑㄧˇ]來[ㄌㄞˊ]超[ㄔㄠ]級[ㄐㄧˊ]帥[ㄕㄨㄞˋ]！"],
+    ["star_cape",        "cape",   6, "星[ㄒㄧㄥ]光[ㄍㄨㄤ]披[ㄆㄧ]風[ㄈㄥ]",                2, 3, 12,  8, 0, 2, 0, 2, 3, 0, "",           false, "夜[ㄧㄝˋ]晚[ㄨㄢˇ]會[ㄏㄨㄟˋ]發[ㄈㄚ]亮[ㄌㄧㄤˋ]的[˙ㄉㄜ]披[ㄆㄧ]風[ㄈㄥ]"],
+    ["gold_wings",       "cape",   8, "天[ㄊㄧㄢ]使[ㄕˇ]金[ㄐㄧㄣ]翅[ㄔˋ]膀[ㄅㄤˇ]",          4, 5, 20, 10, 2, 2, 3, 3, 3, 0, "",           false, "帶[ㄉㄞˋ]著[˙ㄓㄜ]勇[ㄩㄥˇ]者[ㄓㄜˇ]飛[ㄈㄟ]向[ㄒㄧㄤˋ]勝[ㄕㄥˋ]利[ㄌㄧˋ]！"],
+
+    ["cloth_gloves",     "gloves", 1, "棉[ㄇㄧㄢˊ]布[ㄅㄨˋ]小[ㄒㄧㄠˇ]手[ㄕㄡˇ]套[ㄊㄠˋ]",    1, 1,  2,  0, 1, 0, 0, 0, 0, 0, "",           true,  "軟[ㄖㄨㄢˇ]綿[ㄇㄧㄢˊ]綿[ㄇㄧㄢˊ]的[˙ㄉㄜ]新[ㄒㄧㄣ]手[ㄕㄡˇ]手[ㄕㄡˇ]套[ㄊㄠˋ]"],
+    ["leather_gloves",   "gloves", 2, "獵[ㄌㄧㄝˋ]人[ㄖㄣˊ]皮[ㄆㄧˊ]手[ㄕㄡˇ]套[ㄊㄠˋ]",      2, 2,  5,  0, 2, 0, 0, 0, 0, 2, "",           false, "抓[ㄓㄨㄚ]劍[ㄐㄧㄢˋ]更[ㄍㄥˋ]穩[ㄨㄣˇ]，力[ㄌㄧˋ]量[ㄌㄧㄤˋ]提[ㄊㄧˊ]升[ㄕㄥ]！"],
+    ["knight_gauntlets", "gloves", 4, "騎[ㄑㄧˊ]士[ㄕˋ]鐵[ㄊㄧㄝˇ]護[ㄏㄨˋ]手[ㄕㄡˇ]",        4, 3,  8,  0, 3, 0, 2, 0, 0, 3, "",           false, "厚[ㄏㄡˋ]實[ㄕˊ]的[˙ㄉㄜ]銀[ㄧㄣˊ]色[ㄙㄜˋ]鐵[ㄊㄧㄝˇ]手[ㄕㄡˇ]套[ㄊㄠˋ]！"],
+    ["dragon_gauntlets", "gloves", 7, "炎[ㄧㄢˊ]龍[ㄌㄨㄥˊ]神[ㄕㄣˊ]手[ㄕㄡˇ]套[ㄊㄠˋ]",      6, 4, 12,  4, 4, 2, 0, 0, 2, 5, "",           false, "蘊[ㄩㄣˋ]含[ㄏㄢˊ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]怪[ㄍㄨㄞˋ]力[ㄌㄧˋ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]護[ㄏㄨˋ]手[ㄕㄡˇ]！"],
+
+    ["leather_boots",    "boots",  1, "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]小[ㄒㄧㄠˇ]皮[ㄆㄧˊ]靴[ㄒㄩㄝ]",    0, 1,  5,  2, 0, 0, 0, 0, 0, 0, "",           true,  "走[ㄗㄡˇ]山[ㄕㄢ]路[ㄌㄨˋ]也[ㄧㄝˇ]不[ㄅㄨˋ]累[ㄌㄟˋ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]靴[ㄒㄩㄝ]子[˙ㄗ]"],
+    ["swift_boots",      "boots",  2, "疾[ㄐㄧˊ]風[ㄈㄥ]快[ㄎㄨㄞˋ]跑[ㄆㄠˇ]鞋[ㄒㄧㄝˊ]",      1, 2, 10,  4, 1, 0, 2, 0, 0, 0, "",           false, "跑[ㄆㄠˇ]得[˙ㄉㄜ]像[ㄒㄧㄤˋ]風[ㄈㄥ]一[ㄧ]樣[ㄧㄤˋ]快[ㄎㄨㄞˋ]！"],
+    ["star_boots",       "boots",  5, "星[ㄒㄧㄥ]光[ㄍㄨㄤ]魔[ㄇㄛˊ]法[ㄈㄚˇ]靴[ㄒㄩㄝ]",      1, 3, 12,  8, 0, 2, 0, 2, 3, 0, "",           false, "走[ㄗㄡˇ]路[ㄌㄨˋ]會[ㄏㄨㄟˋ]灑[ㄙㄚˇ]出[ㄔㄨ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]魔[ㄇㄛˊ]力[ㄌㄧˋ]！"],
+    ["dragon_boots",     "boots",  7, "勇[ㄩㄥˇ]者[ㄓㄜˇ]龍[ㄌㄨㄥˊ]鱗[ㄌㄧㄣˊ]靴[ㄒㄩㄝ]",    3, 5, 18,  6, 2, 1, 4, 0, 0, 4, "",           false, "踏[ㄊㄚˋ]碎[ㄙㄨㄟˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]城[ㄔㄥˊ]地[ㄉㄧˋ]板[ㄅㄢˇ]的[˙ㄉㄜ]超[ㄔㄠ]強[ㄑㄧㄤˊ]神[ㄕㄣˊ]靴[ㄒㄩㄝ]！"]
   ];
   return list.map(function (row, idx) {
     var rNum = idx + 2;
@@ -688,29 +835,41 @@ function seedEquipmentRows() {
     var layerUrl = ASSET_BASE_URL + "/equipment/layers/" + row[0] + ".png";
     return row.concat([
       iconUrl,
-      '=IF(J' + rNum + '="","",IMAGE(J' + rNum + ',1))',
+      '=IF(R' + rNum + '="","",IMAGE(R' + rNum + ',1))',
       layerUrl,
-      '=IF(L' + rNum + '="","",IMAGE(L' + rNum + ',1))'
+      '=IF(T' + rNum + '="","",IMAGE(T' + rNum + ',1))'
     ]);
   });
 }
 
 function seedCardsRows() {
   var list = [
-    ["hero_slash",   "勇[ㄩㄥˇ]者[ㄓㄜˇ]斬[ㄓㄢˇ]",             "attack", "slash",   "slash",   "red",    7,  1.0,  0,  0,   0, 0,  0,    "用[ㄩㄥˋ]力[ㄌㄧˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"],
-    ["guard_shield", "守[ㄕㄡˇ]護[ㄏㄨˋ]盾[ㄉㄨㄣˋ]",           "shield", "shield",  "shield",  "blue",   0,  0,    8,  1.2, 3, 0,  0,    "舉[ㄐㄩˇ]起[ㄑㄧˇ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]擋[ㄉㄤˇ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]，順[ㄕㄨㄣˋ]便[ㄅㄧㄢˋ]撞[ㄓㄨㄤˋ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"],
-    ["heal_potion",  "回[ㄏㄨㄟˊ]血[ㄒㄧㄝˇ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]", "heal",   "heal",    "heal",    "green",  0,  0,    0,  0,   0, 12, 0.25, "喝[ㄏㄜ]下[ㄒㄧㄚˋ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]，補[ㄅㄨˇ]滿[ㄇㄢˇ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"],
-    ["wind_slash",   "疾[ㄐㄧˊ]風[ㄈㄥ]連[ㄌㄧㄢˊ]斬[ㄓㄢˇ]",   "attack", "slash",   "slash",   "red",    9,  1.1,  0,  0,   0, 0,  0,    "快[ㄎㄨㄞˋ]速[ㄙㄨˋ]連[ㄌㄧㄢˊ]續[ㄒㄩˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]！"],
-    ["iron_guard",   "鋼[ㄍㄤ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]壘[ㄌㄟˇ]",   "shield", "shield",  "shield",  "blue",   0,  0,    13, 1.4, 5, 0,  0,    "超[ㄔㄠ]強[ㄑㄧㄤˊ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]守[ㄕㄡˇ]護[ㄏㄨˋ]！"],
-    ["holy_heal",    "聖[ㄕㄥˋ]光[ㄍㄨㄤ]治[ㄓˋ]癒[ㄩˋ]",       "heal",   "heal",    "heal",    "green",  0,  0,    0,  0,   0, 18, 0.35, "大[ㄉㄚˋ]量[ㄌㄧㄤˋ]回[ㄏㄨㄟˊ]復[ㄈㄨˋ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"],
-    ["fireball",     "火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]術[ㄕㄨˋ]",         "attack", "fire",    "fire",    "orange", 11, 1.2,  0,  0,   0, 0,  0,    "發[ㄈㄚ]射[ㄕㄜˋ]燙[ㄊㄤˋ]燙[ㄊㄤˋ]的[˙ㄉㄜ]大[ㄉㄚˋ]火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]！"],
-    ["thunder",      "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",           "attack", "thunder", "thunder", "gold",   13, 1.3,  0,  0,   0, 0,  0,    "呼[ㄏㄨ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]轟[ㄏㄨㄥ]隆[ㄌㄨㄥˊ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！"],
-    ["star_burst",   "星[ㄒㄧㄥ]辰[ㄔㄣˊ]大[ㄉㄚˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]", "attack", "star", "thunder", "gold", 17, 1.45, 0, 0, 0, 0, 0, "超[ㄔㄠ]級[ㄐㄧˊ]強[ㄑㄧㄤˊ]力[ㄌㄧˋ]的[˙ㄉㄜ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]衝[ㄔㄨㄥ]擊[ㄐㄧˊ]！"]
+    ["hero_slash",   "勇[ㄩㄥˇ]者[ㄓㄜˇ]斬[ㄓㄢˇ]",             "attack", "slash",  "slash",  "red",   6, 1.0, 0, 0,   0, 0,  0,    "用[ㄩㄥˋ]力[ㄌㄧˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！（吃[ㄔ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]）"],
+    ["guard_shield", "守[ㄕㄡˇ]護[ㄏㄨˋ]盾[ㄉㄨㄣˋ]",           "shield", "shield", "shield", "blue",  0, 0,   8, 1.2, 3, 0,  0,    "舉[ㄐㄩˇ]起[ㄑㄧˇ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]擋[ㄉㄤˇ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]，順[ㄕㄨㄣˋ]便[ㄅㄧㄢˋ]撞[ㄓㄨㄤˋ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"],
+    ["heal_potion",  "回[ㄏㄨㄟˊ]血[ㄒㄧㄝˇ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]", "heal",   "heal",   "heal",   "green", 0, 0,   0, 0,   0, 12, 0.25, "喝[ㄏㄜ]下[ㄒㄧㄚˋ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]，補[ㄅㄨˇ]滿[ㄇㄢˇ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"]
   ];
   return list.map(function (row, idx) {
     var rNum = idx + 2;
     var artUrl = ASSET_BASE_URL + "/cards/" + row[3] + ".png";
     return row.concat([artUrl, '=IF(O' + rNum + '="","",IMAGE(O' + rNum + ',1))']);
+  });
+}
+
+function seedSkillsRows() {
+  // id, nameZy, type, art, sfx, color, reqInt, mpCost, basePower, atkScale, intScale, baseShield, defScale, chipDamage, baseHeal, hpScale, unlockStageId, descZy
+  var list = [
+    ["wind_slash", "疾[ㄐㄧˊ]風[ㄈㄥ]連[ㄌㄧㄢˊ]斬[ㄓㄢˇ]",       "attack", "slash",   "slash",   "red",    2,  3, 16, 1.25, 3.0,  0, 0,   0,  0, 0,    "zh_1",           "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 3 魔[ㄇㄛˊ]力[ㄌㄧˋ]快[ㄎㄨㄞˋ]速[ㄙㄨˋ]連[ㄌㄧㄢˊ]斬[ㄓㄢˇ]，破[ㄆㄛˋ]壞[ㄏㄨㄞˋ]力[ㄌㄧˋ]大[ㄉㄚˋ]增[ㄗㄥ]！"],
+    ["fireball",   "火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]術[ㄕㄨˋ]",             "attack", "fire",    "fire",    "orange", 2,  4, 20, 1.2,  4.0,  0, 0,   0,  0, 0,    "ma_1",           "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 4 魔[ㄇㄛˊ]力[ㄌㄧˋ]發[ㄈㄚ]射[ㄕㄜˋ]爆[ㄅㄠˋ]裂[ㄌㄧㄝˋ]大[ㄉㄚˋ]火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]！"],
+    ["iron_guard", "鋼[ㄍㄤ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]壘[ㄌㄟˇ]",       "shield", "shield",  "shield",  "blue",   3,  4,  0, 0,    2.5, 18, 1.6, 10,  0, 0,    "zh_3",           "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 4 魔[ㄇㄛˊ]力[ㄌㄧˋ]築[ㄓㄨˊ]起[ㄑㄧˇ]超[ㄔㄠ]厚[ㄏㄡˋ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]並[ㄅㄧㄥˋ]重[ㄓㄨㄥˋ]擊[ㄐㄧˊ]！"],
+    ["holy_heal",  "聖[ㄕㄥˋ]光[ㄍㄨㄤ]治[ㄓˋ]癒[ㄩˋ]",           "heal",   "heal",    "heal",    "green",  3,  5,  0, 0,    4.0,  0, 0,   0, 28, 0.35, "en_3",           "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 5 魔[ㄇㄛˊ]力[ㄌㄧˋ]大[ㄉㄚˋ]量[ㄌㄧㄤˋ]回[ㄏㄨㄟˊ]復[ㄈㄨˋ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"],
+    ["ink_slash",  "神[ㄕㄣˊ]筆[ㄅㄧˇ]破[ㄆㄛˋ]魔[ㄇㄛˊ]斬[ㄓㄢˇ]", "attack", "brush",   "slash",   "gold",   3,  5, 26, 1.3,  4.5,  0, 0,   0,  0, 0,    "town_writing_1", "新竹市書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]高[ㄍㄠ]威[ㄨㄟ]力[ㄌㄧˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"],
+    ["thunder",    "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",               "attack", "thunder", "thunder", "gold",   5,  7, 34, 1.4,  5.5,  0, 0,   0,  0, 0,    "sc_2",           "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 7 魔[ㄇㄛˊ]力[ㄌㄧˋ]召[ㄓㄠˋ]喚[ㄏㄨㄢˋ]雷[ㄌㄟˊ]霆[ㄊㄧㄥˊ]轟[ㄏㄨㄥ]炸[ㄓㄚˋ]！"],
+    ["star_burst", "星[ㄒㄧㄥ]辰[ㄔㄣˊ]大[ㄉㄚˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]", "attack", "star",  "thunder", "gold",   7, 10, 50, 1.6,  7.5,  0, 0,   0,  0, 0,    "boss_1",         "究[ㄐㄧㄡˋ]極[ㄐㄧˊ]智[ㄓˋ]慧[ㄏㄨㄟˋ]奧[ㄠˋ]義[ㄧˋ]！消[ㄒㄧㄠ]耗[ㄏㄠˋ] 10 魔[ㄇㄛˊ]力[ㄌㄧˋ]一[ㄧ]擊[ㄐㄧˊ]打[ㄉㄚˇ]飛[ㄈㄟ]魔[ㄇㄛˊ]王[ㄨㄤˊ]！"]
+  ];
+  return list.map(function (row, idx) {
+    var rNum = idx + 2;
+    var iconUrl = ASSET_BASE_URL + "/cards/" + row[3] + ".png";
+    return row.concat([iconUrl, '=IF(S' + rNum + '="","",IMAGE(S' + rNum + ',1))']);
   });
 }
 

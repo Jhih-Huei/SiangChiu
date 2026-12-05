@@ -186,6 +186,8 @@ canvas.pixel-canvas {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
   gap: 8px;
   font-family: var(--font-main);
   font-weight: 800;
@@ -1325,6 +1327,14 @@ canvas.pixel-canvas {
   display: flex;
 }
 
+#modal-gm {
+  z-index: 240;
+}
+
+#modal-pin {
+  z-index: 260;
+}
+
 .modal-card {
   width: 100%;
   max-width: 520px;
@@ -2261,3 +2271,216 @@ canvas.pixel-canvas {
   }
 }
 
+/* ============================================================
+   v2 擴充樣式：MP 魔力條、能力配點樹、智慧技能樹、戰鬥技能列、裝備能力限制
+   ============================================================ */
+.pixel-bar-fill.mp {
+  background: linear-gradient(180deg, #4dabf7 0%, #1971c2 100%);
+}
+
+.point-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 2px solid var(--pixel-outline);
+  box-shadow: 0 2px 0 var(--pixel-outline);
+  animation: pulseBadge 1.3s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.points-banner {
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #1d3566 0%, #243b70 100%);
+}
+
+.points-banner-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--pixel-outline);
+  margin-bottom: 4px;
+}
+
+.points-banner-hint {
+  font-size: 0.92rem;
+  color: #d6e4ff;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.stat-alloc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.stat-alloc-card {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.stat-alloc-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.stat-alloc-val {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #184a94;
+  background: #e7f0ff;
+  border: 2px solid var(--pixel-outline);
+  border-radius: 8px;
+  padding: 2px 14px;
+}
+
+.stat-alloc-desc {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #4a3f32;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.skill-meta-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mp-pill {
+  background: #1971c2;
+  color: #fff;
+  border: 2px solid var(--pixel-outline);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.int-pill {
+  background: #6741d9;
+  color: #fff;
+  border: 2px solid var(--pixel-outline);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.skill-card.learnable {
+  background: #fff9db;
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 0 3px var(--gold), 0 5px 0 var(--pixel-outline);
+}
+
+.skill-card.learnable .skill-status-pill {
+  background: var(--gold);
+  color: var(--ink-dark);
+  border-color: var(--gold-dark);
+}
+
+.equip-req-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.battle-skills-section {
+  margin-top: 8px;
+}
+
+.battle-skill-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.battle-skill-btn {
+  background: linear-gradient(180deg, #273e75 0%, #16264d 100%);
+  color: #fffdf5;
+  border: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  box-shadow: 0 4px 0 var(--pixel-outline);
+  transition: transform 0.1s ease, filter 0.1s ease;
+  font-family: var(--font-main);
+}
+
+.battle-skill-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+
+.battle-skill-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.battle-skill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.55);
+}
+
+.battle-skill-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #101b36;
+  border: 2px solid var(--pixel-outline);
+  border-radius: 6px;
+}
+
+.battle-skill-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.battle-skill-name {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1.35;
+}
+
+.battle-skill-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #cfe3ff;
+}

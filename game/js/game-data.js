@@ -8,37 +8,37 @@
     {
       id: "none", slot: "weapon", reqLevel: 1,
       nameZy: "赤[ㄔˋ]手[ㄕㄡˇ]空[ㄎㄨㄥ]拳[ㄑㄩㄢˊ]",
-      atk: 0, def: 0, hp: 0, starter: true,
+      atk: 0, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
       descZy: "不[ㄅㄨˋ]拿[ㄋㄚˊ]武[ㄨˇ]器[ㄑㄧˋ]，徒[ㄊㄨˊ]手[ㄕㄡˇ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]"
     },
     {
       id: "wood_sword", slot: "weapon", reqLevel: 1,
       nameZy: "木[ㄇㄨˋ]頭[˙ㄊㄡ]小[ㄒㄧㄠˇ]劍[ㄐㄧㄢˋ]",
-      atk: 2, def: 0, hp: 0, starter: true,
+      atk: 2, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
       descZy: "新[ㄒㄧㄣ]手[ㄕㄡˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]的[˙ㄉㄜ]第[ㄉㄧˋ]一[ㄧ]把[ㄅㄚˇ]劍[ㄐㄧㄢˋ]"
     },
     {
-      id: "iron_sword", slot: "weapon", reqLevel: 3,
+      id: "iron_sword", slot: "weapon", reqLevel: 2,
       nameZy: "亮[ㄌㄧㄤˋ]晶[ㄐㄧㄥ]晶[ㄐㄧㄥ]鐵[ㄊㄧㄝˇ]劍[ㄐㄧㄢˋ]",
-      atk: 5, def: 0, hp: 0,
+      atk: 5, def: 0, hp: 0, mp: 0, str: 1, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 2,
       descZy: "攻[ㄍㄨㄥ]擊[ㄐㄧˊ]力[ㄌㄧˋ]變[ㄅㄧㄢˋ]強[ㄑㄧㄤˊ]了[˙ㄌㄜ]！"
     },
     {
-      id: "flame_sword", slot: "weapon", reqLevel: 5,
+      id: "flame_sword", slot: "weapon", reqLevel: 4,
       nameZy: "烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]",
-      atk: 8, def: 0, hp: 5, bonusCard: "fireball",
+      atk: 9, def: 0, hp: 5, mp: 2, str: 2, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 3, bonusCard: "fireball",
       descZy: "帶[ㄉㄞˋ]著[˙ㄓㄜ]火[ㄏㄨㄛˇ]焰[ㄧㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]的[˙ㄉㄜ]神[ㄕㄣˊ]劍[ㄐㄧㄢˋ]"
     },
     {
-      id: "thunder_wand", slot: "weapon", reqLevel: 7,
+      id: "thunder_wand", slot: "weapon", reqLevel: 6,
       nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]魔[ㄇㄛˊ]法[ㄈㄚˇ]杖[ㄓㄤˋ]",
-      atk: 10, def: 1, hp: 5, bonusCard: "thunder",
+      atk: 10, def: 1, hp: 5, mp: 6, str: 0, int: 2, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0, bonusCard: "thunder",
       descZy: "召[ㄓㄠˋ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"
     },
     {
-      id: "star_blade", slot: "weapon", reqLevel: 9,
+      id: "star_blade", slot: "weapon", reqLevel: 8,
       nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]",
-      atk: 14, def: 2, hp: 10, bonusCard: "star_burst",
+      atk: 15, def: 2, hp: 10, mp: 6, str: 3, int: 2, reqVit: 0, reqMp: 0, reqInt: 3, reqStr: 5, bonusCard: "star_burst",
       descZy: "打[ㄉㄚˇ]敗[ㄅㄞˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]！"
     },
 
@@ -46,31 +46,31 @@
     {
       id: "none", slot: "shield", reqLevel: 1,
       nameZy: "沒[ㄇㄟˊ]有[ㄧㄡˇ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]",
-      atk: 0, def: 0, hp: 0, starter: true,
+      atk: 0, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
       descZy: "雙[ㄕㄨㄤ]手[ㄕㄡˇ]輕[ㄑㄧㄥ]鬆[ㄙㄨㄥ]出[ㄔㄨ]發[ㄈㄚ]"
     },
     {
-      id: "wood_shield", slot: "shield", reqLevel: 2,
+      id: "wood_shield", slot: "shield", reqLevel: 1,
       nameZy: "小[ㄒㄧㄠˇ]木[ㄇㄨˋ]盾[ㄉㄨㄣˋ]",
-      atk: 0, def: 2, hp: 4,
+      atk: 0, def: 2, hp: 4, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0,
       descZy: "擋[ㄉㄤˇ]住[ㄓㄨˋ]小[ㄒㄧㄠˇ]怪[ㄍㄨㄞˋ]物[ㄨˋ]的[˙ㄉㄜ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]"
     },
     {
-      id: "iron_shield", slot: "shield", reqLevel: 4,
+      id: "iron_shield", slot: "shield", reqLevel: 3,
       nameZy: "騎[ㄑㄧˊ]士[ㄕˋ]鐵[ㄊㄧㄝˇ]盾[ㄉㄨㄣˋ]",
-      atk: 0, def: 4, hp: 8,
+      atk: 0, def: 4, hp: 8, mp: 0, str: 0, int: 0, reqVit: 2, reqMp: 0, reqInt: 0, reqStr: 2,
       descZy: "非[ㄈㄟ]常[ㄔㄤˊ]堅[ㄐㄧㄢ]固[ㄍㄨˋ]的[˙ㄉㄜ]銀[ㄧㄣˊ]色[ㄙㄜˋ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]"
     },
     {
-      id: "holy_shield", slot: "shield", reqLevel: 7,
+      id: "holy_shield", slot: "shield", reqLevel: 6,
       nameZy: "聖[ㄕㄥˋ]光[ㄍㄨㄤ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]盾[ㄉㄨㄣˋ]",
-      atk: 1, def: 6, hp: 12,
+      atk: 1, def: 6, hp: 14, mp: 4, str: 0, int: 1, reqVit: 3, reqMp: 0, reqInt: 2, reqStr: 0,
       descZy: "閃[ㄕㄢˇ]耀[ㄧㄠˋ]金[ㄐㄧㄣ]光[ㄍㄨㄤ]保[ㄅㄠˇ]護[ㄏㄨˋ]勇[ㄩㄥˇ]者[ㄓㄜˇ]"
     },
     {
-      id: "rainbow_shield", slot: "shield", reqLevel: 9,
+      id: "rainbow_shield", slot: "shield", reqLevel: 8,
       nameZy: "彩[ㄘㄞˇ]虹[ㄏㄨㄥˊ]星[ㄒㄧㄥ]盾[ㄉㄨㄣˋ]",
-      atk: 2, def: 8, hp: 16,
+      atk: 2, def: 8, hp: 18, mp: 6, str: 1, int: 2, reqVit: 4, reqMp: 2, reqInt: 0, reqStr: 0,
       descZy: "七[ㄑㄧ]彩[ㄘㄞˇ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]守[ㄕㄡˇ]護[ㄏㄨˋ]全[ㄑㄩㄢˊ]身[ㄕㄣ]！"
     },
 
@@ -78,31 +78,31 @@
     {
       id: "cloth_tunic", slot: "armor", reqLevel: 1,
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]布[ㄅㄨˋ]衣[ㄧ]",
-      atk: 0, def: 1, hp: 5, starter: true,
+      atk: 0, def: 1, hp: 5, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
       descZy: "舒[ㄕㄨ]服[ㄈㄨˊ]又[ㄧㄡˋ]好[ㄏㄠˇ]跑[ㄆㄠˇ]跳[ㄊㄧㄠˋ]的[˙ㄉㄜ]衣[ㄧ]服[ㄈㄨˊ]"
     },
     {
-      id: "leather_vest", slot: "armor", reqLevel: 3,
+      id: "leather_vest", slot: "armor", reqLevel: 2,
       nameZy: "森[ㄙㄣ]林[ㄌㄧㄣˊ]皮[ㄆㄧˊ]甲[ㄐㄧㄚˇ]",
-      atk: 1, def: 2, hp: 10,
+      atk: 1, def: 2, hp: 10, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0,
       descZy: "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]家[ㄐㄧㄚ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]穿[ㄔㄨㄢ]的[˙ㄉㄜ]皮[ㄆㄧˊ]背[ㄅㄟˋ]心[ㄒㄧㄣ]"
     },
     {
-      id: "silver_armor", slot: "armor", reqLevel: 5,
+      id: "silver_armor", slot: "armor", reqLevel: 4,
       nameZy: "白[ㄅㄞˊ]銀[ㄧㄣˊ]鎧[ㄎㄞˇ]甲[ㄐㄧㄚˇ]",
-      atk: 1, def: 4, hp: 16,
+      atk: 1, def: 4, hp: 16, mp: 0, str: 1, int: 0, reqVit: 2, reqMp: 0, reqInt: 0, reqStr: 2,
       descZy: "亮[ㄌㄧㄤˋ]閃[ㄕㄢˇ]閃[ㄕㄢˇ]的[˙ㄉㄜ]騎[ㄑㄧˊ]士[ㄕˋ]盔[ㄎㄨㄟ]甲[ㄐㄧㄚˇ]"
     },
     {
-      id: "star_robe", slot: "armor", reqLevel: 7,
+      id: "star_robe", slot: "armor", reqLevel: 6,
       nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]魔[ㄇㄛˊ]法[ㄈㄚˇ]袍[ㄆㄠˊ]",
-      atk: 3, def: 4, hp: 18,
+      atk: 2, def: 4, hp: 18, mp: 10, str: 0, int: 3, reqVit: 0, reqMp: 3, reqInt: 3, reqStr: 0,
       descZy: "繡[ㄒㄧㄡˋ]滿[ㄇㄢˇ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]的[˙ㄉㄜ]神[ㄕㄣˊ]奇[ㄑㄧˊ]長[ㄔㄤˊ]袍[ㄆㄠˊ]"
     },
     {
-      id: "dragon_armor", slot: "armor", reqLevel: 9,
+      id: "dragon_armor", slot: "armor", reqLevel: 8,
       nameZy: "紅[ㄏㄨㄥˊ]龍[ㄌㄨㄥˊ]神[ㄕㄣˊ]甲[ㄐㄧㄚˇ]",
-      atk: 4, def: 7, hp: 25,
+      atk: 4, def: 7, hp: 28, mp: 5, str: 2, int: 0, reqVit: 4, reqMp: 0, reqInt: 0, reqStr: 4,
       descZy: "最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]勇[ㄩㄥˇ]者[ㄓㄜˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]的[˙ㄉㄜ]龍[ㄌㄨㄥˊ]鱗[ㄌㄧㄣˊ]甲[ㄐㄧㄚˇ]"
     },
 
@@ -110,37 +110,37 @@
     {
       id: "none", slot: "helmet", reqLevel: 1,
       nameZy: "不[ㄅㄨˋ]戴[ㄉㄞˋ]帽[ㄇㄠˋ]子[˙ㄗ]",
-      atk: 0, def: 0, hp: 0, starter: true,
+      atk: 0, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
       descZy: "露[ㄌㄡˋ]出[ㄔㄨ]帥[ㄕㄨㄞˋ]氣[ㄑㄧˋ]髮[ㄈㄚˇ]型[ㄒㄧㄥˊ]"
     },
     {
-      id: "red_bandana", slot: "helmet", reqLevel: 2,
+      id: "red_bandana", slot: "helmet", reqLevel: 1,
       nameZy: "熱[ㄖㄜˋ]血[ㄒㄧㄝˇ]紅[ㄏㄨㄥˊ]頭[ㄊㄡˊ]巾[ㄐㄧㄣ]",
-      atk: 2, def: 1, hp: 4,
+      atk: 2, def: 1, hp: 4, mp: 0, str: 1, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0,
       descZy: "戴[ㄉㄞˋ]上[ㄕㄤˋ]就[ㄐㄧㄡˋ]充[ㄔㄨㄥ]滿[ㄇㄢˇ]勇[ㄩㄥˇ]氣[ㄑㄧˋ]！"
     },
     {
-      id: "straw_hat", slot: "helmet", reqLevel: 3,
+      id: "straw_hat", slot: "helmet", reqLevel: 2,
       nameZy: "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]草[ㄘㄠˇ]帽[ㄇㄠˋ]",
-      atk: 1, def: 2, hp: 8,
+      atk: 1, def: 2, hp: 8, mp: 2, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0,
       descZy: "在[ㄗㄞˋ]草[ㄘㄠˇ]原[ㄩㄢˊ]探[ㄊㄢˋ]險[ㄒㄧㄢˇ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]帽[ㄇㄠˋ]子[˙ㄗ]"
     },
     {
-      id: "iron_helm", slot: "helmet", reqLevel: 5,
+      id: "iron_helm", slot: "helmet", reqLevel: 4,
       nameZy: "騎[ㄑㄧˊ]士[ㄕˋ]頭[ㄊㄡˊ]盔[ㄎㄨㄟ]",
-      atk: 2, def: 4, hp: 10,
+      atk: 2, def: 4, hp: 10, mp: 0, str: 1, int: 0, reqVit: 2, reqMp: 0, reqInt: 0, reqStr: 2,
       descZy: "保[ㄅㄠˇ]護[ㄏㄨˋ]腦[ㄋㄠˇ]袋[ㄉㄞˋ]不[ㄅㄨˋ]受[ㄕㄡˋ]傷[ㄕㄤ]"
     },
     {
-      id: "wizard_hat", slot: "helmet", reqLevel: 6,
+      id: "wizard_hat", slot: "helmet", reqLevel: 5,
       nameZy: "星[ㄒㄧㄥ]空[ㄎㄨㄥ]魔[ㄇㄛˊ]法[ㄈㄚˇ]帽[ㄇㄠˋ]",
-      atk: 4, def: 3, hp: 12,
+      atk: 2, def: 3, hp: 10, mp: 8, str: 0, int: 3, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0,
       descZy: "戴[ㄉㄞˋ]上[ㄕㄤˋ]會[ㄏㄨㄟˋ]變[ㄅㄧㄢˋ]聰[ㄘㄨㄥ]明[ㄇㄧㄥˊ]喔[ㄛ]！"
     },
     {
-      id: "gold_crown", slot: "helmet", reqLevel: 9,
+      id: "gold_crown", slot: "helmet", reqLevel: 8,
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]黃[ㄏㄨㄤˊ]金[ㄐㄧㄣ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]",
-      atk: 6, def: 5, hp: 20,
+      atk: 5, def: 5, hp: 20, mp: 10, str: 2, int: 3, reqVit: 3, reqMp: 0, reqInt: 4, reqStr: 0,
       descZy: "打[ㄉㄚˇ]敗[ㄅㄞˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]榮[ㄖㄨㄥˊ]耀[ㄧㄠˋ]王[ㄨㄤˊ]冠[ㄍㄨㄢ]！"
     },
 
@@ -148,162 +148,184 @@
     {
       id: "none", slot: "cape", reqLevel: 1,
       nameZy: "沒[ㄇㄟˊ]有[ㄧㄡˇ]披[ㄆㄧ]風[ㄈㄥ]",
-      atk: 0, def: 0, hp: 0, starter: true,
+      atk: 0, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
       descZy: "輕[ㄑㄧㄥ]便[ㄅㄧㄢˋ]好[ㄏㄠˇ]行[ㄒㄧㄥˊ]動[ㄉㄨㄥˋ]"
     },
     {
-      id: "red_cape", slot: "cape", reqLevel: 4,
+      id: "red_cape", slot: "cape", reqLevel: 3,
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]紅[ㄏㄨㄥˊ]披[ㄆㄧ]風[ㄈㄥ]",
-      atk: 2, def: 2, hp: 6,
+      atk: 2, def: 2, hp: 6, mp: 2, str: 1, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 2,
       descZy: "風[ㄈㄥ]吹[ㄔㄨㄟ]起[ㄑㄧˇ]來[ㄌㄞˊ]超[ㄔㄠ]級[ㄐㄧˊ]帥[ㄕㄨㄞˋ]！"
     },
     {
-      id: "star_cape", slot: "cape", reqLevel: 7,
+      id: "star_cape", slot: "cape", reqLevel: 6,
       nameZy: "星[ㄒㄧㄥ]光[ㄍㄨㄤ]披[ㄆㄧ]風[ㄈㄥ]",
-      atk: 3, def: 3, hp: 12,
+      atk: 2, def: 3, hp: 12, mp: 8, str: 0, int: 2, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0,
       descZy: "夜[ㄧㄝˋ]晚[ㄨㄢˇ]會[ㄏㄨㄟˋ]發[ㄈㄚ]亮[ㄌㄧㄤˋ]的[˙ㄉㄜ]披[ㄆㄧ]風[ㄈㄥ]"
     },
     {
-      id: "gold_wings", slot: "cape", reqLevel: 9,
+      id: "gold_wings", slot: "cape", reqLevel: 8,
       nameZy: "天[ㄊㄧㄢ]使[ㄕˇ]金[ㄐㄧㄣ]翅[ㄔˋ]膀[ㄅㄤˇ]",
-      atk: 5, def: 5, hp: 20,
+      atk: 4, def: 5, hp: 20, mp: 10, str: 2, int: 2, reqVit: 3, reqMp: 3, reqInt: 3, reqStr: 0,
       descZy: "帶[ㄉㄞˋ]著[˙ㄓㄜ]勇[ㄩㄥˇ]者[ㄓㄜˇ]飛[ㄈㄟ]向[ㄒㄧㄤˋ]勝[ㄕㄥˋ]利[ㄌㄧˋ]！"
+    },
+
+    // ---- 🧤 手套 (gloves) NEW! ----
+    {
+      id: "none", slot: "gloves", reqLevel: 1,
+      nameZy: "沒[ㄇㄟˊ]戴[ㄉㄞˋ]手[ㄕㄡˇ]套[ㄊㄠˋ]",
+      atk: 0, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
+      descZy: "空[ㄎㄨㄥ]手[ㄕㄡˇ]輕[ㄑㄧㄥ]鬆[ㄙㄨㄥ]握[ㄨㄛˋ]劍[ㄐㄧㄢˋ]"
+    },
+    {
+      id: "cloth_gloves", slot: "gloves", reqLevel: 1,
+      nameZy: "棉[ㄇㄧㄢˊ]布[ㄅㄨˋ]小[ㄒㄧㄠˇ]手[ㄕㄡˇ]套[ㄊㄠˋ]",
+      atk: 1, def: 1, hp: 2, mp: 0, str: 1, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
+      descZy: "軟[ㄖㄨㄢˇ]綿[ㄇㄧㄢˊ]綿[ㄇㄧㄢˊ]的[˙ㄉㄜ]新[ㄒㄧㄣ]手[ㄕㄡˇ]手[ㄕㄡˇ]套[ㄊㄠˋ]"
+    },
+    {
+      id: "leather_gloves", slot: "gloves", reqLevel: 2,
+      nameZy: "獵[ㄌㄧㄝˋ]人[ㄖㄣˊ]皮[ㄆㄧˊ]手[ㄕㄡˇ]套[ㄊㄠˋ]",
+      atk: 2, def: 2, hp: 5, mp: 0, str: 2, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 2,
+      descZy: "抓[ㄓㄨㄚ]劍[ㄐㄧㄢˋ]更[ㄍㄥˋ]穩[ㄨㄣˇ]，力[ㄌㄧˋ]量[ㄌㄧㄤˋ]提[ㄊㄧˊ]升[ㄕㄥ]！"
+    },
+    {
+      id: "knight_gauntlets", slot: "gloves", reqLevel: 4,
+      nameZy: "騎[ㄑㄧˊ]士[ㄕˋ]鐵[ㄊㄧㄝˇ]護[ㄏㄨˋ]手[ㄕㄡˇ]",
+      atk: 4, def: 3, hp: 8, mp: 0, str: 3, int: 0, reqVit: 2, reqMp: 0, reqInt: 0, reqStr: 3,
+      descZy: "厚[ㄏㄡˋ]實[ㄕˊ]的[˙ㄉㄜ]銀[ㄧㄣˊ]色[ㄙㄜˋ]鐵[ㄊㄧㄝˇ]手[ㄕㄡˇ]套[ㄊㄠˋ]！"
+    },
+    {
+      id: "dragon_gauntlets", slot: "gloves", reqLevel: 7,
+      nameZy: "炎[ㄧㄢˊ]龍[ㄌㄨㄥˊ]神[ㄕㄣˊ]手[ㄕㄡˇ]套[ㄊㄠˋ]",
+      atk: 6, def: 4, hp: 12, mp: 4, str: 4, int: 2, reqVit: 0, reqMp: 0, reqInt: 2, reqStr: 5,
+      descZy: "蘊[ㄩㄣˋ]含[ㄏㄢˊ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]怪[ㄍㄨㄞˋ]力[ㄌㄧˋ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]護[ㄏㄨˋ]手[ㄕㄡˇ]！"
+    },
+
+    // ---- 👢 鞋子 (boots) NEW! ----
+    {
+      id: "none", slot: "boots", reqLevel: 1,
+      nameZy: "基[ㄐㄧ]礎[ㄔㄨˇ]布[ㄅㄨˋ]鞋[ㄒㄧㄝˊ]",
+      atk: 0, def: 0, hp: 0, mp: 0, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
+      descZy: "輕[ㄑㄧㄥ]快[ㄎㄨㄞˋ]的[˙ㄉㄜ]日[ㄖˋ]常[ㄔㄤˊ]步[ㄅㄨˋ]鞋[ㄒㄧㄝˊ]"
+    },
+    {
+      id: "leather_boots", slot: "boots", reqLevel: 1,
+      nameZy: "冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]小[ㄒㄧㄠˇ]皮[ㄆㄧˊ]靴[ㄒㄩㄝ]",
+      atk: 0, def: 1, hp: 5, mp: 2, str: 0, int: 0, reqVit: 0, reqMp: 0, reqInt: 0, reqStr: 0, starter: true,
+      descZy: "走[ㄗㄡˇ]山[ㄕㄢ]路[ㄌㄨˋ]也[ㄧㄝˇ]不[ㄅㄨˋ]累[ㄌㄟˋ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]靴[ㄒㄩㄝ]子[˙ㄗ]"
+    },
+    {
+      id: "swift_boots", slot: "boots", reqLevel: 2,
+      nameZy: "疾[ㄐㄧˊ]風[ㄈㄥ]快[ㄎㄨㄞˋ]跑[ㄆㄠˇ]鞋[ㄒㄧㄝˊ]",
+      atk: 1, def: 2, hp: 10, mp: 4, str: 1, int: 0, reqVit: 2, reqMp: 0, reqInt: 0, reqStr: 0,
+      descZy: "跑[ㄆㄠˇ]得[˙ㄉㄜ]像[ㄒㄧㄤˋ]風[ㄈㄥ]一[ㄧ]樣[ㄧㄤˋ]快[ㄎㄨㄞˋ]！"
+    },
+    {
+      id: "star_boots", slot: "boots", reqLevel: 5,
+      nameZy: "星[ㄒㄧㄥ]光[ㄍㄨㄤ]魔[ㄇㄛˊ]法[ㄈㄚˇ]靴[ㄒㄩㄝ]",
+      atk: 1, def: 3, hp: 12, mp: 8, str: 0, int: 2, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0,
+      descZy: "走[ㄗㄡˇ]路[ㄌㄨˋ]會[ㄏㄨㄟˋ]灑[ㄙㄚˇ]出[ㄔㄨ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]魔[ㄇㄛˊ]力[ㄌㄧˋ]！"
+    },
+    {
+      id: "dragon_boots", slot: "boots", reqLevel: 7,
+      nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]龍[ㄌㄨㄥˊ]鱗[ㄌㄧㄣˊ]靴[ㄒㄩㄝ]",
+      atk: 3, def: 5, hp: 18, mp: 6, str: 2, int: 1, reqVit: 4, reqMp: 0, reqInt: 0, reqStr: 4,
+      descZy: "踏[ㄊㄚˋ]碎[ㄙㄨㄟˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]城[ㄔㄥˊ]地[ㄉㄧˋ]板[ㄅㄢˇ]的[˙ㄉㄜ]超[ㄔㄠ]強[ㄑㄧㄤˊ]神[ㄕㄣˊ]靴[ㄒㄩㄝ]！"
     }
   ];
 
-  // ---- 戰鬥卡牌（基礎招式 + 打敗怪物習得之技能） ----
+  // ---- 戰鬥卡牌（基礎0魔力抽牌受力量加成 + 智慧技能樹消耗魔力超高破壞力！） ----
   const CARDS = [
-    // 基礎招式（初始擁有）
+    // 基礎招式（0 魔力，戰鬥抽牌使用，受力量加成）
     {
       id: "hero_slash",
       nameZy: "勇[ㄩㄥˇ]者[ㄓㄜˇ]斬[ㄓㄢˇ]",
-      type: "attack",
-      art: "slash",
-      sfx: "slash",
-      color: "red",
-      starter: true,
-      basePower: 7,
-      atkScale: 1.0,
-      descZy: "用[ㄩㄥˋ]力[ㄌㄧˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"
+      type: "attack", art: "slash", sfx: "slash", color: "red",
+      starter: true, mpCost: 0, reqInt: 0,
+      basePower: 6, atkScale: 1.0,
+      descZy: "用[ㄩㄥˋ]力[ㄌㄧˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！（吃[ㄔ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]）"
     },
     {
       id: "guard_shield",
       nameZy: "守[ㄕㄡˇ]護[ㄏㄨˋ]盾[ㄉㄨㄣˋ]",
-      type: "shield",
-      art: "shield",
-      sfx: "shield",
-      color: "blue",
-      starter: true,
-      baseShield: 8,
-      defScale: 1.2,
-      chipDamage: 3,
+      type: "shield", art: "shield", sfx: "shield", color: "blue",
+      starter: true, mpCost: 0, reqInt: 0,
+      baseShield: 8, defScale: 1.2, chipDamage: 3,
       descZy: "舉[ㄐㄩˇ]起[ㄑㄧˇ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]擋[ㄉㄤˇ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]，順[ㄕㄨㄣˋ]便[ㄅㄧㄢˋ]撞[ㄓㄨㄤˋ]怪[ㄍㄨㄞˋ]物[ㄨˋ]！"
     },
     {
       id: "heal_potion",
       nameZy: "回[ㄏㄨㄟˊ]血[ㄒㄧㄝˇ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]",
-      type: "heal",
-      art: "heal",
-      sfx: "heal",
-      color: "green",
-      starter: true,
-      baseHeal: 12,
-      hpScale: 0.25,
+      type: "heal", art: "heal", sfx: "heal", color: "green",
+      starter: true, mpCost: 0, reqInt: 0,
+      baseHeal: 12, hpScale: 0.25,
       descZy: "喝[ㄏㄜ]下[ㄒㄧㄚˋ]藥[ㄧㄠˋ]水[ㄕㄨㄟˇ]，補[ㄅㄨˇ]滿[ㄇㄢˇ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"
     },
 
-    // 打敗指定怪物即可習得之技能
+    // 🌟 技能樹招式：智慧達標即可學會（或完成對應挑戰），施放需消耗魔力但破壞力大幅提升！
     {
       id: "wind_slash",
       nameZy: "疾[ㄐㄧˊ]風[ㄈㄥ]連[ㄌㄧㄢˊ]斬[ㄓㄢˇ]",
-      type: "attack",
-      art: "slash",
-      sfx: "slash",
-      color: "red",
-      isSkill: true,
-      unlockStageId: "zh_1",
-      basePower: 9,
-      atkScale: 1.1,
-      descZy: "快[ㄎㄨㄞˋ]速[ㄙㄨˋ]連[ㄌㄧㄢˊ]續[ㄒㄩˋ]揮[ㄏㄨㄟ]劍[ㄐㄧㄢˋ]！"
-    },
-    {
-      id: "iron_guard",
-      nameZy: "鋼[ㄍㄤ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]壘[ㄌㄟˇ]",
-      type: "shield",
-      art: "shield",
-      sfx: "shield",
-      color: "blue",
-      isSkill: true,
-      unlockStageId: "zh_3",
-      baseShield: 13,
-      defScale: 1.4,
-      chipDamage: 5,
-      descZy: "超[ㄔㄠ]強[ㄑㄧㄤˊ]盾[ㄉㄨㄣˋ]牌[ㄆㄞˊ]守[ㄕㄡˇ]護[ㄏㄨˋ]！"
-    },
-    {
-      id: "holy_heal",
-      nameZy: "聖[ㄕㄥˋ]光[ㄍㄨㄤ]治[ㄓˋ]癒[ㄩˋ]",
-      type: "heal",
-      art: "heal",
-      sfx: "heal",
-      color: "green",
-      isSkill: true,
-      unlockStageId: "en_3",
-      baseHeal: 18,
-      hpScale: 0.35,
-      descZy: "大[ㄉㄚˋ]量[ㄌㄧㄤˋ]回[ㄏㄨㄟˊ]復[ㄈㄨˋ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"
+      type: "attack", art: "slash", sfx: "slash", color: "red",
+      isSkill: true, unlockStageId: "zh_1",
+      reqInt: 2, mpCost: 3,
+      basePower: 16, atkScale: 1.25, intScale: 3.0,
+      descZy: "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 3 魔[ㄇㄛˊ]力[ㄌㄧˋ]快[ㄎㄨㄞˋ]速[ㄙㄨˋ]連[ㄌㄧㄢˊ]斬[ㄓㄢˇ]，破[ㄆㄛˋ]壞[ㄏㄨㄞˋ]力[ㄌㄧˋ]大[ㄉㄚˋ]增[ㄗㄥ]！"
     },
     {
       id: "fireball",
       nameZy: "火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]術[ㄕㄨˋ]",
-      type: "attack",
-      art: "fire",
-      sfx: "fire",
-      color: "orange",
-      isSkill: true,
-      unlockStageId: "ma_1",
-      basePower: 11,
-      atkScale: 1.2,
-      descZy: "發[ㄈㄚ]射[ㄕㄜˋ]燙[ㄊㄤˋ]燙[ㄊㄤˋ]的[˙ㄉㄜ]大[ㄉㄚˋ]火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]！"
+      type: "attack", art: "fire", sfx: "fire", color: "orange",
+      isSkill: true, unlockStageId: "ma_1",
+      reqInt: 2, mpCost: 4,
+      basePower: 20, atkScale: 1.2, intScale: 4.0,
+      descZy: "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 4 魔[ㄇㄛˊ]力[ㄌㄧˋ]發[ㄈㄚ]射[ㄕㄜˋ]爆[ㄅㄠˋ]裂[ㄌㄧㄝˋ]大[ㄉㄚˋ]火[ㄏㄨㄛˇ]球[ㄑㄧㄡˊ]！"
     },
     {
-      id: "thunder",
-      nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",
-      type: "attack",
-      art: "thunder",
-      sfx: "thunder",
-      color: "gold",
-      isSkill: true,
-      unlockStageId: "sc_2",
-      basePower: 13,
-      atkScale: 1.3,
-      descZy: "呼[ㄏㄨ]喚[ㄏㄨㄢˋ]閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]轟[ㄏㄨㄥ]隆[ㄌㄨㄥˊ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！"
+      id: "iron_guard",
+      nameZy: "鋼[ㄍㄤ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]壘[ㄌㄟˇ]",
+      type: "shield", art: "shield", sfx: "shield", color: "blue",
+      isSkill: true, unlockStageId: "zh_3",
+      reqInt: 3, mpCost: 4,
+      baseShield: 18, defScale: 1.6, intScale: 2.5, chipDamage: 10,
+      descZy: "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 4 魔[ㄇㄛˊ]力[ㄌㄧˋ]築[ㄓㄨˊ]起[ㄑㄧˇ]超[ㄔㄠ]厚[ㄏㄡˋ]鐵[ㄊㄧㄝˇ]壁[ㄅㄧˋ]並[ㄅㄧㄥˋ]重[ㄓㄨㄥˋ]擊[ㄐㄧˊ]！"
     },
     {
-      id: "star_burst",
-      nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]大[ㄉㄚˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]",
-      type: "attack",
-      art: "star",
-      sfx: "thunder",
-      color: "gold",
-      isSkill: true,
-      unlockStageId: "boss_1",
-      basePower: 17,
-      atkScale: 1.45,
-      descZy: "超[ㄔㄠ]級[ㄐㄧˊ]強[ㄑㄧㄤˊ]力[ㄌㄧˋ]的[˙ㄉㄜ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]衝[ㄔㄨㄥ]擊[ㄐㄧˊ]！"
+      id: "holy_heal",
+      nameZy: "聖[ㄕㄥˋ]光[ㄍㄨㄤ]治[ㄓˋ]癒[ㄩˋ]",
+      type: "heal", art: "heal", sfx: "heal", color: "green",
+      isSkill: true, unlockStageId: "en_3",
+      reqInt: 3, mpCost: 5,
+      baseHeal: 28, hpScale: 0.35, intScale: 4.0,
+      descZy: "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 5 魔[ㄇㄛˊ]力[ㄌㄧˋ]大[ㄉㄚˋ]量[ㄌㄧㄤˋ]回[ㄏㄨㄟˊ]復[ㄈㄨˋ]體[ㄊㄧˇ]力[ㄌㄧˋ]！"
     },
     {
       id: "ink_slash",
       nameZy: "神[ㄕㄣˊ]筆[ㄅㄧˇ]破[ㄆㄛˋ]魔[ㄇㄛˊ]斬[ㄓㄢˇ]",
-      type: "attack",
-      art: "brush",
-      sfx: "slash",
-      color: "gold",
-      isSkill: true,
-      unlockStageId: "town_writing_1",
-      basePower: 12,
-      atkScale: 1.25,
-      descZy: "新竹市書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+      type: "attack", art: "brush", sfx: "slash", color: "gold",
+      isSkill: true, unlockStageId: "town_writing_1",
+      reqInt: 3, mpCost: 5,
+      basePower: 26, atkScale: 1.3, intScale: 4.5,
+      descZy: "新竹市書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]高[ㄍㄠ]威[ㄨㄟ]力[ㄌㄧˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+    },
+    {
+      id: "thunder",
+      nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",
+      type: "attack", art: "thunder", sfx: "thunder", color: "gold",
+      isSkill: true, unlockStageId: "sc_2",
+      reqInt: 5, mpCost: 7,
+      basePower: 34, atkScale: 1.4, intScale: 5.5,
+      descZy: "消[ㄒㄧㄠ]耗[ㄏㄠˋ] 7 魔[ㄇㄛˊ]力[ㄌㄧˋ]召[ㄓㄠˋ]喚[ㄏㄨㄢˋ]雷[ㄌㄟˊ]霆[ㄊㄧㄥˊ]轟[ㄏㄨㄥ]炸[ㄓㄚˋ]！"
+    },
+    {
+      id: "star_burst",
+      nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]大[ㄉㄚˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]",
+      type: "attack", art: "star", sfx: "thunder", color: "gold",
+      isSkill: true, unlockStageId: "boss_1",
+      reqInt: 7, mpCost: 10,
+      basePower: 50, atkScale: 1.6, intScale: 7.5,
+      descZy: "究[ㄐㄧㄡˋ]極[ㄐㄧˊ]智[ㄓˋ]慧[ㄏㄨㄟˋ]奧[ㄠˋ]義[ㄧˋ]！消[ㄒㄧㄠ]耗[ㄏㄠˋ] 10 魔[ㄇㄛˊ]力[ㄌㄧˋ]一[ㄧ]擊[ㄐㄧˊ]打[ㄉㄚˇ]飛[ㄈㄟ]魔[ㄇㄛˊ]王[ㄨㄤˊ]！"
     }
   ];
 
@@ -331,6 +353,7 @@
           monsterId: "bat_zh",
           hp: 30, atk: 6, exp: 26,
           dropItem: "red_bandana",
+          extraDrops: ["leather_gloves"],
           introZy: "愛[ㄞˋ]搗[ㄉㄠˇ]蛋[ㄉㄢˋ]的[˙ㄉㄜ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]飛[ㄈㄟ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]啦[˙ㄌㄚ]！"
         },
         {
@@ -366,6 +389,7 @@
           monsterId: "fox_en",
           hp: 34, atk: 7, exp: 30,
           dropItem: "straw_hat",
+          extraDrops: ["swift_boots"],
           introZy: "機[ㄐㄧ]靈[ㄌㄧㄥˊ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]要[ㄧㄠˋ]考[ㄎㄠˇ]你[ㄋㄧˇ]英[ㄧㄥ]文[ㄨㄣˊ]喔[ㄛ]！"
         },
         {
@@ -401,6 +425,7 @@
           monsterId: "rock_math",
           hp: 38, atk: 8, exp: 34,
           dropItem: "iron_helm",
+          extraDrops: ["knight_gauntlets"],
           introZy: "硬[ㄧㄥˋ]邦[ㄅㄤ]邦[ㄅㄤ]的[˙ㄉㄜ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]滾[ㄍㄨㄣˇ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
         },
         {
@@ -436,6 +461,7 @@
           monsterId: "jelly_sci",
           hp: 40, atk: 8, exp: 36,
           dropItem: "wizard_hat",
+          extraDrops: ["star_boots"],
           introZy: "閃[ㄕㄢˇ]著[˙ㄓㄜ]藍[ㄌㄢˊ]光[ㄍㄨㄤ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]飄[ㄆㄧㄠ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
         },
         {
@@ -463,9 +489,9 @@
           isBoss: true,
           nameZy: "暗[ㄢˋ]黑[ㄏㄟ]騎[ㄑㄧˊ]士[ㄕˋ]",
           monsterId: "knight_boss",
-          hp: 75, atk: 12, exp: 75,
+          hp: 80, atk: 12, exp: 80,
           dropItem: "holy_shield",
-          extraDrops: ["star_robe", "star_cape"],
+          extraDrops: ["star_robe", "star_cape", "dragon_gauntlets"],
           introZy: "魔[ㄇㄛˊ]王[ㄨㄤˊ]城[ㄔㄥˊ]的[˙ㄉㄜ]守[ㄕㄡˇ]門[ㄇㄣˊ]騎[ㄑㄧˊ]士[ㄕˋ]擋[ㄉㄤˇ]住[ㄓㄨˋ]去[ㄑㄩˋ]路[ㄌㄨˋ]！"
         },
         {
@@ -474,9 +500,9 @@
           isFinalBoss: true,
           nameZy: "暗[ㄢˋ]黑[ㄏㄟ]題[ㄊㄧˊ]庫[ㄎㄨˋ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]",
           monsterId: "demon_king",
-          hp: 100, atk: 14, exp: 120,
+          hp: 120, atk: 15, exp: 140,
           dropItem: "gold_crown",
-          extraDrops: ["star_blade", "dragon_armor", "rainbow_shield", "gold_wings"],
+          extraDrops: ["star_blade", "dragon_armor", "rainbow_shield", "gold_wings", "dragon_boots"],
           introZy: "最[ㄗㄨㄟˋ]終[ㄓㄨㄥ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！小[ㄒㄧㄠˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]，用[ㄩㄥˋ]智[ㄓˋ]慧[ㄏㄨㄟˋ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]吧[˙ㄅㄚ]！"
         }
       ]
@@ -937,26 +963,81 @@
     return 20 + (level - 1) * 15;
   }
 
-  function calcHeroStats(player) {
-    if (player && player.isSuperAccount) {
-      return { maxHp: 999, atk: 999, def: 999 };
-    }
-    const lv = Math.max(1, Number(player.level) || 1);
-    let maxHp = 28 + (lv - 1) * 6;
-    let atk = 5 + (lv - 1) * 2;
-    let def = 2 + Math.floor((lv - 1) * 1);
+  const ALL_SLOTS = ["weapon", "shield", "armor", "helmet", "cape", "gloves", "boots"];
 
-    const eq = player.equipment || {};
-    ["weapon", "shield", "armor", "helmet", "cape"].forEach((slot) => {
-      const item = getItemById(eq[slot], slot);
+  function normalizePlayer(p) {
+    if (!p) return p;
+    if (!p.appearance) p.appearance = { hairStyle: "short", hairColor: "brown" };
+    if (!p.equipment) p.equipment = {};
+    if (!p.equipment.weapon) p.equipment.weapon = "wood_sword";
+    if (!p.equipment.shield) p.equipment.shield = "none";
+    if (!p.equipment.armor) p.equipment.armor = "cloth_tunic";
+    if (!p.equipment.helmet) p.equipment.helmet = "none";
+    if (!p.equipment.cape) p.equipment.cape = "none";
+    if (!p.equipment.gloves) p.equipment.gloves = "cloth_gloves";
+    if (!p.equipment.boots) p.equipment.boots = "leather_boots";
+
+    if (!Array.isArray(p.ownedItems)) p.ownedItems = ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"];
+    ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"].forEach((id) => {
+      if (!p.ownedItems.includes(id)) p.ownedItems.push(id);
+    });
+    if (!Array.isArray(p.clearedStages)) p.clearedStages = [];
+    if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
+    if (!Array.isArray(p.disabledSkills)) p.disabledSkills = [];
+
+    if (!p.stats || typeof p.stats !== "object") {
+      p.stats = p.isSuperAccount ? { vit: 50, mp: 50, int: 50, str: 50 } : { vit: 1, mp: 1, int: 1, str: 1 };
+    } else {
+      p.stats.vit = Math.max(1, Number(p.stats.vit) || 1);
+      p.stats.mp = Math.max(1, Number(p.stats.mp) || 1);
+      p.stats.int = Math.max(1, Number(p.stats.int) || 1);
+      p.stats.str = Math.max(1, Number(p.stats.str) || 1);
+    }
+
+    if (typeof p.statPoints !== "number" || Number.isNaN(p.statPoints)) {
+      if (p.isSuperAccount) {
+        p.statPoints = 0;
+      } else {
+        const invested = (p.stats.vit - 1) + (p.stats.mp - 1) + (p.stats.int - 1) + (p.stats.str - 1);
+        p.statPoints = Math.max(0, ((Number(p.level) || 1) - 1) - invested);
+      }
+    }
+    return p;
+  }
+
+  function calcHeroStats(player) {
+    const p = normalizePlayer(player);
+    if (p && p.isSuperAccount) {
+      return { maxHp: 999, maxMp: 999, atk: 999, def: 999, vit: 50, mpStat: 50, baseInt: 50, baseStr: 50, int: 99, str: 99 };
+    }
+    const lv = Math.max(1, Number(p.level) || 1);
+    const baseVit = p.stats.vit;
+    const baseMp = p.stats.mp;
+    const baseInt = p.stats.int;
+    const baseStr = p.stats.str;
+
+    let gearHp = 0, gearMp = 0, gearAtk = 0, gearDef = 0, gearStr = 0, gearInt = 0;
+    ALL_SLOTS.forEach((slot) => {
+      const item = getItemById(p.equipment[slot], slot);
       if (item) {
-        maxHp += item.hp || 0;
-        atk += item.atk || 0;
-        def += item.def || 0;
+        gearHp += item.hp || 0;
+        gearMp += item.mp || 0;
+        gearAtk += item.atk || 0;
+        gearDef += item.def || 0;
+        gearStr += item.str || 0;
+        gearInt += item.int || 0;
       }
     });
 
-    return { maxHp, atk, def };
+    const totalStr = baseStr + gearStr;
+    const totalInt = baseInt + gearInt;
+    // 血量(vit)與最大HP直接掛勾；魔力(mp)決定最大MP；力量(str)直接提升戰鬥抽牌攻擊力
+    const maxHp = 20 + baseVit * 10 + (lv - 1) * 4 + gearHp;
+    const maxMp = 6 + baseMp * 5 + gearMp;
+    const atk = 3 + totalStr * 3 + (lv - 1) + gearAtk;
+    const def = 2 + Math.floor(baseVit * 0.6) + gearDef;
+
+    return { maxHp, maxMp, atk, def, vit: baseVit, mpStat: baseMp, baseInt, baseStr, int: totalInt, str: totalStr };
   }
 
   const DEFAULT_CARDS_SNAPSHOT = CARDS.map((c) => ({ ...c }));
@@ -969,14 +1050,28 @@
     return CARDS.find((c) => c.isSkill && c.unlockStageId === stageId) || null;
   }
 
+  function canLearnSkill(player, skill) {
+    const p = normalizePlayer(player);
+    if (!skill) return false;
+    if (p.isSuperAccount) return true;
+    const stats = calcHeroStats(p);
+    return stats.int >= (Number(skill.reqInt) || 1);
+  }
+
   function getLearnedSkillIds(player) {
-    const learned = new Set(Array.isArray(player && player.learnedSkills) ? player.learnedSkills : []);
-    const cleared = new Set(Array.isArray(player && player.clearedStages) ? player.clearedStages : []);
-    getSkills().forEach((sk) => {
-      if (sk.unlockStageId && cleared.has(sk.unlockStageId)) {
-        learned.add(sk.id);
-      }
-    });
+    const p = normalizePlayer(player);
+    const learned = new Set(Array.isArray(p && p.learnedSkills) ? p.learnedSkills : []);
+    if (p.isSuperAccount) {
+      getSkills().forEach((sk) => learned.add(sk.id));
+    } else {
+      // 保留新竹市書法學堂破關習得相容性
+      const cleared = new Set(Array.isArray(p && p.clearedStages) ? p.clearedStages : []);
+      getSkills().forEach((sk) => {
+        if (sk.unlockStageId === "town_writing_1" && cleared.has(sk.unlockStageId)) {
+          learned.add(sk.id);
+        }
+      });
+    }
     return getSkills().filter((sk) => learned.has(sk.id)).map((sk) => sk.id);
   }
 
@@ -986,12 +1081,8 @@
   }
 
   function getHeroDeck(player) {
-    // 基礎三張基本招式 + 打敗怪物習得並啟用的技能
-    const deck = ["hero_slash", "guard_shield", "heal_potion"];
-    getActiveSkillIds(player).forEach((skillId) => {
-      if (!deck.includes(skillId)) deck.push(skillId);
-    });
-    return deck;
+    // 基礎三張 0 魔力戰鬥抽牌（攻擊力受「力量」影響）；技能另外於戰鬥技能列消耗魔力施放！
+    return ["hero_slash", "guard_shield", "heal_potion"];
   }
 
   function createDefaultPlayer(seatId, pin) {
@@ -1002,6 +1093,8 @@
       pin: String(defaultPin),
       level: 1,
       exp: 0,
+      statPoints: 0,
+      stats: { vit: 1, mp: 1, int: 1, str: 1 },
       appearance: {
         hairStyle: ["short", "long", "twintails"][seatId % 3],
         hairColor: ["brown", "black", "gold", "blue"][seatId % 4]
@@ -1011,9 +1104,11 @@
         shield: "none",
         armor: "cloth_tunic",
         helmet: "none",
-        cape: "none"
+        cape: "none",
+        gloves: "cloth_gloves",
+        boots: "leather_boots"
       },
-      ownedItems: ["wood_sword", "cloth_tunic"],
+      ownedItems: ["wood_sword", "cloth_tunic", "cloth_gloves", "leather_boots"],
       learnedSkills: [],
       disabledSkills: [],
       clearedStages: [],
@@ -1032,6 +1127,8 @@
       pin: "0000",
       level: 50,
       exp: 0,
+      statPoints: 0,
+      stats: { vit: 50, mp: 50, int: 50, str: 50 },
       appearance: {
         hairStyle: "short",
         hairColor: "gold"
@@ -1041,7 +1138,9 @@
         shield: "rainbow_shield",
         armor: "dragon_armor",
         helmet: "gold_crown",
-        cape: "gold_wings"
+        cape: "gold_wings",
+        gloves: "dragon_gauntlets",
+        boots: "dragon_boots"
       },
       ownedItems: allOwned,
       learnedSkills: allSkills,
@@ -1061,18 +1160,40 @@
   };
 
   const DEFAULT_NONE_SLOTS = EQUIPMENT.filter((e) => e.id === "none");
-  const DEFAULT_EQ_REQ_LEVELS = new Map(EQUIPMENT.map((e) => [`${e.slot}:${e.id}`, Number(e.reqLevel) || 1]));
+  const DEFAULT_EQ_MAP = new Map(EQUIPMENT.map((e) => [`${e.slot}:${e.id}`, e]));
+
+  function checkEquipRequirements(player, item) {
+    const p = normalizePlayer(player);
+    if (!item || item.id === "none" || item.starter || p.isSuperAccount) {
+      return { ok: true, missing: [] };
+    }
+    const missing = [];
+    const reqLv = Math.max(1, Number(item.reqLevel) || 1);
+    const heroLv = Math.max(1, Number(p.level) || 1);
+    if (reqLv > 1 && heroLv < reqLv) {
+      missing.push({ key: "level", icon: "⭐", label: "等級", need: reqLv, cur: heroLv });
+    }
+    if ((item.reqVit || 0) > p.stats.vit) {
+      missing.push({ key: "vit", icon: "❤️", label: "血量", need: item.reqVit, cur: p.stats.vit });
+    }
+    if ((item.reqMp || 0) > p.stats.mp) {
+      missing.push({ key: "mp", icon: "💧", label: "魔力", need: item.reqMp, cur: p.stats.mp });
+    }
+    if ((item.reqInt || 0) > p.stats.int) {
+      missing.push({ key: "int", icon: "🧠", label: "智慧", need: item.reqInt, cur: p.stats.int });
+    }
+    if ((item.reqStr || 0) > p.stats.str) {
+      missing.push({ key: "str", icon: "💪", label: "力量", need: item.reqStr, cur: p.stats.str });
+    }
+    return { ok: missing.length === 0, missing };
+  }
 
   function canEquipItem(player, item) {
-    if (!item || item.id === "none" || item.starter) return true;
-    const reqLv = Math.max(1, Number(item.reqLevel) || 1);
-    const heroLv = Math.max(1, Number(player && player.level) || 1);
-    return heroLv >= reqLv;
+    return checkEquipRequirements(player, item).ok;
   }
 
   /**
-   * 將 Google Sheets 回傳的 Worlds / Monsters / Equipment / Cards 覆寫進遊戲資料
-   * 若某張分頁尚未填資料，會自動保留內建預設值
+   * 將 Google Sheets 回傳的 Worlds / Monsters / Equipment / Cards / Skills 覆寫進遊戲資料
    */
   function applyRemoteCatalog(catalog) {
     if (!catalog || typeof catalog !== "object") return;
@@ -1085,18 +1206,25 @@
         const id = String(it.id);
         const slot = String(it.slot);
         if (id === "none") seenNoneSlots.add(slot);
-        const fallbackReqLv = DEFAULT_EQ_REQ_LEVELS.get(`${slot}:${id}`) || 1;
+        const def = DEFAULT_EQ_MAP.get(`${slot}:${id}`) || {};
         nextEq.push({
           id,
           slot,
-          reqLevel: Math.max(1, Number(it.reqLevel) || fallbackReqLv),
-          nameZy: String(it.nameZy || id),
+          reqLevel: Math.max(1, Number(it.reqLevel) || def.reqLevel || 1),
+          nameZy: String(it.nameZy || def.nameZy || id),
           atk: Number(it.atk) || 0,
           def: Number(it.def) || 0,
           hp: Number(it.hp) || 0,
-          bonusCard: it.bonusCard ? String(it.bonusCard) : undefined,
+          mp: it.mp !== undefined ? (Number(it.mp) || 0) : (def.mp || 0),
+          str: it.str !== undefined ? (Number(it.str) || 0) : (def.str || 0),
+          int: it.int !== undefined ? (Number(it.int) || 0) : (def.int || 0),
+          reqVit: it.reqVit !== undefined ? (Number(it.reqVit) || 0) : (def.reqVit || 0),
+          reqMp: it.reqMp !== undefined ? (Number(it.reqMp) || 0) : (def.reqMp || 0),
+          reqInt: it.reqInt !== undefined ? (Number(it.reqInt) || 0) : (def.reqInt || 0),
+          reqStr: it.reqStr !== undefined ? (Number(it.reqStr) || 0) : (def.reqStr || 0),
+          bonusCard: it.bonusCard ? String(it.bonusCard) : def.bonusCard,
           starter: !!it.starter,
-          descZy: String(it.descZy || ""),
+          descZy: String(it.descZy || def.descZy || ""),
           iconUrl: it.iconUrl ? String(it.iconUrl) : "",
           dollLayerUrl: it.dollLayerUrl ? String(it.dollLayerUrl) : ""
         });
@@ -1130,8 +1258,11 @@
             starter: c.starter !== undefined ? !!c.starter : !!defCard.starter,
             isSkill: c.isSkill !== undefined ? !!c.isSkill : !!defCard.isSkill,
             unlockStageId: c.unlockStageId ? String(c.unlockStageId) : defCard.unlockStageId,
+            reqInt: c.reqInt !== undefined ? (Number(c.reqInt) || 0) : (defCard.reqInt || 0),
+            mpCost: c.mpCost !== undefined ? (Number(c.mpCost) || 0) : (defCard.mpCost || 0),
             basePower: Number(c.basePower) || 0,
             atkScale: Number(c.atkScale) || 1,
+            intScale: c.intScale !== undefined ? (Number(c.intScale) || 0) : (defCard.intScale || 0),
             baseShield: Number(c.baseShield) || 0,
             defScale: Number(c.defScale) || 1,
             chipDamage: Number(c.chipDamage) || 0,
@@ -1140,16 +1271,44 @@
             descZy: String(c.descZy || defCard.descZy || "")
           };
         });
-      // 若遠端試算表尚未補入新增的預設技能，自動保留內建技能
       DEFAULT_CARDS_SNAPSHOT.forEach((defCard) => {
-        if (!seenCardIds.has(defCard.id)) {
-          nextCards.push({ ...defCard });
-        }
+        if (!seenCardIds.has(defCard.id)) nextCards.push({ ...defCard });
       });
       if (nextCards.length) {
         CARDS.length = 0;
         nextCards.forEach((x) => CARDS.push(x));
       }
+    }
+
+    // 若試算表有獨立 Skills 分頁，同步覆寫對應技能設定（含 reqInt / mpCost / 破壞力）
+    if (Array.isArray(catalog.skills) && catalog.skills.length) {
+      catalog.skills.filter((s) => s && s.id).forEach((s) => {
+        const idx = CARDS.findIndex((c) => c.id === String(s.id));
+        const merged = {
+          id: String(s.id),
+          nameZy: String(s.nameZy || s.id),
+          type: String(s.type || "attack"),
+          art: String(s.art || "star"),
+          artUrl: s.iconUrl ? String(s.iconUrl) : "",
+          sfx: String(s.sfx || "fire"),
+          color: String(s.color || "gold"),
+          isSkill: true,
+          unlockStageId: s.unlockStageId ? String(s.unlockStageId) : (idx >= 0 ? CARDS[idx].unlockStageId : undefined),
+          reqInt: Number(s.reqInt) || 1,
+          mpCost: Number(s.mpCost) || 4,
+          basePower: Number(s.basePower) || 0,
+          atkScale: Number(s.atkScale) || 1.2,
+          intScale: Number(s.intScale) || 4,
+          baseShield: Number(s.baseShield) || 0,
+          defScale: Number(s.defScale) || 1.4,
+          chipDamage: Number(s.chipDamage) || 0,
+          baseHeal: Number(s.baseHeal) || 0,
+          hpScale: Number(s.hpScale) || 0.3,
+          descZy: String(s.descZy || "")
+        };
+        if (idx >= 0) CARDS[idx] = { ...CARDS[idx], ...merged };
+        else CARDS.push(merged);
+      });
     }
 
     if (Array.isArray(catalog.worlds) && catalog.worlds.length && Array.isArray(catalog.monsters) && catalog.monsters.length) {
@@ -1203,6 +1362,7 @@
   }
 
   window.GameData = {
+    ALL_SLOTS,
     EQUIPMENT,
     CARDS,
     WORLDS,
@@ -1211,10 +1371,12 @@
     DEFAULT_QUESTIONS,
     SUBJECT_LABELS,
     getItemById,
+    checkEquipRequirements,
     canEquipItem,
     getCardById,
     getSkills,
     getSkillByStageId,
+    canLearnSkill,
     getLearnedSkillIds,
     getActiveSkillIds,
     getWorldById,
@@ -1222,6 +1384,7 @@
     getTownStageById,
     getTownClearCount,
     expForNextLevel,
+    normalizePlayer,
     calcHeroStats,
     getHeroDeck,
     createDefaultPlayer,
