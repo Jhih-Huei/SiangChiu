@@ -84,14 +84,13 @@
     $("btn-open-wardrobe").innerHTML = "🛡️ " + zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]");
     $("btn-open-skills").innerHTML = "⚡ " + zy("技[ㄐㄧˋ]能[ㄋㄥˊ]樹[ㄕㄨˋ]");
     $("btn-logout-seat").innerHTML = "🔄 " + zy("換[ㄏㄨㄢˋ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]");
-    $("hub-world-heading").innerHTML = "🗺️ " + zy("選[ㄒㄩㄢˇ]擇[ㄗㄜˊ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]");
     $("btn-stages-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
     $("btn-wardrobe-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
     $("wardrobe-heading").innerHTML = "🛡️ " + zy("裝[ㄓㄨㄤ]備[ㄅㄟˋ]");
     $("btn-skills-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
-    $("skills-heading").innerHTML = "🌟 " + zy("技[ㄐㄧˋ]能[ㄋㄥˊ]樹[ㄕㄨˋ]與[ㄩˇ]配[ㄆㄟˋ]點[ㄉㄧㄢˇ]");
-    $("skills-alloc-heading").innerHTML = "📊 " + zy("四[ㄙˋ]大[ㄉㄚˋ]能[ㄋㄥˊ]力[ㄌㄧˋ]配[ㄆㄟˋ]點[ㄉㄧㄢˇ]");
-    $("skills-tree-heading").innerHTML = "⚡ " + zy("智[ㄓˋ]慧[ㄏㄨㄟˋ]技[ㄐㄧˋ]能[ㄋㄥˊ]樹[ㄕㄨˋ]");
+    $("skills-heading").innerHTML = "🌟 技能與配點";
+    $("skills-alloc-heading").innerHTML = "📊 配點";
+    $("skills-tree-heading").innerHTML = "⚡ 技能";
     $("wardrobe-style-label").innerHTML = zy("髮[ㄈㄚˇ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
     $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
     $("battle-hand-heading").innerHTML = "🃏 " + zy("手[ㄕㄡˇ]牌[ㄆㄞˊ]") + " (基礎＋技能・防禦自動減傷)";
@@ -903,8 +902,8 @@
     $("skills-points-title").innerHTML = p.isSuperAccount
       ? "👑 Super Account 全能力滿點・全技能解鎖"
       : (pts > 0
-        ? `🌟 ${zy(`剩[ㄕㄥˋ]餘[ㄩˊ]能[ㄋㄥˊ]力[ㄌㄧˋ]點[ㄉㄧㄢˇ]數[ㄕㄨˋ]：`)} <span style="color:#ff8787;">${pts} 點</span>`
-        : `⭐ ${zy("每[ㄇㄟˇ]次[ㄘˋ]升[ㄕㄥ]級[ㄐㄧˊ]可[ㄎㄜˇ]獲[ㄏㄨㄛˋ]得[ㄉㄜˊ] +1 能[ㄋㄥˊ]力[ㄌㄧˋ]點[ㄉㄧㄢˇ]數[ㄕㄨˋ]")}`);
+        ? `🌟 剩餘點數：<span style="color:#ff8787;">${pts} 點</span>`
+        : "⭐ 每次升級可獲得 +1 點");
     $("skills-points-hint").textContent = pts > 0
       ? "把點數加到「血量、魔力、智慧、力量」，就能學會強力技能與穿戴進階神裝！"
       : "去打怪練功累積經驗值升級，就能獲得新的點數喔！";
@@ -928,35 +927,49 @@
       const card = document.createElement("div");
       card.className = "parchment-box stat-alloc-card";
       card.innerHTML = `
-        <div class="stat-alloc-head">${def.icon} ${zy(def.labelZy)}</div>
+        <div class="stat-alloc-head">${def.icon} ${stripZy(def.labelZy)}</div>
         <div class="stat-alloc-val">${baseVal}${bonusNote ? `<span style="font-size:0.78rem;color:#2b8a3e;">${bonusNote}</span>` : ""}</div>
         <div class="stat-alloc-desc">${def.desc}</div>
-        <button class="px-btn ${pts > 0 ? "green" : "ghost"} sm" style="width:100%;" type="button" ${pts > 0 && !p.isSuperAccount ? "" : "disabled"}>
-          ➕ ${zy("點[ㄉㄧㄢˇ] 1 點[ㄉㄧㄢˇ]")}
-        </button>
+        <div style="display:flex;gap:6px;">
+          <button class="px-btn ${baseVal > 1 && !p.isSuperAccount ? "red" : "ghost"} sm" style="flex:1;font-size:1.3rem;" type="button" data-act="minus" ${baseVal > 1 && !p.isSuperAccount ? "" : "disabled"}>－</button>
+          <button class="px-btn ${pts > 0 && !p.isSuperAccount ? "green" : "ghost"} sm" style="flex:1;font-size:1.3rem;" type="button" data-act="plus" ${pts > 0 && !p.isSuperAccount ? "" : "disabled"}>＋</button>
+        </div>
       `;
 
-      card.querySelector("button").addEventListener("click", () => {
+      card.querySelector('[data-act="plus"]').addEventListener("click", () => {
         if (p.isSuperAccount || (p.statPoints || 0) <= 0) return;
         Audio.playSfx("levelup");
         p.statPoints -= 1;
         p.stats[def.key] = (p.stats[def.key] || 1) + 1;
         renderSkills();
         syncCurrentPlayer(true);
-        showToast(`${def.icon} ${stripZy(def.labelZy)} +1！目前 ${p.stats[def.key]} 點！`);
+      });
+      card.querySelector('[data-act="minus"]').addEventListener("click", () => {
+        if (p.isSuperAccount || (p.stats[def.key] || 1) <= 1) return;
+        Audio.playSfx("click");
+        p.stats[def.key] -= 1;
+        p.statPoints = (p.statPoints || 0) + 1;
+        renderSkills();
+        syncCurrentPlayer(true);
       });
 
       allocGrid.appendChild(card);
     });
 
-    // 智慧技能樹卡片
+    // 技能卡片：只顯示已取得的技能；能力值不足時灰色顯示
     const grid = $("skills-grid");
     grid.innerHTML = "";
 
-    allSkills.forEach((sk) => {
-      const isLearned = learnedSet.has(sk.id);
-      const isActive = isLearned && activeSet.has(sk.id);
-      const canLearn = !isLearned && Data.canLearnSkill(p, sk);
+    const ownedSkills = allSkills.filter((sk) => learnedSet.has(sk.id));
+    if (!ownedSkills.length) {
+      grid.innerHTML = `<div class="parchment-box" style="text-align:center;font-weight:800;">還沒有技能，快去打怪取得吧！</div>`;
+    }
+
+    ownedSkills.forEach((sk) => {
+      const isLearned = true;
+      const statOk = Data.canLearnSkill(p, sk);
+      const isActive = statOk && activeSet.has(sk.id);
+      const canLearn = false;
       const reqInt = Number(sk.reqInt) || 1;
       const mpCost = Number(sk.mpCost) || 0;
       const val = calcCardEffectValues(sk, stats);
@@ -967,22 +980,18 @@
       else if (sk.type === "heal") powerText = `💚 回血 +${val.heal}`;
 
       let statusHtml = "";
-      if (isLearned) {
-        statusHtml = isActive ? `✅ ${zy("戰[ㄓㄢˋ]鬥[ㄉㄡˋ]啟[ㄑㄧˇ]用[ㄩㄥˋ]中[ㄓㄨㄥ]")}` : `💤 ${zy("已[ㄧˇ]停[ㄊㄧㄥˊ]用[ㄩㄥˋ]（點[ㄉㄧㄢˇ]擊[ㄐㄧˊ]開[ㄎㄞ]啟[ㄑㄧˇ]）")}`;
-      } else if (canLearn) {
-        statusHtml = `✨ ${zy("智[ㄓˋ]慧[ㄏㄨㄟˋ]達[ㄉㄚˊ]標[ㄅㄧㄠ]！點[ㄉㄧㄢˇ]我[ㄨㄛˇ]學[ㄒㄩㄝˊ]會[ㄏㄨㄟˋ]！")}`;
-      } else {
+      if (!statOk) {
         const diff = Math.max(1, reqInt - stats.int);
-        const townTip = sk.unlockStageId === "town_writing_1" ? "（或新竹市書法學堂）" : "";
-        statusHtml = `🔒 需要智慧 ${reqInt}（還差 ${diff}）${townTip}`;
+        statusHtml = `🔒 智慧不足：需要 ${reqInt}（還差 ${diff}）`;
+      } else {
+        statusHtml = isActive ? "✅ 戰鬥啟用中" : "💤 已停用（點擊開啟）";
       }
 
       const card = document.createElement("button");
       card.type = "button";
       card.className = `skill-card card-${sk.color}` +
         (isActive ? " active" : "") +
-        (canLearn ? " learnable" : "") +
-        (!isLearned && !canLearn ? " locked" : "");
+        (!statOk ? " locked" : "");
       card.innerHTML = `
         <div class="card-art-frame">
           <canvas class="pixel-canvas card-art-canvas"></canvas>
@@ -1000,21 +1009,9 @@
       Art.drawCardArt(card.querySelector("canvas"), sk.artUrl || sk.art, sk.art);
 
       card.addEventListener("click", () => {
-        if (!isLearned) {
-          if (canLearn) {
-            Audio.playSfx("levelup");
-            if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
-            if (!p.learnedSkills.includes(sk.id)) p.learnedSkills.push(sk.id);
-            if (Array.isArray(p.disabledSkills)) {
-              p.disabledSkills = p.disabledSkills.filter((id) => id !== sk.id);
-            }
-            renderSkills();
-            syncCurrentPlayer(false);
-            showToast(`⚡ 恭喜學會「${stripZy(sk.nameZy)}」！戰鬥中可消耗 ${mpCost} MP 施放！`);
-          } else {
-            Audio.playSfx("pinErr");
-            showToast(`智慧需要達到 ${reqInt} 才能學會（目前智慧 ${stats.int}），快去升級點智慧吧！`);
-          }
+        if (!statOk) {
+          Audio.playSfx("pinErr");
+          showToast(`智慧需要達到 ${reqInt} 才能使用（目前智慧 ${stats.int}），快去配點吧！`);
           return;
         }
         Audio.playSfx("equip");

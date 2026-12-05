@@ -1077,7 +1077,7 @@
 
   function getActiveSkillIds(player) {
     const disabled = new Set(Array.isArray(player && player.disabledSkills) ? player.disabledSkills : []);
-    return getLearnedSkillIds(player).filter((id) => !disabled.has(id));
+    return getLearnedSkillIds(player).filter((id) => !disabled.has(id) && canLearnSkill(player, getCardById(id)));
   }
 
   // 裝備掉落機率：關卡可用 dropRate / extraDropRate (0~1) 覆寫，否則使用預設值
