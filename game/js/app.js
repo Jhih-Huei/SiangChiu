@@ -94,7 +94,7 @@
     $("skills-tree-heading").innerHTML = "⚡ " + zy("智[ㄓˋ]慧[ㄏㄨㄟˋ]技[ㄐㄧˋ]能[ㄋㄥˊ]樹[ㄕㄨˋ]");
     $("wardrobe-style-label").innerHTML = zy("髮[ㄈㄚˇ]型[ㄒㄧㄥˊ]與[ㄩˇ]髮[ㄈㄚˇ]色[ㄙㄜˋ]");
     $("btn-flee-battle").innerHTML = "🏃 " + zy("撤[ㄔㄜˋ]退[ㄊㄨㄟˋ]");
-    $("battle-hand-heading").innerHTML = "🃏 " + zy("基[ㄐㄧ]礎[ㄔㄨˇ]手[ㄕㄡˇ]牌[ㄆㄞˊ]") + " (0 MP・吃力量)";
+    $("battle-hand-heading").innerHTML = "🃏 " + zy("手[ㄕㄡˇ]牌[ㄆㄞˊ]") + " (基礎＋技能・防禦自動減傷)";
     $("battle-skills-heading").innerHTML = "⚡ " + zy("勇[ㄩㄥˇ]者[ㄓㄜˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]") + " (消耗魔力・高破壞力)";
     $("btn-town-back").innerHTML = "⬅️ " + zy("回[ㄏㄨㄟˊ]地[ㄉㄧˋ]圖[ㄊㄨˊ]");
     $("btn-hw-back").textContent = "⬅️ 回新竹市";
@@ -661,7 +661,7 @@
         ${rewardItems.slice(0, 2).map((rw, rIdx) => `
           <div class="stage-reward-box">
             <canvas class="pixel-canvas reward-icon-canvas" data-reward-idx="${rIdx}"></canvas>
-            <span>🎁 ${zy(`掉[ㄉㄧㄠˋ]落[ㄌㄨㄛˋ]：${rw.nameZy}`)}${rw.reqLevel > 1 ? ` (Lv.${rw.reqLevel})` : ""}</span>
+            <span>🎁 ${zy(`掉[ㄉㄧㄠˋ]落[ㄌㄨㄛˋ]：${rw.nameZy}`)}${rw.reqLevel > 1 ? ` (Lv.${rw.reqLevel})` : ""} ${(State.player.ownedItems || []).includes(rw.id) ? "✅" : `🎲${Math.round(Data.getDropRate(st, rw.id !== st.dropItem) * 100)}%`}</span>
           </div>
         `).join("")}
         ${rewardItems.length > 2 ? `<div style="font-size:0.84rem;font-weight:800;color:#8f3d23;">✨ 另外還會掉落 ${rewardItems.length - 2} 件傳說裝備！</div>` : ""}
@@ -1081,17 +1081,8 @@
   function dealNewHand() {
     const b = State.battle;
     const deck = Data.getHeroDeck(State.player);
-    const picked = [];
-    // 確保每回合至少有一張攻擊卡，讓小朋友每回合都能推進戰鬥
-    const attackCards = deck.filter((id) => Data.getCardById(id).type === "attack");
-    const firstAtk = attackCards[Math.floor(Math.random() * attackCards.length)];
-    if (firstAtk) picked.push(firstAtk);
-
-    const remaining = deck.filter((id) => !picked.includes(id));
-    remaining.sort(() => Math.random() - 0.5);
-    while (picked.length < 3 && remaining.length > 0) {
-      picked.push(remaining.shift());
-    }
+    // 基礎攻擊與技能混合，隨機抽 3 張；至少保留一張 0 魔力基礎攻擊，避免魔力不足卡關
+    const picked = ["hero_slash"];
     while (picked.length < 3) {
       picked.push(deck[Math.floor(Math.random() * deck.length)]);
     }
@@ -1175,10 +1166,14 @@
       else if (card.type === "shield") powerText = `🛡️ +${val.shield}`;
       else if (card.type === "heal") powerText = `❤️ +${val.heal}`;
 
+      const mpCost = Number(card.mpCost) || 0;
+      const enoughMp = b.heroMp >= mpCost;
+      if (mpCost > 0) powerText += ` 💧${mpCost}`;
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `battle-card card-${card.color}`;
-      btn.disabled = b.busy;
+      btn.disabled = b.busy || !enoughMp;
       btn.innerHTML = `
         <div class="card-art-frame">
           <canvas class="pixel-canvas card-art-canvas"></canvas>
@@ -1189,7 +1184,7 @@
       Art.drawCardArt(btn.querySelector("canvas"), card.artUrl || card.art, card.art);
 
       btn.addEventListener("click", () => {
-        if (b.busy) return;
+        if (b.busy || b.heroMp < mpCost) return;
         Audio.playSfx("card");
         openQuizForCard(card, idx);
       });
@@ -1198,6 +1193,11 @@
   }
 
   function renderBattleSkills() {
+    // 技能已併入隨機手牌，不再另外顯示技能列
+    const secEl = $("battle-skills-section");
+    if (secEl) secEl.style.display = "none";
+    return;
+    // eslint-disable-next-line no-unreachable
     const b = State.battle;
     const sec = $("battle-skills-section");
     const row = $("battle-skill-row");
@@ -1481,11 +1481,14 @@
       setTimeout(() => Audio.playSfx("levelup"), 700);
     }
 
-    // 處理裝備掉落
+    // 處理裝備掉落（機率性掉落，鼓勵重複挑戰）
     const droppedIds = [];
-    if (b.stage.dropItem) droppedIds.push(b.stage.dropItem);
+    const rollDrop = (id, isExtra) => {
+      if (Math.random() < Data.getDropRate(b.stage, isExtra)) droppedIds.push(id);
+    };
+    if (b.stage.dropItem) rollDrop(b.stage.dropItem, false);
     if (Array.isArray(b.stage.extraDrops)) {
-      b.stage.extraDrops.forEach((id) => droppedIds.push(id));
+      b.stage.extraDrops.forEach((id) => rollDrop(id, true));
     }
 
     const newItems = [];
@@ -1525,6 +1528,8 @@
     if (newItems.length) {
       bodyHtml += `<div style="font-weight:900;color:var(--gold);margin-bottom:8px;">🎁 ${zy("獲[ㄏㄨㄛˋ]得[ㄉㄜˊ]新[ㄒㄧㄣ]裝[ㄓㄨㄤ]備[ㄅㄟˋ]！")}</div>`;
       bodyHtml += `<div id="result-drops-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>`;
+    } else if (b.stage.dropItem || (b.stage.extraDrops || []).length) {
+      bodyHtml += `<div style="font-weight:900;color:#8f3d23;margin-bottom:8px;">🎲 ${zy("這[ㄓㄜˋ]次[ㄘˋ]沒[ㄇㄟˊ]有[ㄧㄡˇ]掉[ㄉㄧㄠˋ]寶[ㄅㄠˇ]，再[ㄗㄞˋ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]一[ㄧ]次[ㄘˋ]試[ㄕˋ]試[ㄕˋ]看[ㄎㄢˋ]！")}</div>`;
     }
 
     $("result-body").innerHTML = bodyHtml;

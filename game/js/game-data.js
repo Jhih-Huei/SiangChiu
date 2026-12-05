@@ -1080,9 +1080,21 @@
     return getLearnedSkillIds(player).filter((id) => !disabled.has(id));
   }
 
+  // 裝備掉落機率：關卡可用 dropRate / extraDropRate (0~1) 覆寫，否則使用預設值
+  function getDropRate(stage, isExtra) {
+    const override = Number(isExtra ? stage.extraDropRate : stage.dropRate);
+    if (override > 0) return Math.min(1, override);
+    if (isExtra) return stage.isBoss ? 0.25 : 0.15;
+    return stage.isBoss ? 0.5 : 0.35;
+  }
+
   function getHeroDeck(player) {
-    // 基礎三張 0 魔力戰鬥抽牌（攻擊力受「力量」影響）；技能另外於戰鬥技能列消耗魔力施放！
-    return ["hero_slash", "guard_shield", "heal_potion"];
+    // 手牌池：基礎攻擊 + 已啟用的技能（防禦為被動減傷、不出現防禦/護盾/回血卡）
+    const skills = getActiveSkillIds(player).filter((id) => {
+      const c = getCardById(id);
+      return c && c.type === "attack";
+    });
+    return ["hero_slash", ...skills];
   }
 
   function createDefaultPlayer(seatId, pin) {
@@ -1349,6 +1361,8 @@
             exp: Math.max(1, Number(m.exp) || 15),
             dropItem: m.dropItem ? String(m.dropItem) : undefined,
             extraDrops: Array.isArray(m.extraDrops) && m.extraDrops.length ? m.extraDrops : undefined,
+            dropRate: Number(m.dropRate) || undefined,
+            extraDropRate: Number(m.extraDropRate) || undefined,
             introZy: String(m.introZy || "")
           });
         });
@@ -1387,6 +1401,7 @@
     normalizePlayer,
     calcHeroStats,
     getHeroDeck,
+    getDropRate,
     createDefaultPlayer,
     createSuperAccount,
     applyRemoteCatalog
