@@ -1035,7 +1035,7 @@
     const maxHp = 20 + baseVit * 10 + (lv - 1) * 4 + gearHp;
     const maxMp = 6 + baseMp * 5 + gearMp;
     const atk = 3 + totalStr * 3 + (lv - 1) + gearAtk;
-    const def = 2 + Math.floor(baseVit * 0.6) + gearDef;
+    const def = 2 + gearDef;
 
     return { maxHp, maxMp, atk, def, vit: baseVit, mpStat: baseMp, baseInt, baseStr, int: totalInt, str: totalStr };
   }
