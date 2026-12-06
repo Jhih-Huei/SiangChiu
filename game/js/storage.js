@@ -142,15 +142,13 @@
       if (this.isCloudMode()) {
         const res = await this._callCloud({ action: "getSeatsSummary" });
         if (!res.ok) throw new Error(res.error || "讀取座號清單失敗");
-        if (res.catalog && window.GameData && window.GameData.applyRemoteCatalog) {
-          window.GameData.applyRemoteCatalog(res.catalog);
-        }
+        // 遊戲目錄（關卡、怪物、裝備、卡片、技能）以程式碼 game-data.js 為唯一資料來源，
+        // Google Sheets 僅供開發者檢視，以及同步 Players / Config / Questions。
         return {
           mode: "cloud",
           latencyMs: this.lastLatencyMs,
           seats: res.seats || [],
-          config: res.config || { unlockAll: false },
-          catalog: res.catalog || null
+          config: res.config || { unlockAll: false }
         };
       }
       const players = this._getLocalPlayers();
@@ -176,9 +174,6 @@
       if (this.isCloudMode()) {
         const res = await this._callCloud({ action: "verifyPlayer", seatId: Number(seatId), pin: String(pin) });
         if (!res.ok) return { ok: false, error: res.error || "密碼不對喔！", latencyMs: this.lastLatencyMs };
-        if (res.catalog && window.GameData && window.GameData.applyRemoteCatalog) {
-          window.GameData.applyRemoteCatalog(res.catalog);
-        }
         return {
           ok: true,
           player: res.player,
@@ -230,9 +225,6 @@
       if (this.isCloudMode()) {
         const res = await this._callCloud({ action: "gmLogin", gmPin: String(gmPin) });
         if (!res.ok) return { ok: false, error: res.error || "GM 密碼錯誤" };
-        if (res.catalog && window.GameData && window.GameData.applyRemoteCatalog) {
-          window.GameData.applyRemoteCatalog(res.catalog);
-        }
         return {
           ok: true,
           players: res.players || [],
