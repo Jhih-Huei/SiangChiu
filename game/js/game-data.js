@@ -329,7 +329,7 @@
     }
   ];
 
-  // ---- 五大世界與 14 道關卡 ----
+  // ---- 五大世界與各 10 道關卡（共 50 隻怪物） ----
   const WORLDS = [
     {
       id: "chinese",
@@ -351,7 +351,7 @@
           id: "zh_2",
           nameZy: "注[ㄓㄨˋ]音[ㄧㄣ]小[ㄒㄧㄠˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]",
           monsterId: "bat_zh",
-          hp: 30, atk: 6, exp: 26,
+          hp: 24, atk: 5, exp: 22,
           dropItem: "red_bandana",
           extraDrops: ["leather_gloves"],
           introZy: "愛[ㄞˋ]搗[ㄉㄠˇ]蛋[ㄉㄢˋ]的[˙ㄉㄜ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]飛[ㄈㄟ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]啦[˙ㄌㄚ]！"
@@ -361,9 +361,66 @@
           isBoss: true,
           nameZy: "文[ㄨㄣˊ]字[ㄗˋ]石[ㄕˊ]巨[ㄐㄩˋ]人[ㄖㄣˊ]",
           monsterId: "golem_zh",
-          hp: 46, atk: 8, exp: 42,
+          hp: 30, atk: 6, exp: 28,
           dropItem: "iron_sword",
-          introZy: "森[ㄙㄣ]林[ㄌㄧㄣˊ]頭[ㄊㄡˊ]目[ㄇㄨˋ]出[ㄔㄨ]現[ㄒㄧㄢˋ]了[˙ㄌㄜ]！答[ㄉㄚˊ]對[ㄉㄨㄟˋ]國[ㄍㄨㄛˊ]文[ㄨㄣˊ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]！"
+          introZy: "森[ㄙㄣ]林[ㄌㄧㄣˊ]小[ㄒㄧㄠˇ]頭[ㄊㄡˊ]目[ㄇㄨˋ]出[ㄔㄨ]現[ㄒㄧㄢˋ]了[˙ㄌㄜ]！答[ㄉㄚˊ]對[ㄉㄨㄟˋ]國[ㄍㄨㄛˊ]文[ㄨㄣˊ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]！"
+        },
+        {
+          id: "zh_4",
+          nameZy: "部[ㄅㄨˋ]首[ㄕㄡˇ]綠[ㄌㄩˋ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]",
+          monsterId: "slime_zh",
+          hp: 32, atk: 6, exp: 30,
+          dropItem: "wood_shield",
+          introZy: "喜[ㄒㄧˇ]歡[ㄏㄨㄢ]吃[ㄔ]部[ㄅㄨˋ]首[ㄕㄡˇ]的[˙ㄉㄜ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]跳[ㄊㄧㄠˋ]出[ㄔㄨ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "zh_5",
+          nameZy: "造[ㄗㄠˋ]詞[ㄘˊ]夜[ㄧㄝˋ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]",
+          monsterId: "bat_zh",
+          hp: 35, atk: 7, exp: 32,
+          dropItem: "leather_gloves",
+          introZy: "夜[ㄧㄝˋ]晚[ㄨㄢˇ]的[˙ㄉㄜ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]想[ㄒㄧㄤˇ]考[ㄎㄠˇ]你[ㄋㄧˇ]詞[ㄘˊ]語[ㄩˇ]喔[ㄛ]！"
+        },
+        {
+          id: "zh_6",
+          nameZy: "聲[ㄕㄥ]調[ㄉㄧㄠˋ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]",
+          monsterId: "fox_en",
+          hp: 38, atk: 7, exp: 34,
+          dropItem: "red_bandana",
+          introZy: "一[ㄧ]聲[ㄕㄥ]二[ㄦˋ]聲[ㄕㄥ]三[ㄙㄢ]聲[ㄕㄥ]四[ㄙˋ]聲[ㄕㄥ]，別[ㄅㄧㄝˊ]搞[ㄍㄠˇ]混[ㄏㄨㄣˋ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "zh_7",
+          nameZy: "成[ㄔㄥˊ]語[ㄩˇ]石[ㄕˊ]頭[˙ㄊㄡ]怪[ㄍㄨㄞˋ]",
+          monsterId: "rock_math",
+          hp: 40, atk: 8, exp: 36,
+          dropItem: "iron_sword",
+          introZy: "背[ㄅㄟˋ]著[˙ㄓㄜ]成[ㄔㄥˊ]語[ㄩˇ]的[˙ㄉㄜ]石[ㄕˊ]頭[˙ㄊㄡ]怪[ㄍㄨㄞˋ]擋[ㄉㄤˇ]在[ㄗㄞˋ]前[ㄑㄧㄢˊ]面[ㄇㄧㄢˋ]！"
+        },
+        {
+          id: "zh_8",
+          nameZy: "筆[ㄅㄧˇ]畫[ㄏㄨㄚˋ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]",
+          monsterId: "owl_en",
+          hp: 42, atk: 8, exp: 38,
+          dropItem: "wizard_hat",
+          introZy: "樹[ㄕㄨˋ]梢[ㄕㄠ]上[ㄕㄤˋ]的[˙ㄉㄜ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]正[ㄓㄥˋ]在[ㄗㄞˋ]數[ㄕㄨˇ]筆[ㄅㄧˇ]畫[ㄏㄨㄚˋ]！"
+        },
+        {
+          id: "zh_9",
+          nameZy: "古[ㄍㄨˇ]詩[ㄕ]樹[ㄕㄨˋ]精[ㄐㄧㄥ]靈[ㄌㄧㄥˊ]",
+          monsterId: "tree_sci",
+          hp: 44, atk: 8, exp: 40,
+          dropItem: "iron_sword",
+          introZy: "會[ㄏㄨㄟˋ]吟[ㄧㄣˊ]詩[ㄕ]的[˙ㄉㄜ]大[ㄉㄚˋ]樹[ㄕㄨˋ]精[ㄐㄧㄥ]靈[ㄌㄧㄥˊ]發[ㄈㄚ]出[ㄔㄨ]挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]！"
+        },
+        {
+          id: "zh_10",
+          isBoss: true,
+          nameZy: "國[ㄍㄨㄛˊ]文[ㄨㄣˊ]大[ㄉㄚˋ]石[ㄕˊ]巨[ㄐㄩˋ]人[ㄖㄣˊ]",
+          monsterId: "golem_zh",
+          hp: 48, atk: 9, exp: 45,
+          dropItem: "iron_sword",
+          introZy: "森[ㄙㄣ]林[ㄌㄧㄣˊ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]頭[ㄊㄡˊ]目[ㄇㄨˋ]登[ㄉㄥ]場[ㄔㄤˇ]！用[ㄩㄥˋ]國[ㄍㄨㄛˊ]文[ㄨㄣˊ]知[ㄓ]識[ㄕˋ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]！"
         }
       ]
     },
@@ -387,7 +444,7 @@
           id: "en_2",
           nameZy: "單[ㄉㄢ]字[ㄗˋ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]",
           monsterId: "fox_en",
-          hp: 34, atk: 7, exp: 30,
+          hp: 26, atk: 6, exp: 24,
           dropItem: "straw_hat",
           extraDrops: ["swift_boots"],
           introZy: "機[ㄐㄧ]靈[ㄌㄧㄥˊ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]要[ㄧㄠˋ]考[ㄎㄠˇ]你[ㄋㄧˇ]英[ㄧㄥ]文[ㄨㄣˊ]喔[ㄛ]！"
@@ -397,9 +454,66 @@
           isBoss: true,
           nameZy: "ABC 貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]王[ㄨㄤˊ]",
           monsterId: "owl_en",
-          hp: 50, atk: 9, exp: 48,
+          hp: 32, atk: 7, exp: 30,
           dropItem: "red_cape",
-          introZy: "草[ㄘㄠˇ]原[ㄩㄢˊ]頭[ㄊㄡˊ]目[ㄇㄨˋ]展[ㄓㄢˇ]開[ㄎㄞ]翅[ㄔˋ]膀[ㄅㄤˇ]！準[ㄓㄨㄣˇ]備[ㄅㄟˋ]迎[ㄧㄥˊ]戰[ㄓㄢˋ]！"
+          introZy: "草[ㄘㄠˇ]原[ㄩㄢˊ]小[ㄒㄧㄠˇ]頭[ㄊㄡˊ]目[ㄇㄨˋ]展[ㄓㄢˇ]開[ㄎㄞ]翅[ㄔˋ]膀[ㄅㄤˇ]！準[ㄓㄨㄣˇ]備[ㄅㄟˋ]迎[ㄧㄥˊ]戰[ㄓㄢˋ]！"
+        },
+        {
+          id: "en_4",
+          nameZy: "拼[ㄆㄧㄣ]音[ㄧㄣ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]",
+          monsterId: "slime_en",
+          hp: 35, atk: 7, exp: 32,
+          dropItem: "leather_vest",
+          introZy: "愛[ㄞˋ]拼[ㄆㄧㄣ]單[ㄉㄢ]字[ㄗˋ]的[˙ㄉㄜ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]滾[ㄍㄨㄣˇ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "en_5",
+          nameZy: "動[ㄉㄨㄥˋ]詞[ㄘˊ]小[ㄒㄧㄠˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]",
+          monsterId: "bat_zh",
+          hp: 38, atk: 7, exp: 34,
+          dropItem: "swift_boots",
+          introZy: "Run! Jump! Fly! 小[ㄒㄧㄠˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]飛[ㄈㄟ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]啦[˙ㄌㄚ]！"
+        },
+        {
+          id: "en_6",
+          nameZy: "顏[ㄧㄢˊ]色[ㄙㄜˋ]小[ㄒㄧㄠˇ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]",
+          monsterId: "crab_sci",
+          hp: 40, atk: 8, exp: 36,
+          dropItem: "straw_hat",
+          introZy: "Red, Blue, Yellow! 小[ㄒㄧㄠˇ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]揮[ㄏㄨㄟ]舞[ㄨˇ]大[ㄉㄚˋ]螯[ㄠˊ]！"
+        },
+        {
+          id: "en_7",
+          nameZy: "數[ㄕㄨˋ]字[ㄗˋ]小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]",
+          monsterId: "fox_en",
+          hp: 42, atk: 8, exp: 38,
+          dropItem: "red_cape",
+          introZy: "One, Two, Three! 小[ㄒㄧㄠˇ]狐[ㄏㄨˊ]狸[ㄌㄧˊ]出[ㄔㄨ]題[ㄊㄧˊ]啦[˙ㄌㄚ]！"
+        },
+        {
+          id: "en_8",
+          nameZy: "水[ㄕㄨㄟˇ]果[ㄍㄨㄛˇ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]",
+          monsterId: "jelly_sci",
+          hp: 45, atk: 8, exp: 42,
+          dropItem: "swift_boots",
+          introZy: "Apple, Banana! 飄[ㄆㄧㄠ]浮[ㄈㄨˊ]的[˙ㄉㄜ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "en_9",
+          nameZy: "句[ㄐㄩˋ]型[ㄒㄧㄥˊ]小[ㄒㄧㄠˇ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]",
+          monsterId: "dragon_math",
+          hp: 48, atk: 9, exp: 45,
+          dropItem: "red_cape",
+          introZy: "How are you? 小[ㄒㄧㄠˇ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]準[ㄓㄨㄣˇ]備[ㄅㄟˋ]好[ㄏㄠˇ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "en_10",
+          isBoss: true,
+          nameZy: "英[ㄧㄥ]文[ㄨㄣˊ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]大[ㄉㄚˋ]王[ㄨㄤˊ]",
+          monsterId: "owl_en",
+          hp: 52, atk: 9, exp: 50,
+          dropItem: "red_cape",
+          introZy: "草[ㄘㄠˇ]原[ㄩㄢˊ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]大[ㄉㄚˋ]王[ㄨㄤˊ]降[ㄐㄧㄤˋ]臨[ㄌㄧㄣˊ]！"
         }
       ]
     },
@@ -423,7 +537,7 @@
           id: "ma_2",
           nameZy: "減[ㄐㄧㄢˇ]法[ㄈㄚˇ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]",
           monsterId: "rock_math",
-          hp: 38, atk: 8, exp: 34,
+          hp: 30, atk: 7, exp: 28,
           dropItem: "iron_helm",
           extraDrops: ["knight_gauntlets"],
           introZy: "硬[ㄧㄥˋ]邦[ㄅㄤ]邦[ㄅㄤ]的[˙ㄉㄜ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]滾[ㄍㄨㄣˇ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
@@ -433,9 +547,66 @@
           isBoss: true,
           nameZy: "數[ㄕㄨˋ]字[ㄗˋ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]王[ㄨㄤˊ]",
           monsterId: "lava_math",
-          hp: 58, atk: 10, exp: 55,
+          hp: 36, atk: 8, exp: 35,
           dropItem: "flame_sword",
-          introZy: "火[ㄏㄨㄛˇ]山[ㄕㄢ]頭[ㄊㄡˊ]目[ㄇㄨˋ]降[ㄐㄧㄤˋ]臨[ㄌㄧㄣˊ]！打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]拿[ㄋㄚˊ]烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]！"
+          introZy: "火[ㄏㄨㄛˇ]山[ㄕㄢ]小[ㄒㄧㄠˇ]頭[ㄊㄡˊ]目[ㄇㄨˋ]降[ㄐㄧㄤˋ]臨[ㄌㄧㄣˊ]！打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]拿[ㄋㄚˊ]烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]大[ㄉㄚˋ]劍[ㄐㄧㄢˋ]！"
+        },
+        {
+          id: "ma_4",
+          nameZy: "連[ㄌㄧㄢˊ]加[ㄐㄧㄚ]史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]",
+          monsterId: "slime_zh",
+          hp: 39, atk: 8, exp: 38,
+          dropItem: "iron_shield",
+          introZy: "1+2+3 是[ㄕˋ]多[ㄉㄨㄛ]少[ㄕㄠˇ]呢[˙ㄋㄜ]？史[ㄕˇ]萊[ㄌㄞˊ]姆[ㄇㄨˇ]問[ㄨㄣˋ]你[ㄋㄧˇ]喔[ㄛ]！"
+        },
+        {
+          id: "ma_5",
+          nameZy: "連[ㄌㄧㄢˊ]減[ㄐㄧㄢˇ]小[ㄒㄧㄠˇ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]",
+          monsterId: "dragon_math",
+          hp: 42, atk: 8, exp: 40,
+          dropItem: "knight_gauntlets",
+          introZy: "噴[ㄆㄣ]火[ㄏㄨㄛˇ]龍[ㄌㄨㄥˊ]把[ㄅㄚˇ]數[ㄕㄨˋ]字[ㄗˋ]變[ㄅㄧㄢˋ]小[ㄒㄧㄠˇ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "ma_6",
+          nameZy: "乘[ㄔㄥˊ]法[ㄈㄚˇ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]",
+          monsterId: "rock_math",
+          hp: 46, atk: 9, exp: 44,
+          dropItem: "iron_helm",
+          introZy: "九[ㄐㄧㄡˇ]九[ㄐㄧㄡˇ]乘[ㄔㄥˊ]法[ㄈㄚˇ]表[ㄅㄧㄠˇ]的[˙ㄉㄜ]考[ㄎㄠˇ]驗[ㄧㄢˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "ma_7",
+          nameZy: "時[ㄕˊ]鐘[ㄓㄨㄥ]石[ㄕˊ]巨[ㄐㄩˋ]人[ㄖㄣˊ]",
+          monsterId: "golem_zh",
+          hp: 49, atk: 9, exp: 48,
+          dropItem: "flame_sword",
+          introZy: "滴[ㄉㄧ]答[ㄉㄚ]滴[ㄉㄧ]答[ㄉㄚ]，現[ㄒㄧㄢˋ]在[ㄗㄞˋ]幾[ㄐㄧˇ]點[ㄉㄧㄢˇ]幾[ㄐㄧˇ]分[ㄈㄣ]？"
+        },
+        {
+          id: "ma_8",
+          nameZy: "幾[ㄐㄧˇ]何[ㄏㄜˊ]小[ㄒㄧㄠˇ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]",
+          monsterId: "crab_sci",
+          hp: 52, atk: 9, exp: 50,
+          dropItem: "knight_gauntlets",
+          introZy: "三[ㄙㄢ]角[ㄐㄧㄠˇ]形[ㄒㄧㄥˊ]跟[ㄍㄣ]正[ㄓㄥˋ]方[ㄈㄤ]形[ㄒㄧㄥˊ]，哪[ㄋㄚˇ]個[˙ㄍㄜ]邊[ㄅㄧㄢ]多[ㄉㄨㄛ]？"
+        },
+        {
+          id: "ma_9",
+          nameZy: "心[ㄒㄧㄣ]算[ㄙㄨㄢˋ]暗[ㄢˋ]黑[ㄏㄟ]騎[ㄑㄧˊ]士[ㄕˋ]",
+          monsterId: "knight_boss",
+          hp: 55, atk: 10, exp: 52,
+          dropItem: "flame_sword",
+          introZy: "快[ㄎㄨㄞˋ]速[ㄙㄨˋ]心[ㄒㄧㄣ]算[ㄙㄨㄢˋ]的[˙ㄉㄜ]騎[ㄑㄧˊ]士[ㄕˋ]擋[ㄉㄤˇ]住[ㄓㄨˋ]去[ㄑㄩˋ]路[ㄌㄨˋ]！"
+        },
+        {
+          id: "ma_10",
+          isBoss: true,
+          nameZy: "火[ㄏㄨㄛˇ]山[ㄕㄢ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]",
+          monsterId: "lava_math",
+          hp: 60, atk: 10, exp: 58,
+          dropItem: "flame_sword",
+          introZy: "數[ㄕㄨˋ]學[ㄒㄩㄝˊ]火[ㄏㄨㄛˇ]山[ㄕㄢ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！"
         }
       ]
     },
@@ -459,7 +630,7 @@
           id: "sc_2",
           nameZy: "雷[ㄌㄟˊ]雲[ㄩㄣˊ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]",
           monsterId: "jelly_sci",
-          hp: 40, atk: 8, exp: 36,
+          hp: 32, atk: 7, exp: 30,
           dropItem: "wizard_hat",
           extraDrops: ["star_boots"],
           introZy: "閃[ㄕㄢˇ]著[˙ㄓㄜ]藍[ㄌㄢˊ]光[ㄍㄨㄤ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]飄[ㄆㄧㄠ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
@@ -469,9 +640,66 @@
           isBoss: true,
           nameZy: "四[ㄙˋ]季[ㄐㄧˋ]大[ㄉㄚˋ]樹[ㄕㄨˋ]精[ㄐㄧㄥ]",
           monsterId: "tree_sci",
-          hp: 62, atk: 11, exp: 60,
+          hp: 38, atk: 8, exp: 36,
           dropItem: "thunder_wand",
           introZy: "海[ㄏㄞˇ]岸[ㄢˋ]守[ㄕㄡˇ]護[ㄏㄨˋ]神[ㄕㄣˊ]樹[ㄕㄨˋ]考[ㄎㄠˇ]驗[ㄧㄢˋ]你[ㄋㄧˇ]的[˙ㄉㄜ]自[ㄗˋ]然[ㄖㄢˊ]知[ㄓ]識[ㄕˋ]！"
+        },
+        {
+          id: "sc_4",
+          nameZy: "貝[ㄅㄟˋ]殼[ㄎㄜˊ]小[ㄒㄧㄠˇ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]",
+          monsterId: "crab_sci",
+          hp: 42, atk: 8, exp: 40,
+          dropItem: "silver_armor",
+          introZy: "背[ㄅㄟ]著[˙ㄓㄜ]漂[ㄆㄧㄠ]亮[ㄌㄧㄤˋ]貝[ㄅㄟˋ]殼[ㄎㄜˊ]的[˙ㄉㄜ]螃[ㄆㄤˊ]蟹[ㄒㄧㄝˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "sc_5",
+          nameZy: "電[ㄉㄧㄢˋ]光[ㄍㄨㄤ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]",
+          monsterId: "jelly_sci",
+          hp: 45, atk: 9, exp: 44,
+          dropItem: "star_boots",
+          introZy: "滋[ㄗ]滋[ㄗ]作[ㄗㄨㄛˋ]響[ㄒㄧㄤˇ]的[˙ㄉㄜ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]發[ㄈㄚ]出[ㄔㄨ]電[ㄉㄧㄢˋ]光[ㄍㄨㄤ]！"
+        },
+        {
+          id: "sc_6",
+          nameZy: "海[ㄏㄞˇ]風[ㄈㄥ]小[ㄒㄧㄠˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]",
+          monsterId: "bat_zh",
+          hp: 48, atk: 9, exp: 46,
+          dropItem: "wizard_hat",
+          introZy: "乘[ㄔㄥˊ]著[˙ㄓㄜ]海[ㄏㄞˇ]風[ㄈㄥ]飛[ㄈㄟ]翔[ㄒㄧㄤˊ]的[˙ㄉㄜ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]！"
+        },
+        {
+          id: "sc_7",
+          nameZy: "潮[ㄔㄠˊ]汐[ㄒㄧˋ]岩[ㄧㄢˊ]石[ㄕˊ]怪[ㄍㄨㄞˋ]",
+          monsterId: "rock_math",
+          hp: 52, atk: 10, exp: 50,
+          dropItem: "silver_armor",
+          introZy: "海[ㄏㄞˇ]邊[ㄅㄧㄢ]的[˙ㄉㄜ]礁[ㄐㄧㄠ]石[ㄕˊ]動[ㄉㄨㄥˋ]起[ㄑㄧˇ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "sc_8",
+          nameZy: "天[ㄊㄧㄢ]氣[ㄑㄧˋ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]",
+          monsterId: "owl_en",
+          hp: 55, atk: 10, exp: 54,
+          dropItem: "star_boots",
+          introZy: "晴[ㄑㄧㄥˊ]天[ㄊㄧㄢ]雨[ㄩˇ]天[ㄊㄧㄢ]，貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]都[ㄉㄡ]知[ㄓ]道[ㄉㄠˋ]！"
+        },
+        {
+          id: "sc_9",
+          nameZy: "星[ㄒㄧㄥ]空[ㄎㄨㄥ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]怪[ㄍㄨㄞˋ]",
+          monsterId: "lava_math",
+          hp: 58, atk: 10, exp: 56,
+          dropItem: "thunder_wand",
+          introZy: "地[ㄉㄧˋ]球[ㄑㄧㄡˊ]與[ㄩˇ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]的[˙ㄉㄜ]奧[ㄠˋ]秘[ㄇㄧˋ]考[ㄎㄠˇ]驗[ㄧㄢˋ]！"
+        },
+        {
+          id: "sc_10",
+          isBoss: true,
+          nameZy: "海[ㄏㄞˇ]岸[ㄢˋ]古[ㄍㄨˇ]老[ㄌㄠˇ]大[ㄉㄚˋ]樹[ㄕㄨˋ]王[ㄨㄤˊ]",
+          monsterId: "tree_sci",
+          hp: 64, atk: 11, exp: 62,
+          dropItem: "thunder_wand",
+          introZy: "自[ㄗˋ]然[ㄖㄢˊ]海[ㄏㄞˇ]岸[ㄢˋ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]守[ㄕㄡˇ]護[ㄏㄨˋ]神[ㄕㄣˊ]樹[ㄕㄨˋ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！"
         }
       ]
     },
@@ -489,10 +717,76 @@
           isBoss: true,
           nameZy: "暗[ㄢˋ]黑[ㄏㄟ]騎[ㄑㄧˊ]士[ㄕˋ]",
           monsterId: "knight_boss",
-          hp: 80, atk: 12, exp: 80,
+          hp: 68, atk: 11, exp: 68,
           dropItem: "holy_shield",
           extraDrops: ["star_robe", "star_cape", "dragon_gauntlets"],
           introZy: "魔[ㄇㄛˊ]王[ㄨㄤˊ]城[ㄔㄥˊ]的[˙ㄉㄜ]守[ㄕㄡˇ]門[ㄇㄣˊ]騎[ㄑㄧˊ]士[ㄕˋ]擋[ㄉㄤˇ]住[ㄓㄨˋ]去[ㄑㄩˋ]路[ㄌㄨˋ]！"
+        },
+        {
+          id: "boss_2",
+          nameZy: "城[ㄔㄥˊ]堡[ㄅㄠˇ]魔[ㄇㄛˊ]法[ㄈㄚˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]",
+          monsterId: "bat_zh",
+          hp: 72, atk: 11, exp: 72,
+          dropItem: "star_robe",
+          introZy: "城[ㄔㄥˊ]堡[ㄅㄠˇ]走[ㄗㄡˇ]廊[ㄌㄤˊ]飛[ㄈㄟ]出[ㄔㄨ]了[˙ㄌㄜ]魔[ㄇㄛˊ]法[ㄈㄚˇ]蝙[ㄅㄧㄢ]蝠[ㄈㄨˊ]！"
+        },
+        {
+          id: "boss_3",
+          nameZy: "魔[ㄇㄛˊ]導[ㄉㄠˇ]小[ㄒㄧㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]",
+          monsterId: "jelly_sci",
+          hp: 76, atk: 12, exp: 76,
+          dropItem: "star_cape",
+          introZy: "散[ㄙㄢˋ]發[ㄈㄚ]紫[ㄗˇ]光[ㄍㄨㄤ]的[˙ㄉㄜ]魔[ㄇㄛˊ]導[ㄉㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]飄[ㄆㄧㄠ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "boss_4",
+          nameZy: "黑[ㄏㄟ]曜[ㄧㄠˋ]石[ㄕˊ]巨[ㄐㄩˋ]人[ㄖㄣˊ]",
+          monsterId: "golem_zh",
+          hp: 82, atk: 12, exp: 82,
+          dropItem: "dragon_gauntlets",
+          introZy: "巨[ㄐㄩˋ]大[ㄉㄚˋ]的[˙ㄉㄜ]黑[ㄏㄟ]曜[ㄧㄠˋ]石[ㄕˊ]守[ㄕㄡˇ]衛[ㄨㄟˋ]擋[ㄉㄤˇ]在[ㄗㄞˋ]大[ㄉㄚˋ]廳[ㄊㄧㄥ]！"
+        },
+        {
+          id: "boss_5",
+          nameZy: "烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]魔[ㄇㄛˊ]龍[ㄌㄨㄥˊ]",
+          monsterId: "dragon_math",
+          hp: 88, atk: 12, exp: 88,
+          dropItem: "holy_shield",
+          introZy: "城[ㄔㄥˊ]堡[ㄅㄠˇ]飼[ㄙˋ]養[ㄧㄤˇ]的[˙ㄉㄜ]烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]魔[ㄇㄛˊ]龍[ㄌㄨㄥˊ]咆[ㄆㄠˊ]哮[ㄒㄧㄠ]著[˙ㄓㄜ]！"
+        },
+        {
+          id: "boss_6",
+          nameZy: "暗[ㄢˋ]夜[ㄧㄝˋ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]",
+          monsterId: "owl_en",
+          hp: 94, atk: 13, exp: 95,
+          dropItem: "star_robe",
+          introZy: "聰[ㄘㄨㄥ]明[ㄇㄧㄥˊ]的[˙ㄉㄜ]暗[ㄢˋ]夜[ㄧㄝˋ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]出[ㄔㄨ]現[ㄒㄧㄢˋ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "boss_7",
+          nameZy: "熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]魔[ㄇㄛˊ]像[ㄒㄧㄤˋ]",
+          monsterId: "lava_math",
+          hp: 100, atk: 13, exp: 102,
+          dropItem: "star_cape",
+          introZy: "熾[ㄔˋ]熱[ㄖㄜˋ]的[˙ㄉㄜ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]魔[ㄇㄛˊ]像[ㄒㄧㄤˋ]從[ㄘㄨㄥˊ]地[ㄉㄧˋ]底[ㄉㄧˇ]升[ㄕㄥ]起[ㄑㄧˇ]！"
+        },
+        {
+          id: "boss_8",
+          nameZy: "枯[ㄎㄨ]木[ㄇㄨˋ]魔[ㄇㄛˊ]樹[ㄕㄨˋ]王[ㄨㄤˊ]",
+          monsterId: "tree_sci",
+          hp: 106, atk: 14, exp: 110,
+          dropItem: "dragon_gauntlets",
+          introZy: "城[ㄔㄥˊ]堡[ㄅㄠˇ]中[ㄓㄨㄥ]庭[ㄊㄧㄥˊ]的[˙ㄉㄜ]魔[ㄇㄛˊ]樹[ㄕㄨˋ]王[ㄨㄤˊ]甦[ㄙㄨ]醒[ㄒㄧㄥˇ]了[˙ㄌㄜ]！"
+        },
+        {
+          id: "boss_9",
+          isBoss: true,
+          nameZy: "魔[ㄇㄛˊ]王[ㄨㄤˊ]親[ㄑㄧㄣ]衛[ㄨㄟˋ]騎[ㄑㄧˊ]士[ㄕˋ]",
+          monsterId: "knight_boss",
+          hp: 112, atk: 14, exp: 120,
+          dropItem: "holy_shield",
+          extraDrops: ["star_blade", "dragon_armor"],
+          introZy: "大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]親[ㄑㄧㄣ]衛[ㄨㄟˋ]騎[ㄑㄧˊ]士[ㄕˋ]！"
         },
         {
           id: "boss_final",

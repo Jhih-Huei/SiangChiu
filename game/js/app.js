@@ -650,7 +650,7 @@
           ${st.isBoss ? `<span class="stage-boss-tag">👑 ${zy(st.isFinalBoss ? "大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]" : "頭[ㄊㄡˊ]目[ㄇㄨˋ]")}</span>` : ""}
           ${isCleared ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ 已通關</span>` : ""}
         </div>
-        <div class="stage-sprite-box">
+        <div class="stage-sprite-box" role="button" tabindex="0" style="cursor:pointer;" title="${st.nameZy.replace(/\[.*?\]/g, "")}">
           <canvas class="pixel-canvas stage-monster-canvas"></canvas>
         </div>
         <div style="font-size:1.25rem;font-weight:900;">${zy(st.nameZy)}</div>
@@ -664,9 +664,6 @@
           </div>
         `).join("")}
         ${rewardItems.length > 2 ? `<div style="font-size:0.84rem;font-weight:800;color:#8f3d23;">✨ 另外還會掉落 ${rewardItems.length - 2} 件傳說裝備！</div>` : ""}
-        <button class="px-btn ${st.isBoss ? "red" : "green"} lg" style="width:100%;" type="button">
-          ⚔️ ${zy("挑[ㄊㄧㄠˇ]戰[ㄓㄢˋ]！")}
-        </button>
       `;
 
       Art.drawMonster(card.querySelector(".stage-monster-canvas"), st.spriteUrl || st.monsterId, st.monsterId);
@@ -675,9 +672,17 @@
         if (cvs) Art.drawItemIcon(cvs, rw.iconUrl || rw.id, rw.id);
       });
 
-      card.querySelector("button").addEventListener("click", () => {
+      const spriteBox = card.querySelector(".stage-sprite-box");
+      const enterStage = () => {
         Audio.playSfx("card");
         startBattle(world, st);
+      };
+      spriteBox.addEventListener("click", enterStage);
+      spriteBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          enterStage();
+        }
       });
 
       list.appendChild(card);
