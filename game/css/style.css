@@ -2486,3 +2486,151 @@ canvas.pixel-canvas {
 }
 
 .battle-log-box:empty { display: none; }
+
+/* =====================================================
+   畫面 8：火眼辨字館（錯別字二選一）
+   ===================================================== */
+.typo-sentence-box {
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.75;
+  text-align: center;
+  padding: 18px 14px;
+  letter-spacing: 0.04em;
+}
+
+.typo-blank {
+  display: inline-block;
+  min-width: 2.2em;
+  padding: 0 8px;
+  margin: 0 4px;
+  border-bottom: 4px solid var(--gold);
+  color: var(--gold);
+  font-weight: 900;
+  text-align: center;
+}
+
+.typo-blank.filled-correct {
+  color: #8ce99a;
+  border-bottom-color: #8ce99a;
+}
+
+.typo-blank.filled-wrong {
+  color: #ffa8a8;
+  border-bottom-color: #ffa8a8;
+}
+
+.typo-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 220px));
+  justify-content: center;
+  gap: 20px;
+  margin: 18px auto;
+  width: 100%;
+}
+
+.typo-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  font-size: clamp(2.8rem, 7vw, 3.8rem);
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(180deg, #2d4270 0%, #1c2b4d 100%);
+  border: 4px solid #7aa2f7;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 #10192e, 0 10px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.typo-choice-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #375188 0%, #243660 100%);
+}
+
+.typo-choice-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #10192e;
+}
+
+.typo-choice-btn.correct {
+  background: linear-gradient(180deg, #2b8a3e 0%, #1e632c 100%);
+  border-color: #8ce99a;
+  color: #ffffff;
+}
+
+.typo-choice-btn.wrong {
+  background: linear-gradient(180deg, #c92a2a 0%, #8a1c1c 100%);
+  border-color: #ffa8a8;
+  color: #ffffff;
+}
+
+.typo-choice-btn:disabled {
+  cursor: default;
+  opacity: 0.92;
+}
+
+/* =====================================================
+   畫面 9：圈注音擂台（圈出國字的正確注音）
+   ===================================================== */
+.zy-target-char {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 0 4px;
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  background: rgba(255, 212, 59, 0.16);
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.zy-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(96px, 165px));
+  justify-content: center;
+  gap: 18px;
+  margin: 18px auto;
+  width: 100%;
+}
+
+.zy-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 104px;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(180deg, #2d4270 0%, #1c2b4d 100%);
+  border: 4px solid #7aa2f7;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 #10192e, 0 10px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.zy-choice-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #375188 0%, #243660 100%);
+}
+
+.zy-choice-btn.correct {
+  background: linear-gradient(180deg, #2b8a3e 0%, #1e632c 100%);
+  border-color: #8ce99a;
+  box-shadow: 0 0 0 4px rgba(140, 233, 154, 0.35), 0 6px 0 #14441e;
+}
+
+.zy-choice-btn.wrong {
+  background: linear-gradient(180deg, #c92a2a 0%, #8a1c1c 100%);
+  border-color: #ffa8a8;
+}
+
+.zy-choice-btn:disabled {
+  cursor: default;
+  opacity: 0.92;
+}

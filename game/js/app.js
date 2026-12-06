@@ -1716,7 +1716,7 @@
         <div class="town-stage-icon">${st.icon || "🏮"}</div>
         <div class="town-stage-title">${escapeHtml(stageName)}</div>
         <div class="town-stage-desc">${escapeHtml(stageDesc)}</div>
-        ${isAvailable && st.minigameType === "handwriting" ? `
+        ${isAvailable && (st.minigameType === "handwriting" || st.minigameType === "typo_choice" || st.minigameType === "zhuyin_choice" || st.minigameType === "polyphone_choice") ? `
           <div class="town-progress-pill ${isRewardClaimed ? "done" : ""}">
             🏆 破關進度：${clearCount} / ${reqClears}
           </div>
@@ -1729,7 +1729,13 @@
         ` : ""}
         <button class="px-btn ${isAvailable ? "orange" : "ghost"} lg" style="width:100%;" type="button" ${isAvailable ? "" : "disabled"}>
           ${isAvailable
-            ? (isRewardClaimed ? "✍️ 繼續練習" : "✍️ 開始寫字！")
+            ? (st.minigameType === "typo_choice"
+                ? (isRewardClaimed ? "🔍 繼續練習" : "🔍 開始挑戰！")
+                : st.minigameType === "zhuyin_choice"
+                  ? (isRewardClaimed ? "🎯 繼續練習" : "🎯 開始挑戰！")
+                  : st.minigameType === "polyphone_choice"
+                    ? (isRewardClaimed ? "🗣️ 繼續練習" : "🗣️ 開始挑戰！")
+                    : (isRewardClaimed ? "✍️ 繼續練習" : "✍️ 開始寫字！"))
             : "🔒 敬請期待"}
         </button>
       `;
@@ -1759,10 +1765,446 @@
       case "handwriting":
         startHandwritingStage(stage);
         break;
+      case "typo_choice":
+        startTypoStage(stage);
+        break;
+      case "zhuyin_choice":
+        startZhuyinStage(stage, Data.ZHUYIN_CHOICE_QUESTIONS, "🎯 圈出正確的注音");
+        break;
+      case "polyphone_choice":
+        startZhuyinStage(stage, Data.POLYPHONE_QUESTIONS, "🗣️ 選出破音字的正確讀音");
+        break;
       default:
         showToast("這個小關卡還在籌備中喔！");
         break;
     }
+  }
+
+  // ============================================================
+  // 畫面 9：圈注音擂台 / 破音字道館（一句話 + 圈出國字的正確注音）
+  // ============================================================
+  function startZhuyinStage(stage, questionBank, badgeText) {
+    const req = Math.max(1, Number(stage.requiredClears) || 5);
+    State.zhuyinChoice = {
+      stage,
+      questionBank: questionBank || Data.ZHUYIN_CHOICE_QUESTIONS || [],
+      requiredClears: req,
+      usedIds: [],
+      current: null,
+      answered: false
+    };
+    if (badgeText) $("zy-prompt-badge").textContent = badgeText;
+
+    $("btn-zy-back").onclick = () => {
+      Audio.playSfx("card");
+      openTownScreen();
+    };
+    $("btn-zy-speak").onclick = () => {
+      const q = State.zhuyinChoice && State.zhuyinChoice.current;
+      if (q && Audio.speak) Audio.speak(q.speakText || q.sentence.replace(/[【】]/g, ""));
+    };
+    $("btn-zy-next").onclick = () => {
+      Audio.playSfx("card");
+      loadNextZhuyinQuestion();
+    };
+
+    updateZhuyinHud();
+    loadNextZhuyinQuestion();
+    showScreen("screen-zhuyin");
+  }
+
+  function updateZhuyinHud() {
+    const zc = State.zhuyinChoice;
+    if (!zc) return;
+    const req = zc.requiredClears;
+    const count = Data.getTownClearCount(State.player, zc.stage.id, req);
+    $("zy-progress-pill").textContent = `🏆 破關 ${count} / ${req}`;
+    let stars = "";
+    for (let i = 0; i < req; i += 1) {
+      stars += i < count ? "⭐" : "⚪";
+    }
+    $("zy-stars-pill").textContent = stars;
+  }
+
+  function loadNextZhuyinQuestion() {
+    const zc = State.zhuyinChoice;
+    if (!zc) return;
+    const bank = zc.questionBank || Data.ZHUYIN_CHOICE_QUESTIONS || [];
+    const pool = bank.filter((q) => !zc.usedIds.includes(q.id));
+    const candidates = pool.length ? pool : bank;
+    if (!pool.length) zc.usedIds = [];
+    if (!candidates.length) return;
+
+    const q = candidates[Math.floor(Math.random() * candidates.length)];
+    zc.usedIds.push(q.id);
+    zc.current = q;
+    zc.answered = false;
+
+    const box = $("zy-sentence-box");
+    const match = q.sentence.match(/^(.*?)【(.)】(.*)$/);
+    if (match) {
+      box.innerHTML = `${escapeHtml(match[1])}<span class="zy-target-char">${escapeHtml(match[2])}</span>${escapeHtml(match[3])}`;
+    } else {
+      box.textContent = q.sentence;
+    }
+
+    const options = [...q.choices].sort(() => Math.random() - 0.5);
+    const grid = $("zy-choices-grid");
+    grid.innerHTML = "";
+    options.forEach((zy) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zy-choice-btn";
+      btn.textContent = zy;
+      btn.addEventListener("click", () => handleZhuyinChoice(zy, btn));
+      grid.appendChild(btn);
+    });
+
+    const panel = $("zy-feedback-panel");
+    panel.style.display = "none";
+    panel.innerHTML = "";
+    $("btn-zy-next").style.display = "none";
+  }
+
+  async function handleZhuyinChoice(chosenZy, clickedBtn) {
+    const zc = State.zhuyinChoice;
+    if (!zc || zc.answered || !zc.current) return;
+    zc.answered = true;
+
+    const q = zc.current;
+    const isCorrect = chosenZy === q.correct;
+
+    const buttons = $("zy-choices-grid").querySelectorAll("button");
+    buttons.forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === q.correct) b.classList.add("correct");
+      else if (b === clickedBtn && !isCorrect) b.classList.add("wrong");
+    });
+
+    const panel = $("zy-feedback-panel");
+    panel.style.display = "";
+
+    if (!isCorrect) {
+      Audio.playSfx("wrong");
+      panel.innerHTML = `
+        <div style="color:#ffa8a8;font-size:1.12rem;font-weight:900;">
+          ❌ 圈錯囉！「${escapeHtml(q.targetChar)}」的正確注音是「${escapeHtml(q.correct)}」
+        </div>
+        ${q.hint ? `<div style="margin-top:6px;color:#d6e4ff;font-size:0.96rem;">💡 ${escapeHtml(q.hint)}</div>` : ""}
+      `;
+      $("btn-zy-next").style.display = "";
+      $("btn-zy-next").textContent = "➡️ 下一題";
+      return;
+    }
+
+    const stage = zc.stage;
+    const req = zc.requiredClears;
+    const p = Data.normalizePlayer(State.player);
+    if (!Array.isArray(p.clearedStages)) p.clearedStages = [];
+    const prevCount = Data.getTownClearCount(p, stage.id, req);
+    const alreadyRewarded = p.clearedStages.includes(stage.id);
+    const nextCount = Math.min(req, prevCount + 1);
+
+    if (prevCount < req) {
+      const milestoneKey = `${stage.id}#${nextCount}`;
+      if (!p.clearedStages.includes(milestoneKey)) {
+        p.clearedStages.push(milestoneKey);
+      }
+    }
+
+    updateZhuyinHud();
+
+    if (nextCount >= req && !alreadyRewarded) {
+      Audio.playSfx("victory");
+      p.clearedStages.push(stage.id);
+
+      const totalExpGain = stage.exp || 35;
+      let levelsGained = 0;
+      if (!p.isSuperAccount) {
+        p.exp = (p.exp || 0) + totalExpGain;
+        while (p.exp >= Data.expForNextLevel(p.level)) {
+          p.exp -= Data.expForNextLevel(p.level);
+          p.level += 1;
+          levelsGained += 1;
+        }
+      }
+      const leveledUp = levelsGained > 0;
+      if (leveledUp) {
+        p.statPoints = (p.statPoints || 0) + levelsGained;
+        setTimeout(() => Audio.playSfx("levelup"), 450);
+      }
+
+      const stageSkill = Data.getSkillByStageId(stage.id);
+      if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
+      let newSkill = null;
+      if (stageSkill && !p.learnedSkills.includes(stageSkill.id)) {
+        p.learnedSkills.push(stageSkill.id);
+        if (Array.isArray(p.disabledSkills)) {
+          p.disabledSkills = p.disabledSkills.filter((id) => id !== stageSkill.id);
+        }
+        newSkill = stageSkill;
+      }
+
+      await syncCurrentPlayer(false);
+
+      panel.innerHTML = `
+        <div style="color:#8ce99a;font-size:1.2rem;font-weight:900;">
+          🎉 圈對了！累積破關 ${req}/${req}！
+        </div>
+        ${q.hint ? `<div style="margin-top:6px;color:#d6e4ff;font-size:0.96rem;">💡 ${escapeHtml(q.hint)}</div>` : ""}
+      `;
+      $("btn-zy-next").style.display = "";
+      $("btn-zy-next").textContent = "➡️ 繼續練習";
+
+      openHandwritingRewardModal({
+        score: 100,
+        totalExpGain,
+        bonusExp: 0,
+        leveledUp,
+        levelsGained,
+        newSkill,
+        req
+      });
+      return;
+    }
+
+    Audio.playSfx("correct");
+    if (alreadyRewarded) {
+      const pExp = stage.practiceExp || 5;
+      if (!p.isSuperAccount) {
+        p.exp = (p.exp || 0) + pExp;
+        while (p.exp >= Data.expForNextLevel(p.level)) {
+          p.exp -= Data.expForNextLevel(p.level);
+          p.level += 1;
+          p.statPoints = (p.statPoints || 0) + 1;
+        }
+      }
+    }
+    await syncCurrentPlayer(false);
+
+    panel.innerHTML = `
+      <div style="color:#8ce99a;font-size:1.15rem;font-weight:900;">
+        ⭕ 圈對了！${alreadyRewarded ? `獲得練習經驗 +${stage.practiceExp || 5}` : `破關進度 ${nextCount}/${req}`}
+      </div>
+      ${q.hint ? `<div style="margin-top:6px;color:#d6e4ff;font-size:0.96rem;">💡 ${escapeHtml(q.hint)}</div>` : ""}
+    `;
+    $("btn-zy-next").style.display = "";
+    $("btn-zy-next").textContent = "➡️ 下一題";
+  }
+
+  // ============================================================
+  // 畫面 8：火眼辨字館（一句話 + 兩個相像錯別字選擇）
+  // ============================================================
+  function startTypoStage(stage) {
+    const req = Math.max(1, Number(stage.requiredClears) || 5);
+    State.typo = {
+      stage,
+      requiredClears: req,
+      usedIds: [],
+      current: null,
+      answered: false
+    };
+
+    $("btn-typo-back").onclick = () => {
+      Audio.playSfx("card");
+      openTownScreen();
+    };
+    $("btn-typo-speak").onclick = () => {
+      const q = State.typo && State.typo.current;
+      if (q && Audio.speak) Audio.speak(q.speakText || q.sentence.replace("（　）", q.correct));
+    };
+    $("btn-typo-next").onclick = () => {
+      Audio.playSfx("card");
+      loadNextTypoQuestion();
+    };
+
+    updateTypoHud();
+    loadNextTypoQuestion();
+    showScreen("screen-typo");
+  }
+
+  function updateTypoHud() {
+    const tp = State.typo;
+    if (!tp) return;
+    const req = tp.requiredClears;
+    const count = Data.getTownClearCount(State.player, tp.stage.id, req);
+    $("typo-progress-pill").textContent = `🏆 破關 ${count} / ${req}`;
+    let stars = "";
+    for (let i = 0; i < req; i += 1) {
+      stars += i < count ? "⭐" : "⚪";
+    }
+    $("typo-stars-pill").textContent = stars;
+  }
+
+  function loadNextTypoQuestion() {
+    const tp = State.typo;
+    if (!tp) return;
+    const pool = (Data.TYPO_QUESTIONS || []).filter((q) => !tp.usedIds.includes(q.id));
+    const candidates = pool.length ? pool : (Data.TYPO_QUESTIONS || []);
+    if (!pool.length) tp.usedIds = [];
+    if (!candidates.length) return;
+
+    const q = candidates[Math.floor(Math.random() * candidates.length)];
+    tp.usedIds.push(q.id);
+    tp.current = q;
+    tp.answered = false;
+
+    const parts = q.sentence.split("（　）");
+    const box = $("typo-sentence-box");
+    if (parts.length === 2) {
+      box.innerHTML = `${escapeHtml(parts[0])}<span class="typo-blank" id="typo-blank">？</span>${escapeHtml(parts[1])}`;
+    } else {
+      box.textContent = q.sentence;
+    }
+
+    const options = Math.random() < 0.5 ? [q.correct, q.wrong] : [q.wrong, q.correct];
+    const grid = $("typo-choices-grid");
+    grid.innerHTML = "";
+    options.forEach((ch) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "typo-choice-btn";
+      btn.textContent = ch;
+      btn.addEventListener("click", () => handleTypoChoice(ch, btn));
+      grid.appendChild(btn);
+    });
+
+    const panel = $("typo-feedback-panel");
+    panel.style.display = "none";
+    panel.innerHTML = "";
+    $("btn-typo-next").style.display = "none";
+  }
+
+  async function handleTypoChoice(chosenChar, clickedBtn) {
+    const tp = State.typo;
+    if (!tp || tp.answered || !tp.current) return;
+    tp.answered = true;
+
+    const q = tp.current;
+    const isCorrect = chosenChar === q.correct;
+
+    const buttons = $("typo-choices-grid").querySelectorAll("button");
+    buttons.forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === q.correct) b.classList.add("correct");
+      else if (b === clickedBtn && !isCorrect) b.classList.add("wrong");
+    });
+
+    const blank = $("typo-blank");
+    if (blank) {
+      blank.textContent = q.correct;
+      blank.classList.add(isCorrect ? "filled-correct" : "filled-wrong");
+    }
+
+    const panel = $("typo-feedback-panel");
+    panel.style.display = "";
+
+    if (!isCorrect) {
+      Audio.playSfx("wrong");
+      panel.innerHTML = `
+        <div style="color:#ffa8a8;font-size:1.12rem;font-weight:900;">
+          ❌ 選錯囉！正確答案是「${escapeHtml(q.correct)}」
+        </div>
+        ${q.hint ? `<div style="margin-top:6px;color:#d6e4ff;font-size:0.96rem;">💡 ${escapeHtml(q.hint)}</div>` : ""}
+      `;
+      $("btn-typo-next").style.display = "";
+      $("btn-typo-next").textContent = "➡️ 下一題";
+      return;
+    }
+
+    const stage = tp.stage;
+    const req = tp.requiredClears;
+    const p = Data.normalizePlayer(State.player);
+    if (!Array.isArray(p.clearedStages)) p.clearedStages = [];
+    const prevCount = Data.getTownClearCount(p, stage.id, req);
+    const alreadyRewarded = p.clearedStages.includes(stage.id);
+    const nextCount = Math.min(req, prevCount + 1);
+
+    if (prevCount < req) {
+      const milestoneKey = `${stage.id}#${nextCount}`;
+      if (!p.clearedStages.includes(milestoneKey)) {
+        p.clearedStages.push(milestoneKey);
+      }
+    }
+
+    updateTypoHud();
+
+    if (nextCount >= req && !alreadyRewarded) {
+      Audio.playSfx("victory");
+      p.clearedStages.push(stage.id);
+
+      const totalExpGain = stage.exp || 35;
+      let levelsGained = 0;
+      if (!p.isSuperAccount) {
+        p.exp = (p.exp || 0) + totalExpGain;
+        while (p.exp >= Data.expForNextLevel(p.level)) {
+          p.exp -= Data.expForNextLevel(p.level);
+          p.level += 1;
+          levelsGained += 1;
+        }
+      }
+      const leveledUp = levelsGained > 0;
+      if (leveledUp) {
+        p.statPoints = (p.statPoints || 0) + levelsGained;
+        setTimeout(() => Audio.playSfx("levelup"), 450);
+      }
+
+      const stageSkill = Data.getSkillByStageId(stage.id);
+      if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
+      let newSkill = null;
+      if (stageSkill && !p.learnedSkills.includes(stageSkill.id)) {
+        p.learnedSkills.push(stageSkill.id);
+        if (Array.isArray(p.disabledSkills)) {
+          p.disabledSkills = p.disabledSkills.filter((id) => id !== stageSkill.id);
+        }
+        newSkill = stageSkill;
+      }
+
+      await syncCurrentPlayer(false);
+
+      panel.innerHTML = `
+        <div style="color:#8ce99a;font-size:1.2rem;font-weight:900;">
+          🎉 答對了！累積破關 ${req}/${req}！
+        </div>
+        ${q.hint ? `<div style="margin-top:6px;color:#d6e4ff;font-size:0.96rem;">💡 ${escapeHtml(q.hint)}</div>` : ""}
+      `;
+      $("btn-typo-next").style.display = "";
+      $("btn-typo-next").textContent = "➡️ 繼續練習";
+
+      openHandwritingRewardModal({
+        score: 100,
+        totalExpGain,
+        bonusExp: 0,
+        leveledUp,
+        levelsGained,
+        newSkill,
+        req
+      });
+      return;
+    }
+
+    Audio.playSfx("correct");
+    if (alreadyRewarded) {
+      const pExp = stage.practiceExp || 5;
+      if (!p.isSuperAccount) {
+        p.exp = (p.exp || 0) + pExp;
+        while (p.exp >= Data.expForNextLevel(p.level)) {
+          p.exp -= Data.expForNextLevel(p.level);
+          p.level += 1;
+          p.statPoints = (p.statPoints || 0) + 1;
+        }
+      }
+    }
+    await syncCurrentPlayer(false);
+
+    panel.innerHTML = `
+      <div style="color:#8ce99a;font-size:1.15rem;font-weight:900;">
+        ⭕ 答對了！${alreadyRewarded ? `獲得練習經驗 +${stage.practiceExp || 5}` : `破關進度 ${nextCount}/${req}`}
+      </div>
+      ${q.hint ? `<div style="margin-top:6px;color:#d6e4ff;font-size:0.96rem;">💡 ${escapeHtml(q.hint)}</div>` : ""}
+    `;
+    $("btn-typo-next").style.display = "";
+    $("btn-typo-next").textContent = "➡️ 下一題";
   }
 
   // ============================================================

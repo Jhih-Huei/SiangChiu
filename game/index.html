@@ -279,6 +279,64 @@
         <button class="px-btn gold lg" id="btn-hw-next" type="button" style="display:none;"></button>
       </div>
     </section>
+
+    <!-- =====================================================
+         畫面 8：火眼辨字館（一句話 + 兩個相像錯別字選擇）
+         ===================================================== -->
+    <section class="screen" id="screen-typo">
+      <div class="hw-top-bar">
+        <button class="px-btn ghost sm" id="btn-typo-back" type="button">⬅️ 回新竹市</button>
+        <div class="hw-hud-pills">
+          <span class="hw-pill progress" id="typo-progress-pill">🏆 破關 0 / 5</span>
+          <span class="hw-pill stars" id="typo-stars-pill">⚪⚪⚪⚪⚪</span>
+        </div>
+      </div>
+
+      <div class="jrpg-box hw-prompt-card">
+        <div class="hw-prompt-head">
+          <span class="hw-prompt-badge" id="typo-prompt-badge">🔍 選出正確的國字</span>
+          <button class="px-btn gold sm" id="btn-typo-speak" type="button">🔊 唸句子</button>
+        </div>
+        <div class="typo-sentence-box" id="typo-sentence-box"></div>
+      </div>
+
+      <div class="typo-choices-grid" id="typo-choices-grid"></div>
+
+      <div class="jrpg-box hw-feedback-panel" id="typo-feedback-panel" style="display:none;"></div>
+
+      <div class="hw-action-bar" id="typo-action-bar">
+        <button class="px-btn gold lg" id="btn-typo-next" type="button" style="display:none;">➡️ 下一題</button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         畫面 9：圈注音擂台（一句話 + 圈出國字的正確注音）
+         ===================================================== -->
+    <section class="screen" id="screen-zhuyin">
+      <div class="hw-top-bar">
+        <button class="px-btn ghost sm" id="btn-zy-back" type="button">⬅️ 回新竹市</button>
+        <div class="hw-hud-pills">
+          <span class="hw-pill progress" id="zy-progress-pill">🏆 破關 0 / 5</span>
+          <span class="hw-pill stars" id="zy-stars-pill">⚪⚪⚪⚪⚪</span>
+        </div>
+      </div>
+
+      <div class="jrpg-box hw-prompt-card">
+        <div class="hw-prompt-head">
+          <span class="hw-prompt-badge" id="zy-prompt-badge">🎯 圈出正確的注音</span>
+          <button class="px-btn gold sm" id="btn-zy-speak" type="button">🔊 唸句子</button>
+        </div>
+        <div class="typo-sentence-box" id="zy-sentence-box"></div>
+      </div>
+
+      <div class="zy-choices-grid" id="zy-choices-grid"></div>
+
+      <div class="jrpg-box hw-feedback-panel" id="zy-feedback-panel" style="display:none;"></div>
+
+      <div class="hw-action-bar" id="zy-action-bar">
+        <button class="px-btn gold lg" id="btn-zy-next" type="button" style="display:none;">➡️ 下一題</button>
+      </div>
+    </section>
   </main>
 
   <!-- =====================================================

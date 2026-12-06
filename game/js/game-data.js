@@ -310,6 +310,33 @@
       descZy: "新竹市書[ㄕㄨ]法[ㄈㄚˇ]學[ㄒㄩㄝˊ]堂[ㄊㄤˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]高[ㄍㄠ]威[ㄨㄟ]力[ㄌㄧˋ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
     },
     {
+      id: "typo_eye",
+      nameZy: "火[ㄏㄨㄛˇ]眼[ㄧㄢˇ]金[ㄐㄧㄣ]睛[ㄐㄧㄥ]",
+      type: "attack", art: "star", sfx: "thunder", color: "gold",
+      isSkill: true, unlockStageId: "town_typo_1",
+      reqInt: 4, mpCost: 6,
+      basePower: 30, atkScale: 1.35, intScale: 5.0,
+      descZy: "新竹市火[ㄏㄨㄛˇ]眼[ㄧㄢˇ]辨[ㄅㄧㄢˋ]字[ㄗˋ]館[ㄍㄨㄢˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+    },
+    {
+      id: "zhuyin_arrow",
+      nameZy: "注[ㄓㄨˋ]音[ㄧㄣ]連[ㄌㄧㄢˊ]環[ㄏㄨㄢˊ]箭[ㄐㄧㄢˋ]",
+      type: "attack", art: "thunder", sfx: "slash", color: "gold",
+      isSkill: true, unlockStageId: "town_zhuyin_1",
+      reqInt: 4, mpCost: 6,
+      basePower: 32, atkScale: 1.35, intScale: 5.2,
+      descZy: "新竹市圈[ㄑㄩㄢ]注[ㄓㄨˋ]音[ㄧㄣ]擂[ㄌㄟˊ]台[ㄊㄞˊ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+    },
+    {
+      id: "polyphone_master",
+      nameZy: "破[ㄆㄛˋ]音[ㄧㄣ]神[ㄕㄣˊ]通[ㄊㄨㄥ]",
+      type: "attack", art: "star", sfx: "thunder", color: "gold",
+      isSkill: true, unlockStageId: "town_polyphone_1",
+      reqInt: 5, mpCost: 7,
+      basePower: 35, atkScale: 1.4, intScale: 5.5,
+      descZy: "新竹市破[ㄆㄛˋ]音[ㄧㄣ]字[ㄗˋ]道[ㄉㄠˋ]館[ㄍㄨㄢˇ]專[ㄓㄨㄢ]屬[ㄕㄨˇ]絕[ㄐㄩㄝˊ]招[ㄓㄠ]！"
+    },
+    {
       id: "thunder",
       nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]擊[ㄐㄧˊ]",
       type: "attack", art: "thunder", sfx: "thunder", color: "gold",
@@ -827,6 +854,42 @@
         available: true
       },
       {
+        id: "town_typo_1",
+        minigameType: "typo_choice",
+        icon: "🔍",
+        nameZy: "火[ㄏㄨㄛˇ]眼[ㄧㄢˇ]辨[ㄅㄧㄢˋ]字[ㄗˋ]館[ㄍㄨㄢˇ]",
+        namePlain: "火眼辨字館",
+        desc: "看句子選正確國字，累積 5 次領技能",
+        requiredClears: 5,
+        exp: 35,
+        practiceExp: 5,
+        available: true
+      },
+      {
+        id: "town_zhuyin_1",
+        minigameType: "zhuyin_choice",
+        icon: "🎯",
+        nameZy: "圈[ㄑㄩㄢ]注[ㄓㄨˋ]音[ㄧㄣ]擂[ㄌㄟˊ]台[ㄊㄞˊ]",
+        namePlain: "圈注音擂台",
+        desc: "看句子圈出國字的正確注音，累積 5 次領技能",
+        requiredClears: 5,
+        exp: 35,
+        practiceExp: 5,
+        available: true
+      },
+      {
+        id: "town_polyphone_1",
+        minigameType: "polyphone_choice",
+        icon: "🗣️",
+        nameZy: "破[ㄆㄛˋ]音[ㄧㄣ]字[ㄗˋ]道[ㄉㄠˋ]館[ㄍㄨㄢˇ]",
+        namePlain: "破音字道館",
+        desc: "分辨破音字的正確讀音，累積 5 次領技能",
+        requiredClears: 5,
+        exp: 35,
+        practiceExp: 5,
+        available: true
+      },
+      {
         id: "town_listening_soon",
         minigameType: "coming_soon",
         icon: "🎵",
@@ -848,6 +911,568 @@
       }
     ]
   };
+
+  // ---- 火眼辨字館題庫（一句話 + 兩個相像的錯別字選擇） ----
+  const TYPO_QUESTIONS = [
+    {
+      id: "tp_1",
+      sentence: "今天天氣真（　），我們去公園玩。",
+      speakText: "今天天氣真晴朗，我們去公園玩。",
+      correct: "晴",
+      wrong: "睛",
+      hint: "「晴」是日字旁，代表好天氣；「睛」是目字旁，代表眼睛。"
+    },
+    {
+      id: "tp_2",
+      sentence: "這件事情要靠自（　）完成。",
+      speakText: "這件事情要靠自己完成。",
+      correct: "己",
+      wrong: "已",
+      hint: "「己」沒有出頭，代表自己；「已」有半出頭，代表已經。"
+    },
+    {
+      id: "tp_3",
+      sentence: "媽媽帶我去市場（　）水果。",
+      speakText: "媽媽帶我去市場買水果。",
+      correct: "買",
+      wrong: "賣",
+      hint: "「買」是花錢把東西帶回家；「賣」上面多一個十，是把東西賣給別人。"
+    },
+    {
+      id: "tp_4",
+      sentence: "跑完步要好好（　）息一下。",
+      speakText: "跑完步要好好休息一下。",
+      correct: "休",
+      wrong: "體",
+      hint: "「休」是人靠在木頭旁休息；「體」是身體。"
+    },
+    {
+      id: "tp_5",
+      sentence: "樹枝上停了一隻可愛的小（　）。",
+      speakText: "樹枝上停了一隻可愛的小鳥。",
+      correct: "鳥",
+      wrong: "烏",
+      hint: "「鳥」裡面有一點，像是小鳥的眼睛；「烏」沒有那一點，代表黑色。"
+    },
+    {
+      id: "tp_6",
+      sentence: "（　）陽公公早上從東邊升起。",
+      speakText: "太陽公公早上從東邊升起。",
+      correct: "太",
+      wrong: "大",
+      hint: "「太」底下多了一點，組成「太陽」；「大」是大小的大。"
+    },
+    {
+      id: "tp_7",
+      sentence: "中（　）十二點是吃飯的時間。",
+      speakText: "中午十二點是吃飯的時間。",
+      correct: "午",
+      wrong: "牛",
+      hint: "「午」上面沒有出頭，代表中午；「牛」上面有出頭，代表小牛。"
+    },
+    {
+      id: "tp_8",
+      sentence: "運動完好口（　），趕快喝水吧！",
+      speakText: "運動完好口渴，趕快喝水吧！",
+      correct: "渴",
+      wrong: "喝",
+      hint: "「渴」是水字旁，代表想喝水；「喝」是口字旁，代表用嘴巴喝。"
+    },
+    {
+      id: "tp_9",
+      sentence: "我（　）在新竹市，這裡風很大。",
+      speakText: "我住在新竹市，這裡風很大。",
+      correct: "住",
+      wrong: "往",
+      hint: "「住」是人字旁，代表居住；「往」是彳字旁，代表前往。"
+    },
+    {
+      id: "tp_10",
+      sentence: "操場上有人在打（　）球。",
+      speakText: "操場上有人在打籃球。",
+      correct: "籃",
+      wrong: "藍",
+      hint: "「籃」是竹字頭，籃球框以前是用竹籃做的；「藍」是草字頭，代表藍色。"
+    },
+    {
+      id: "tp_11",
+      sentence: "哥哥參加學校的（　）河比賽。",
+      speakText: "哥哥參加學校的拔河比賽。",
+      correct: "拔",
+      wrong: "撥",
+      hint: "「拔」是拔河、拔草；「撥」是撥電話、撥開。"
+    },
+    {
+      id: "tp_12",
+      sentence: "這朵花的花（　）非常漂亮。",
+      speakText: "這朵花的花瓣非常漂亮。",
+      correct: "瓣",
+      wrong: "辨",
+      hint: "「瓣」中間是瓜，代表花瓣；「辨」中間是刂，代表分辨。"
+    },
+    {
+      id: "tp_13",
+      sentence: "動物園裡有一隻很大隻的大（　）。",
+      speakText: "動物園裡有一隻很大隻的大象。",
+      correct: "象",
+      wrong: "像",
+      hint: "「象」是動物大象；「像」是人字旁，代表好像、畫像。"
+    },
+    {
+      id: "tp_14",
+      sentence: "上學記得要（　）書包和水壺。",
+      speakText: "上學記得要帶書包和水壺。",
+      correct: "帶",
+      wrong: "代",
+      hint: "「帶」是攜帶東西；「代」是代表、代替。"
+    },
+    {
+      id: "tp_15",
+      sentence: "雨停了，天空出現七（　）彩虹。",
+      speakText: "雨停了，天空出現七彩彩虹。",
+      correct: "彩",
+      wrong: "採",
+      hint: "「彩」是色彩、彩虹；「採」是手字旁，代表採花、採水果。"
+    },
+    {
+      id: "tp_16",
+      sentence: "我們一起（　）打節奏，真開心！",
+      speakText: "我們一起拍打節奏，真開心！",
+      correct: "拍",
+      wrong: "怕",
+      hint: "「拍」是手字旁，代表拍打；「怕」是心字旁，代表害怕。"
+    },
+    {
+      id: "tp_17",
+      sentence: "黑漆漆的房間讓我有點害（　）。",
+      speakText: "黑漆漆的房間讓我有點害怕。",
+      correct: "怕",
+      wrong: "伯",
+      hint: "「怕」是心字旁，代表害怕；「伯」是人字旁，代表伯父。"
+    },
+    {
+      id: "tp_18",
+      sentence: "（　）父今天買了好吃的點心給我。",
+      speakText: "伯父今天買了好吃的點心給我。",
+      correct: "伯",
+      wrong: "拍",
+      hint: "「伯」是人字旁，代表伯父；「拍」是手字旁，代表拍打。"
+    },
+    {
+      id: "tp_19",
+      sentence: "洗完臉要用（　）巾擦乾。",
+      speakText: "洗完臉要用毛巾擦乾。",
+      correct: "毛",
+      wrong: "手",
+      hint: "「毛」最後一筆向右彎鉤，代表毛巾；「手」最後一筆是直鉤，代表手指。"
+    },
+    {
+      id: "tp_20",
+      sentence: "伸出（　）指頭數一數有幾個。",
+      speakText: "伸出手指頭數一數有幾個。",
+      correct: "手",
+      wrong: "毛",
+      hint: "「手」代表手指、雙手；「毛」代表毛巾、羽毛。"
+    },
+    {
+      id: "tp_21",
+      sentence: "教室的（　）邊有一棵大樹。",
+      speakText: "教室的左邊有一棵大樹。",
+      correct: "左",
+      wrong: "在",
+      hint: "「左」裡面是「工」，代表左邊；「在」裡面是「土」，代表現在、存在。"
+    },
+    {
+      id: "tp_22",
+      sentence: "現（　）是下課時間，大家可以去操場玩。",
+      speakText: "現在是下課時間，大家可以去操場玩。",
+      correct: "在",
+      wrong: "左",
+      hint: "「在」裡面是「土」，代表現在、存在；「左」裡面是「工」，代表左邊。"
+    },
+    {
+      id: "tp_23",
+      sentence: "請往（　）方轉彎就會看到公園。",
+      speakText: "請往右方轉彎就會看到公園。",
+      correct: "右",
+      wrong: "石",
+      hint: "「右」上面那一撇有出頭，代表右方；「石」上面沒有出頭，代表石頭。"
+    },
+    {
+      id: "tp_24",
+      sentence: "路邊有一顆圓圓的大（　）頭。",
+      speakText: "路邊有一顆圓圓的大石頭。",
+      correct: "石",
+      wrong: "右",
+      hint: "「石」上面沒有出頭，代表石頭；「右」上面那一撇有出頭，代表右方。"
+    },
+    {
+      id: "tp_25",
+      sentence: "這不（　）我的書包，是哥哥的。",
+      speakText: "這不是我的書包，是哥哥的。",
+      correct: "是",
+      wrong: "最",
+      hint: "「是」上面是「日」，代表不是；「最」上面是「曰」且左下多一筆，代表最好。"
+    },
+    {
+      id: "tp_26",
+      sentence: "我（　）到遺失的橡皮擦了！",
+      speakText: "我找到遺失的橡皮擦了！",
+      correct: "找",
+      wrong: "我",
+      hint: "「找」是手字旁，代表尋找、找到；「我」代表自己。"
+    }
+  ];
+
+  // ---- 圈注音擂台題庫（一句話 + 標出國字 + 圈選正確注音） ----
+  const ZHUYIN_CHOICE_QUESTIONS = [
+    {
+      id: "zc_1",
+      sentence: "今天天氣真【晴】朗，我們去公園玩。",
+      speakText: "今天天氣真晴朗，我們去公園玩。",
+      targetChar: "晴",
+      correct: "ㄑㄧㄥˊ",
+      choices: ["ㄑㄧㄥˊ", "ㄐㄧㄥ", "ㄑㄧㄣˊ"],
+      hint: "「晴」讀作 ㄑㄧㄥˊ（二聲），韻母是 ㄥ。"
+    },
+    {
+      id: "zc_2",
+      sentence: "這件事情要靠自【己】完成。",
+      speakText: "這件事情要靠自己完成。",
+      targetChar: "己",
+      correct: "ㄐㄧˇ",
+      choices: ["ㄐㄧˇ", "ㄧˇ", "ㄐㄧˋ"],
+      hint: "「己」讀作 ㄐㄧˇ（三聲），和「已（ㄧˇ）」不同喔！"
+    },
+    {
+      id: "zc_3",
+      sentence: "媽媽帶我去市場【買】水果。",
+      speakText: "媽媽帶我去市場買水果。",
+      targetChar: "買",
+      correct: "ㄇㄞˇ",
+      choices: ["ㄇㄞˇ", "ㄇㄞˋ", "ㄇㄟˇ"],
+      hint: "「買」讀作 ㄇㄞˇ（三聲）；「賣」才是 ㄇㄞˋ（四聲）。"
+    },
+    {
+      id: "zc_4",
+      sentence: "樹枝上停了一隻可愛的小【鳥】。",
+      speakText: "樹枝上停了一隻可愛的小鳥。",
+      targetChar: "鳥",
+      correct: "ㄋㄧㄠˇ",
+      choices: ["ㄋㄧㄠˇ", "ㄨ", "ㄌㄧㄠˇ"],
+      hint: "「鳥」讀作 ㄋㄧㄠˇ（三聲），聲母是 ㄋ。"
+    },
+    {
+      id: "zc_5",
+      sentence: "【和】同學一起玩遊戲真開心。",
+      speakText: "和同學一起玩遊戲真開心。",
+      targetChar: "和",
+      correct: "ㄏㄢˋ",
+      choices: ["ㄏㄢˋ", "ㄏㄜˊ", "ㄏㄨㄛˋ"],
+      hint: "在這裡當連接詞「和」，常讀作 ㄏㄢˋ。"
+    },
+    {
+      id: "zc_6",
+      sentence: "運動完好口【渴】，趕快喝水吧！",
+      speakText: "運動完好口渴，趕快喝水吧！",
+      targetChar: "渴",
+      correct: "ㄎㄜˇ",
+      choices: ["ㄎㄜˇ", "ㄏㄜ", "ㄎㄜˋ"],
+      hint: "「渴」讀作 ㄎㄜˇ（三聲）；「喝」才是 ㄏㄜ（一聲）。"
+    },
+    {
+      id: "zc_7",
+      sentence: "操場上有人在打【籃】球。",
+      speakText: "操場上有人在打籃球。",
+      targetChar: "籃",
+      correct: "ㄌㄢˊ",
+      choices: ["ㄌㄢˊ", "ㄋㄢˊ", "ㄌㄢˇ"],
+      hint: "「籃」讀作 ㄌㄢˊ（二聲），聲母是 ㄌ。"
+    },
+    {
+      id: "zc_8",
+      sentence: "我們一起【拍】打節奏，真開心！",
+      speakText: "我們一起拍打節奏，真開心！",
+      targetChar: "拍",
+      correct: "ㄆㄞ",
+      choices: ["ㄆㄞ", "ㄆㄚˋ", "ㄅㄛˊ"],
+      hint: "「拍」讀作 ㄆㄞ（一聲），「怕」是 ㄆㄚˋ，「伯」是 ㄅㄛˊ。"
+    },
+    {
+      id: "zc_9",
+      sentence: "黑漆漆的房間讓我有點害【怕】。",
+      speakText: "黑漆漆的房間讓我有點害怕。",
+      targetChar: "怕",
+      correct: "ㄆㄚˋ",
+      choices: ["ㄆㄚˋ", "ㄆㄞ", "ㄅㄞˊ"],
+      hint: "「怕」讀作 ㄆㄚˋ（四聲）。"
+    },
+    {
+      id: "zc_10",
+      sentence: "教室的【左】邊有一棵大樹。",
+      speakText: "教室的左邊有一棵大樹。",
+      targetChar: "左",
+      correct: "ㄗㄨㄛˇ",
+      choices: ["ㄗㄨㄛˇ", "ㄗㄞˋ", "ㄧㄡˋ"],
+      hint: "「左」讀作 ㄗㄨㄛˇ（三聲）。"
+    },
+    {
+      id: "zc_11",
+      sentence: "路邊有一顆圓圓的大【石】頭。",
+      speakText: "路邊有一顆圓圓的大石頭。",
+      targetChar: "石",
+      correct: "ㄕˊ",
+      choices: ["ㄕˊ", "ㄧㄡˋ", "ㄙˊ"],
+      hint: "「石」讀作 ㄕˊ（二聲），是捲舌音 ㄕ。"
+    },
+    {
+      id: "zc_12",
+      sentence: "洗完臉要用【毛】巾擦乾。",
+      speakText: "洗完臉要用毛巾擦乾。",
+      targetChar: "毛",
+      correct: "ㄇㄠˊ",
+      choices: ["ㄇㄠˊ", "ㄕㄡˇ", "ㄇㄠˋ"],
+      hint: "「毛」讀作 ㄇㄠˊ（二聲）。"
+    },
+    {
+      id: "zc_13",
+      sentence: "圖書館在學校的【右】邊。",
+      speakText: "圖書館在學校的右邊。",
+      targetChar: "右",
+      correct: "ㄧㄡˋ",
+      choices: ["ㄧㄡˋ", "ㄗㄨㄛˇ"],
+      hint: "「右」讀作 ㄧㄡˋ（四聲）；「左」才是 ㄗㄨㄛˇ。"
+    },
+    {
+      id: "zc_14",
+      sentence: "哥哥喜歡跑步，我【也】喜歡。",
+      speakText: "哥哥喜歡跑步，我也喜歡。",
+      targetChar: "也",
+      correct: "ㄧㄝˇ",
+      choices: ["ㄧㄝˇ", "ㄊㄚ"],
+      hint: "「也」讀作 ㄧㄝˇ（三聲）；「他」才是 ㄊㄚ。"
+    },
+    {
+      id: "zc_15",
+      sentence: "在吃東西前，記得先洗【手】。",
+      speakText: "在吃東西前，記得先洗手。",
+      targetChar: "手",
+      correct: "ㄕㄡˇ",
+      choices: ["ㄕㄡˇ", "ㄇㄠˊ"],
+      hint: "「手」讀作 ㄕㄡˇ（三聲）；「毛」才是 ㄇㄠˊ。"
+    },
+    {
+      id: "zc_16",
+      sentence: "小鳥在樹【上】唱歌。",
+      speakText: "小鳥在樹上唱歌。",
+      targetChar: "上",
+      correct: "ㄕㄤˋ",
+      choices: ["ㄕㄤˋ", "ㄒㄧㄚˋ"],
+      hint: "「上」讀作 ㄕㄤˋ（四聲）；「下」才是 ㄒㄧㄚˋ。"
+    },
+    {
+      id: "zc_17",
+      sentence: "我在樹【下】休息。",
+      speakText: "我在樹下休息。",
+      targetChar: "下",
+      correct: "ㄒㄧㄚˋ",
+      choices: ["ㄒㄧㄚˋ", "ㄕㄤˋ"],
+      hint: "「下」讀作 ㄒㄧㄚˋ（四聲）；「上」才是 ㄕㄤˋ。"
+    }
+  ];
+
+  // ---- 破音字道館題庫（同一國字不同讀音辨析） ----
+  const POLYPHONE_QUESTIONS = [
+    {
+      id: "pp_1",
+      sentence: "這條繩子好【長】喔！",
+      speakText: "這條繩子好長喔！",
+      targetChar: "長",
+      correct: "ㄔㄤˊ",
+      choices: ["ㄔㄤˊ", "ㄓㄤˇ"],
+      hint: "表示長度時讀作 ㄔㄤˊ（二聲）；表示長大、生長時讀作 ㄓㄤˇ。"
+    },
+    {
+      id: "pp_2",
+      sentence: "小樹苗慢慢【長】大了。",
+      speakText: "小樹苗慢慢長大了。",
+      targetChar: "長",
+      correct: "ㄓㄤˇ",
+      choices: ["ㄓㄤˇ", "ㄔㄤˊ"],
+      hint: "「長大」的「長」讀作 ㄓㄤˇ（三聲）。"
+    },
+    {
+      id: "pp_3",
+      sentence: "我最喜歡聽音【樂】了。",
+      speakText: "我最喜歡聽音樂了。",
+      targetChar: "樂",
+      correct: "ㄩㄝˋ",
+      choices: ["ㄩㄝˋ", "ㄌㄜˋ"],
+      hint: "「音樂」的「樂」讀作 ㄩㄝˋ；「快樂」的「樂」讀作 ㄌㄜˋ。"
+    },
+    {
+      id: "pp_4",
+      sentence: "大家快【樂】地唱著歌。",
+      speakText: "大家快樂地唱著歌。",
+      targetChar: "樂",
+      correct: "ㄌㄜˋ",
+      choices: ["ㄌㄜˋ", "ㄩㄝˋ"],
+      hint: "「快樂」的「樂」讀作 ㄌㄜˋ；「音樂」的「樂」讀作 ㄩㄝˋ。"
+    },
+    {
+      id: "pp_5",
+      sentence: "過馬路要走人【行】道。",
+      speakText: "過馬路要走人行道。",
+      targetChar: "行",
+      correct: "ㄒㄧㄥˊ",
+      choices: ["ㄒㄧㄥˊ", "ㄏㄤˊ"],
+      hint: "「人行道」的「行」讀作 ㄒㄧㄥˊ；「銀行」的「行」讀作 ㄏㄤˊ。"
+    },
+    {
+      id: "pp_6",
+      sentence: "媽媽去銀【行】領錢。",
+      speakText: "媽媽去銀行領錢。",
+      targetChar: "行",
+      correct: "ㄏㄤˊ",
+      choices: ["ㄏㄤˊ", "ㄒㄧㄥˊ"],
+      hint: "「銀行」的「行」讀作 ㄏㄤˊ；「行走」的「行」讀作 ㄒㄧㄥˊ。"
+    },
+    {
+      id: "pp_7",
+      sentence: "這個書包好【重】啊！",
+      speakText: "這個書包好重啊！",
+      targetChar: "重",
+      correct: "ㄓㄨㄥˋ",
+      choices: ["ㄓㄨㄥˋ", "ㄔㄨㄥˊ"],
+      hint: "表示重量時讀作 ㄓㄨㄥˋ；表示再一次（重新）時讀作 ㄔㄨㄥˊ。"
+    },
+    {
+      id: "pp_8",
+      sentence: "寫錯了，請【重】新寫一次。",
+      speakText: "寫錯了，請重新寫一次。",
+      targetChar: "重",
+      correct: "ㄔㄨㄥˊ",
+      choices: ["ㄔㄨㄥˊ", "ㄓㄨㄥˋ"],
+      hint: "「重新」的「重」讀作 ㄔㄨㄥˊ；「重量」的「重」讀作 ㄓㄨㄥˋ。"
+    },
+    {
+      id: "pp_9",
+      sentence: "老師【教】我們寫國字。",
+      speakText: "老師教我們寫國字。",
+      targetChar: "教",
+      correct: "ㄐㄧㄠ",
+      choices: ["ㄐㄧㄠ", "ㄐㄧㄠˋ"],
+      hint: "當動詞「教書、教導」時讀作 ㄐㄧㄠ（一聲）；「教室」讀作 ㄐㄧㄠˋ。"
+    },
+    {
+      id: "pp_10",
+      sentence: "我們在【教】室裡上課。",
+      speakText: "我們在教室裡上課。",
+      targetChar: "教",
+      correct: "ㄐㄧㄠˋ",
+      choices: ["ㄐㄧㄠˋ", "ㄐㄧㄠ"],
+      hint: "「教室」的「教」讀作 ㄐㄧㄠˋ（四聲）。"
+    },
+    {
+      id: "pp_11",
+      sentence: "今天的天氣真【好】。",
+      speakText: "今天的天氣真好。",
+      targetChar: "好",
+      correct: "ㄏㄠˇ",
+      choices: ["ㄏㄠˇ", "ㄏㄠˋ"],
+      hint: "表示美好時讀作 ㄏㄠˇ（三聲）；表示喜歡（好學）時讀作 ㄏㄠˋ。"
+    },
+    {
+      id: "pp_12",
+      sentence: "他很【好】學，常常舉手發問。",
+      speakText: "他很好學，常常舉手發問。",
+      targetChar: "好",
+      correct: "ㄏㄠˋ",
+      choices: ["ㄏㄠˋ", "ㄏㄠˇ"],
+      hint: "「好學」表示喜愛學習，讀作 ㄏㄠˋ（四聲）。"
+    },
+    {
+      id: "pp_13",
+      sentence: "這隻小狗真是可愛【的】毛小孩。",
+      speakText: "這隻小狗真是可愛的毛小孩。",
+      targetChar: "的",
+      correct: "˙ㄉㄜ",
+      choices: ["˙ㄉㄜ", "ㄉㄧˊ", "ㄉㄧˋ"],
+      hint: "「可愛的」讀輕聲 ˙ㄉㄜ；「的確」讀 ㄉㄧˊ；「目的」讀 ㄉㄧˋ。"
+    },
+    {
+      id: "pp_14",
+      sentence: "這件事【的】確是我想錯了。",
+      speakText: "這件事的確是我想錯了。",
+      targetChar: "的",
+      correct: "ㄉㄧˊ",
+      choices: ["ㄉㄧˊ", "˙ㄉㄜ", "ㄉㄧˋ"],
+      hint: "「的確」的「的」讀作 ㄉㄧˊ（二聲）。"
+    },
+    {
+      id: "pp_15",
+      sentence: "我們這次比賽的目【的】是學習合作。",
+      speakText: "我們這次比賽的目的是學習合作。",
+      targetChar: "的",
+      correct: "ㄉㄧˋ",
+      choices: ["ㄉㄧˋ", "˙ㄉㄜ", "ㄉㄧˊ"],
+      hint: "「目的」的「的」讀作 ㄉㄧˋ（四聲）。"
+    },
+    {
+      id: "pp_16",
+      sentence: "我們把這顆大西瓜平【分】給大家。",
+      speakText: "我們把這顆大西瓜平分給大家。",
+      targetChar: "分",
+      correct: "ㄈㄣ",
+      choices: ["ㄈㄣ", "ㄈㄣˋ"],
+      hint: "「平分」的「分」讀作 ㄈㄣ（一聲）；「身分」讀作 ㄈㄣˋ。"
+    },
+    {
+      id: "pp_17",
+      sentence: "請出示你的身【分】證件。",
+      speakText: "請出示你的身分證件。",
+      targetChar: "分",
+      correct: "ㄈㄣˋ",
+      choices: ["ㄈㄣˋ", "ㄈㄣ"],
+      hint: "「身分」的「分」讀作 ㄈㄣˋ（四聲）。"
+    },
+    {
+      id: "pp_18",
+      sentence: "小貓對會動的毛線球很好【奇】。",
+      speakText: "小貓對會動的毛線球很好奇。",
+      targetChar: "好",
+      correct: "ㄏㄠˋ",
+      choices: ["ㄏㄠˋ", "ㄏㄠˇ"],
+      hint: "「好奇」的「好」讀作 ㄏㄠˋ（四聲）；「好朋友」讀作 ㄏㄠˇ。"
+    },
+    {
+      id: "pp_19",
+      sentence: "火車終於準時到【了】。",
+      speakText: "火車終於準時到了。",
+      targetChar: "了",
+      correct: "˙ㄌㄜ",
+      choices: ["˙ㄌㄜ", "ㄌㄧㄠˇ"],
+      hint: "「到了」的「了」讀輕聲 ˙ㄌㄜ；「了不起」讀作 ㄌㄧㄠˇ。"
+    },
+    {
+      id: "pp_20",
+      sentence: "你一個人完成這麼難的任務，真【了】不起！",
+      speakText: "你一個人完成這麼難的任務，真了不起！",
+      targetChar: "了",
+      correct: "ㄌㄧㄠˇ",
+      choices: ["ㄌㄧㄠˇ", "˙ㄌㄜ"],
+      hint: "「了不起」的「了」讀作 ㄌㄧㄠˇ（三聲）。"
+    },
+    {
+      id: "pp_21",
+      sentence: "他的【個】子比去年長高了不少。",
+      speakText: "他的個子比去年長高了不少。",
+      targetChar: "個",
+      correct: "ㄍㄜˋ",
+      choices: ["ㄍㄜˋ", "˙ㄍㄜ", "ㄍㄜˇ"],
+      hint: "「個子」讀作 ㄍㄜˋ；「這個」讀輕聲 ˙ㄍㄜ；「自個兒」讀 ㄍㄜˇ。"
+    }
+  ];
 
   // ---- 看注音寫語詞題庫（小一常見詞語 + 標準筆畫數 + 混淆字對照組） ----
   const HANDWRITING_WORDS = [
@@ -1675,6 +2300,9 @@
     CARDS,
     WORLDS,
     TOWN_HUB,
+    TYPO_QUESTIONS,
+    ZHUYIN_CHOICE_QUESTIONS,
+    POLYPHONE_QUESTIONS,
     HANDWRITING_WORDS,
     DEFAULT_QUESTIONS,
     SUBJECT_LABELS,
