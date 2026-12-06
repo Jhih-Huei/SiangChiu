@@ -644,13 +644,16 @@
 
       const card = document.createElement("div");
       card.className = "parchment-box stage-card";
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+      card.title = st.nameZy.replace(/\[.*?\]/g, "");
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;">
           <span class="seat-num-pill">第 ${idx + 1} 關</span>
           ${st.isBoss ? `<span class="stage-boss-tag">👑 ${zy(st.isFinalBoss ? "大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]" : "頭[ㄊㄡˊ]目[ㄇㄨˋ]")}</span>` : ""}
           ${isCleared ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ 已通關</span>` : ""}
         </div>
-        <div class="stage-sprite-box" role="button" tabindex="0" style="cursor:pointer;" title="${st.nameZy.replace(/\[.*?\]/g, "")}">
+        <div class="stage-sprite-box">
           <canvas class="pixel-canvas stage-monster-canvas"></canvas>
         </div>
         <div style="font-size:1.25rem;font-weight:900;">${zy(st.nameZy)}</div>
@@ -672,13 +675,12 @@
         if (cvs) Art.drawItemIcon(cvs, rw.iconUrl || rw.id, rw.id);
       });
 
-      const spriteBox = card.querySelector(".stage-sprite-box");
       const enterStage = () => {
         Audio.playSfx("card");
         startBattle(world, st);
       };
-      spriteBox.addEventListener("click", enterStage);
-      spriteBox.addEventListener("keydown", (e) => {
+      card.addEventListener("click", enterStage);
+      card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           enterStage();

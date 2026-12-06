@@ -661,6 +661,8 @@ canvas.pixel-canvas {
 .map-node {
   position: absolute;
   transform: translate(-50%, -50%);
+  width: 26%;
+  height: 32%;
   background: transparent;
   border: none;
   padding: 4px;
@@ -761,6 +763,16 @@ canvas.pixel-canvas {
   align-items: center;
   text-align: center;
   gap: 10px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.stage-card:hover {
+  transform: translateY(-2px);
+}
+
+.stage-card:active {
+  transform: translateY(1px);
 }
 
 .stage-sprite-box {
