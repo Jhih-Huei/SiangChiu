@@ -1524,14 +1524,14 @@
     let bodyHtml = `
       <div class="parchment-box" style="padding:14px;margin-bottom:12px;">
         <div style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">
-          ✨ ${zy("獲[ㄏㄨㄛˋ]得[ㄉㄜˊ]經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${b.stage.exp}
+          ✨ ${zy("經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${b.stage.exp}
         </div>
         ${leveledUp ? `
           <div style="font-size:1.25rem;font-weight:900;color:#d9480f;margin-bottom:4px;">
             🆙 ${zy("升[ㄕㄥ]級[ㄐㄧˊ]了[˙ㄌㄜ]！變[ㄅㄧㄢˋ]成[ㄔㄥˊ]")} Lv.${p.level}！
           </div>
           <div style="font-size:1.08rem;font-weight:900;color:#6741d9;margin-bottom:6px;">
-            🌟 ${zy(`獲[ㄏㄨㄛˋ]得[ㄉㄜˊ] +${levelsGained} 能[ㄋㄥˊ]力[ㄌㄧˋ]點[ㄉㄧㄢˇ]數[ㄕㄨˋ]！快[ㄎㄨㄞˋ]去[ㄑㄩˋ]點[ㄉㄧㄢˇ]技[ㄐㄧˋ]能[ㄋㄥˊ]樹[ㄕㄨˋ]吧[˙ㄅㄚ]！`)}
+            🌟 ${zy(`獲[ㄏㄨㄛˋ]得[ㄉㄜˊ] +${levelsGained} 能[ㄋㄥˊ]力[ㄌㄧˋ]點[ㄉㄧㄢˇ]數[ㄕㄨˋ]！`)}
           </div>
         ` : ""}
         ${b.stage.isFinalBoss ? `<div style="font-size:1.15rem;font-weight:900;color:#2b8a3e;">🏆 ${zy("你[ㄋㄧˇ]是[ㄕˋ]全[ㄑㄩㄢˊ]班[ㄅㄢ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]智[ㄓˋ]慧[ㄏㄨㄟˋ]勇[ㄩㄥˇ]者[ㄓㄜˇ]！")}</div>` : ""}
@@ -1608,7 +1608,7 @@
       const skillBtn = document.createElement("button");
       skillBtn.type = "button";
       skillBtn.className = "px-btn orange";
-      skillBtn.innerHTML = `📊 ${zy("去[ㄑㄩˋ]點[ㄉㄧㄢˇ]能[ㄋㄥˊ]力[ㄌㄧˋ]")} (+${p.statPoints})`;
+      skillBtn.innerHTML = `📊 ${zy("技[ㄐㄧˋ]能[ㄋㄥˊ]樹[ㄕㄨˋ]")} (+${p.statPoints})`;
       skillBtn.addEventListener("click", () => {
         Audio.playSfx("click");
         closeModal("modal-result");
