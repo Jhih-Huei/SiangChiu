@@ -6,7 +6,7 @@
 window.GAME_CONFIG = {
   // 範例: "https://script.google.com/macros/s/AKfycbxxxx.../exec"
   // 留空時會自動使用本機試玩模式（亦可在 GM 後台貼上網址即時測試）
-  GOOGLE_SCRIPT_URL: "",
+  GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwMS3zby3tLNw2bGcjpbPJKmpH2rmXZsqwhHATUwkxe6uSk2AgVRZmxKs31gSthiD19/exec",
 
   // 預設試玩參數（連接 Google Sheets 後，以試算表 Config 分頁為準）
   DEFAULT_PLAYER_PIN: "1234",
