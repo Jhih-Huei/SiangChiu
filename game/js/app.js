@@ -20,6 +20,7 @@
     currentPin: null,
     player: null,
     questions: Data.DEFAULT_QUESTIONS,
+    recentQuestionIds: new Set(),
     selectedWorldId: null,
     wardrobeSlot: "weapon",
     battle: null,
@@ -1127,8 +1128,8 @@
       shieldEl.style.display = "none";
     }
 
-    $("hero-status-bubble").innerHTML = zy(`第[ㄉㄧˋ] ${b.turn} 回[ㄏㄨㄟˊ]合[ㄏㄜˊ]`);
-    $("enemy-intent-bubble").innerHTML = `⚔️ ${zy("準[ㄓㄨㄣˇ]備[ㄅㄟˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]")} ${b.nextEnemyAtk}`;
+    // $("hero-status-bubble").innerHTML = zy(`第[ㄉㄧˋ] ${b.turn} 回[ㄏㄨㄟˊ]合[ㄏㄜˊ]`);
+    // $("enemy-intent-bubble").innerHTML = `⚔️ ${zy("準[ㄓㄨㄣˇ]備[ㄅㄟˋ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]")} ${b.nextEnemyAtk}`;
 
     $("battle-enemy-hp-text").textContent = `${b.enemyHp} / ${b.enemyMaxHp}`;
     const ePct = Math.max(0, Math.round((b.enemyHp / b.enemyMaxHp) * 100));
@@ -1263,6 +1264,15 @@
     });
   }
 
+  function getTargetDifficultyForBattle(b) {
+    if (!b || !b.stage) return 1;
+    const stages = (b.world && b.world.stages) || [];
+    const idx = stages.findIndex((s) => s.id === b.stage.id);
+    if (b.stage.isBoss || b.stage.hp >= 43 || idx >= 7) return 3;
+    if (b.stage.hp >= 29 || idx >= 3) return 2;
+    return 1;
+  }
+
   function pickQuestionForSubject(subject) {
     const b = State.battle;
     let pool = State.questions;
@@ -1270,13 +1280,26 @@
       const subPool = State.questions.filter((q) => q.subject === subject);
       if (subPool.length) pool = subPool;
     }
-    let fresh = pool.filter((q) => !b.usedQuestionIds.has(q.id));
+
+    // 依怪物強度篩選題目難度（若題庫有設定 difficulty）
+    const targetDiff = getTargetDifficultyForBattle(b);
+    const diffPool = pool.filter((q) => (q.difficulty || 1) === targetDiff);
+    const activePool = diffPool.length >= 3 ? diffPool : pool;
+
+    // 優先挑選本場與近期都未出現過的題目，降低重複率
+    let fresh = activePool.filter((q) => !b.usedQuestionIds.has(q.id) && !State.recentQuestionIds.has(q.id));
+    if (!fresh.length) {
+      // 若該難度池已全部出過，清除該池的近期紀錄再重抽
+      activePool.forEach((q) => State.recentQuestionIds.delete(q.id));
+      fresh = activePool.filter((q) => !b.usedQuestionIds.has(q.id));
+    }
     if (!fresh.length) {
       b.usedQuestionIds.clear();
-      fresh = pool;
+      fresh = activePool;
     }
     const q = fresh[Math.floor(Math.random() * fresh.length)];
     b.usedQuestionIds.add(q.id);
+    State.recentQuestionIds.add(q.id);
     return q;
   }
 

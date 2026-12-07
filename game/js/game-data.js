@@ -1711,6 +1711,128 @@
       optionsZy: ["🐸 青[ㄑㄧㄥ]蛙[ㄨㄚ]", "🐟 魚[ㄩˊ]", "🐢 烏[ㄨ]龜[ㄍㄨㄟ]"],
       answer: 1
     },
+    // 英文進度：中等 (difficulty: 2)
+    {
+      id: "q_en_11", subject: "english", difficulty: 2, speakEn: "Water",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Water」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["💧 水[ㄕㄨㄟˇ]", "🥛 牛[ㄋㄧㄡˊ]奶[ㄋㄞˇ]", "🧃 果[ㄍㄨㄛˇ]汁[ㄓ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_12", subject: "english", difficulty: 2, speakEn: "Milk",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Milk」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["🍞 麵[ㄇㄧㄢˋ]包[ㄅㄠ]", "🥛 牛[ㄋㄧㄡˊ]奶[ㄋㄞˇ]", "🥚 雞[ㄐㄧ]蛋[ㄉㄢˋ]"],
+      answer: 1
+    },
+    {
+      id: "q_en_13", subject: "english", difficulty: 2, speakEn: "Happy",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Happy」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]心[ㄒㄧㄣ]情[ㄑㄧㄥˊ]？",
+      optionsZy: ["😢 難[ㄋㄢˊ]過[ㄍㄨㄛˋ]", "😠 生[ㄕㄥ]氣[ㄑㄧˋ]", "😄 開[ㄎㄞ]心[ㄒㄧㄣ]"],
+      answer: 2
+    },
+    {
+      id: "q_en_14", subject: "english", difficulty: 2, speakEn: "Run",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Run」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]動[ㄉㄨㄥˋ]作[ㄗㄨㄛˋ]？",
+      optionsZy: ["🏃 跑[ㄆㄠˇ]步[ㄅㄨˋ]", "🛌 睡[ㄕㄨㄟˋ]覺[ㄐㄧㄠˋ]", "🍽️ 吃[ㄔ]飯[ㄈㄢˋ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_15", subject: "english", difficulty: 2, speakEn: "Jump",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Jump」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]動[ㄉㄨㄥˋ]作[ㄗㄨㄛˋ]？",
+      optionsZy: ["🏊 游[ㄧㄡˊ]泳[ㄩㄥˇ]", "🦘 跳[ㄊㄧㄠˋ]躍[ㄩㄝˋ]", "🚶 散[ㄙㄢˋ]步[ㄅㄨˋ]"],
+      answer: 1
+    },
+    {
+      id: "q_en_16", subject: "english", difficulty: 2, speakEn: "Bird",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Bird」是[ㄕˋ]哪[ㄋㄚˇ]種[ㄓㄨㄥˇ]動[ㄉㄨㄥˋ]物[ㄨˋ]？",
+      optionsZy: ["🐦 小[ㄒㄧㄠˇ]鳥[ㄋㄧㄠˇ]", "🐘 大[ㄉㄚˋ]象[ㄒㄧㄤˋ]", "🦁 獅[ㄕ]子[˙ㄗ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_17", subject: "english", difficulty: 2, speakEn: "Tree",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Tree」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["🌸 花[ㄏㄨㄚ]朵[ㄉㄨㄛˇ]", "🌳 大[ㄉㄚˋ]樹[ㄕㄨˋ]", "☁️ 白[ㄅㄞˊ]雲[ㄩㄣˊ]"],
+      answer: 1
+    },
+    {
+      id: "q_en_18", subject: "english", difficulty: 2, speakEn: "Moon",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Moon」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["☀️ 太[ㄊㄞˋ]陽[ㄧㄤˊ]", "⭐ 星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]", "🌙 月[ㄩㄝˋ]亮[ㄌㄧㄤˋ]"],
+      answer: 2
+    },
+    {
+      id: "q_en_19", subject: "english", difficulty: 2, speakEn: "Star",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Star」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["⭐ 星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]", "🌈 彩[ㄘㄞˇ]虹[ㄏㄨㄥˊ]", "🌧️ 下[ㄒㄧㄚˋ]雨[ㄩˇ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_20", subject: "english", difficulty: 2, speakEn: "Green",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Green」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]顏[ㄧㄢˊ]色[ㄙㄜˋ]？",
+      optionsZy: ["🔴 紅[ㄏㄨㄥˊ]色[ㄙㄜˋ]", "🟢 綠[ㄌㄩˋ]色[ㄙㄜˋ]", "🟡 黃[ㄏㄨㄤˊ]色[ㄙㄜˋ]"],
+      answer: 1
+    },
+    // 英文進度：進階 (difficulty: 3)
+    {
+      id: "q_en_21", subject: "english", difficulty: 3, speakEn: "Good morning",
+      qZy: "「Good morning」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]意[ㄧˋ]思[˙ㄙ]？",
+      optionsZy: ["🌞 早[ㄗㄠˇ]安[ㄢ]", "🌙 晚[ㄨㄢˇ]安[ㄢ]", "👋 再[ㄗㄞˋ]見[ㄐㄧㄢˋ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_22", subject: "english", difficulty: 3, speakEn: "Thank you",
+      qZy: "「Thank you」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]意[ㄧˋ]思[˙ㄙ]？",
+      optionsZy: ["🙇 對[ㄉㄨㄟˋ]不[ㄅㄨˋ]起[ㄑㄧˇ]", "🙏 謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]你[ㄋㄧˇ]", "😊 不[ㄅㄨˊ]客[ㄎㄜˋ]氣[ㄑㄧˋ]"],
+      answer: 1
+    },
+    {
+      id: "q_en_23", subject: "english", difficulty: 3, speakEn: "Elephant",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Elephant」是[ㄕˋ]哪[ㄋㄚˇ]種[ㄓㄨㄥˇ]動[ㄉㄨㄥˋ]物[ㄨˋ]？",
+      optionsZy: ["🦒 長[ㄔㄤˊ]頸[ㄐㄧㄥˇ]鹿[ㄌㄨˋ]", "🐒 猴[ㄏㄡˊ]子[˙ㄗ]", "🐘 大[ㄉㄚˋ]象[ㄒㄧㄤˋ]"],
+      answer: 2
+    },
+    {
+      id: "q_en_24", subject: "english", difficulty: 3, speakEn: "Butterfly",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Butterfly」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["🦋 蝴[ㄏㄨˊ]蝶[ㄉㄧㄝˊ]", "🐝 蜜[ㄇㄧˋ]蜂[ㄈㄥ]", "🐞 瓢[ㄆㄧㄠˊ]蟲[ㄔㄨㄥˊ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_25", subject: "english", difficulty: 3, speakEn: "Teacher",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Teacher」是[ㄕˋ]誰[ㄕㄟˊ]？",
+      optionsZy: ["👩‍🏫 老[ㄌㄠˇ]師[ㄕ]", "👨‍⚕️ 醫[ㄧ]生[ㄕㄥ]", "👮 警[ㄐㄧㄥˇ]察[ㄔㄚˊ]"],
+      answer: 0
+    },
+    {
+      id: "q_en_26", subject: "english", difficulty: 3, speakEn: "School",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「School」是[ㄕˋ]哪[ㄋㄚˇ]裡[ㄌㄧˇ]？",
+      optionsZy: ["🏥 醫[ㄧ]院[ㄩㄢˋ]", "🏫 學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]", "🏞️ 公[ㄍㄨㄥ]園[ㄩㄢˊ]"],
+      answer: 1
+    },
+    {
+      id: "q_en_27", subject: "english", difficulty: 3, speakEn: "Rainbow",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Rainbow」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？",
+      optionsZy: ["⚡ 閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]", "❄️ 雪[ㄒㄩㄝˇ]花[ㄏㄨㄚ]", "🌈 彩[ㄘㄞˇ]虹[ㄏㄨㄥˊ]"],
+      answer: 2
+    },
+    {
+      id: "q_en_28", subject: "english", difficulty: 3, speakEn: "How are you?",
+      qZy: "「How are you?」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]意[ㄧˋ]思[˙ㄙ]？",
+      optionsZy: ["😊 你[ㄋㄧˇ]好[ㄏㄠˇ]嗎[˙ㄇㄚ]？", "❓ 你[ㄋㄧˇ]叫[ㄐㄧㄠˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]名[ㄇㄧㄥˊ]字[˙ㄗ]？", "🎂 生[ㄕㄥ]日[ㄖˋ]快[ㄎㄨㄞˋ]樂[ㄌㄜˋ]！"],
+      answer: 0
+    },
+    {
+      id: "q_en_29", subject: "english", difficulty: 3, speakEn: "See you",
+      qZy: "「See you」通[ㄊㄨㄥ]常[ㄔㄤˊ]在[ㄗㄞˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]時[ㄕˊ]候[˙ㄏㄡ]說[ㄕㄨㄛ]？",
+      optionsZy: ["🍚 吃[ㄔ]飯[ㄈㄢˋ]前[ㄑㄧㄢˊ]", "👋 道[ㄉㄠˋ]別[ㄅㄧㄝˊ]再[ㄗㄞˋ]見[ㄐㄧㄢˋ]時[ㄕˊ]", "😴 剛[ㄍㄤ]睡[ㄕㄨㄟˋ]醒[ㄒㄧㄥˇ]時[ㄕˊ]"],
+      answer: 1
+    },
+    {
+      id: "q_en_30", subject: "english", difficulty: 3, speakEn: "Strawberry",
+      qZy: "英[ㄧㄥ]文[ㄨㄣˊ]「Strawberry」是[ㄕˋ]哪[ㄋㄚˇ]種[ㄓㄨㄥˇ]水[ㄕㄨㄟˇ]果[ㄍㄨㄛˇ]？",
+      optionsZy: ["🍍 鳳[ㄈㄥˋ]梨[ㄌㄧˊ]", "🍉 西[ㄒㄧ]瓜[ㄍㄨㄚ]", "🍓 草[ㄘㄠˇ]莓[ㄇㄟˊ]"],
+      answer: 2
+    },
 
     // 🔢 數學 (math)
     {
