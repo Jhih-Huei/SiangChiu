@@ -2646,3 +2646,161 @@ canvas.pixel-canvas {
   cursor: default;
   opacity: 0.92;
 }
+
+/* =====================================================
+   數學火山：算式排序拖曳題型
+   ===================================================== */
+.order-quiz-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.order-quiz-hint {
+  background: rgba(255, 243, 191, 0.14);
+  border: 2px solid var(--gold, #ffd43b);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff3bf;
+  text-align: center;
+}
+
+.order-quiz-board {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+@media (max-width: 600px) {
+  .order-quiz-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.order-pool-col,
+.order-ans-col {
+  background: rgba(19, 17, 32, 0.55);
+  border: 3px solid #131120;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-col-title {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #ffd43b;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.order-pool-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.order-pool-zone.drag-over {
+  background: rgba(255, 212, 59, 0.15);
+  border-color: #ffd43b;
+}
+
+.order-slots-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 6px 8px;
+  min-height: 48px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.order-slot.drag-over {
+  background: rgba(105, 219, 124, 0.18);
+  border-color: #69db7c;
+}
+
+.order-slot.correct {
+  background: rgba(47, 158, 68, 0.3);
+  border-color: #69db7c;
+  border-style: solid;
+}
+
+.order-slot.wrong {
+  background: rgba(224, 49, 49, 0.3);
+  border-color: #ff6b6b;
+  border-style: solid;
+}
+
+.order-slot-badge {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #ffd8a8;
+  min-width: 44px;
+  text-align: center;
+}
+
+.order-slot-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-slot-placeholder {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+}
+
+.order-expr-card {
+  width: 100%;
+  background: #fffdf5;
+  color: #131120;
+  border: 3px solid #131120;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 3px 0 #131120;
+  transition: transform 0.1s, opacity 0.1s;
+}
+
+.order-expr-card:hover {
+  transform: translateY(-2px);
+}
+
+.order-expr-card:active,
+.order-expr-card.dragging {
+  cursor: grabbing;
+  opacity: 0.6;
+}
+
+.order-submit-btn {
+  align-self: center;
+  min-width: 160px;
+  font-size: 1rem;
+  padding: 10px 20px;
+}

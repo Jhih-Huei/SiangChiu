@@ -634,6 +634,15 @@
           hp: 60, atk: 10, exp: 58,
           dropItem: "flame_sword",
           introZy: "數[ㄕㄨˋ]學[ㄒㄩㄝˊ]火[ㄏㄨㄛˇ]山[ㄕㄢ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！"
+        },
+        {
+          id: "ma_11",
+          nameZy: "算[ㄙㄨㄢˋ]式[ㄕˋ]排[ㄆㄞˊ]序[ㄒㄩˋ]龍[ㄌㄨㄥˊ]",
+          monsterId: "dragon_math",
+          hp: 54, atk: 9, exp: 55,
+          dropItem: "flame_sword",
+          questionType: "order_sort",
+          introZy: "把[ㄅㄚˇ]三[ㄙㄢ]個[˙ㄍㄜ]算[ㄙㄨㄢˋ]式[ㄕˋ]拖[ㄊㄨㄛ]曳[ㄧˋ]排[ㄆㄞˊ]好[ㄏㄠˇ]順[ㄕㄨㄣˋ]序[ㄒㄩˋ]，打[ㄉㄚˇ]敗[ㄅㄞˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]排[ㄆㄞˊ]序[ㄒㄩˋ]龍[ㄌㄨㄥˊ]！"
         }
       ]
     },
@@ -1894,6 +1903,138 @@
       qZy: "12 － 4 ＝ ？",
       optionsZy: ["7", "8", "9"],
       answer: 1
+    },
+    {
+      id: "q_ma_order_1", subject: "math", type: "order_sort", order: "desc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "3 ＋ 2", value: 5 },
+        { text: "4 ＋ 5", value: 9 },
+        { text: "6 ＋ 1", value: 7 }
+      ]
+    },
+    {
+      id: "q_ma_order_2", subject: "math", type: "order_sort", order: "asc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「小[ㄒㄧㄠˇ]到[ㄉㄠˋ]大[ㄉㄚˋ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "8 － 2", value: 6 },
+        { text: "9 － 7", value: 2 },
+        { text: "5 ＋ 4", value: 9 }
+      ]
+    },
+    {
+      id: "q_ma_order_3", subject: "math", type: "order_sort", order: "desc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "10 － 3", value: 7 },
+        { text: "7 ＋ 5", value: 12 },
+        { text: "6 ＋ 4", value: 10 }
+      ]
+    },
+    {
+      id: "q_ma_order_4", subject: "math", type: "order_sort", order: "asc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「小[ㄒㄧㄠˇ]到[ㄉㄚˋ]大[ㄉㄚˋ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "4 ＋ 4", value: 8 },
+        { text: "11 － 6", value: 5 },
+        { text: "9 ＋ 3", value: 12 }
+      ]
+    },
+    {
+      id: "q_ma_order_5", subject: "math", type: "order_sort", order: "desc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "15 － 5", value: 10 },
+        { text: "8 ＋ 6", value: 14 },
+        { text: "9 － 2", value: 7 }
+      ]
+    },
+    {
+      id: "q_ma_order_6", subject: "math", type: "order_sort", order: "asc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「小[ㄒㄧㄠˇ]到[ㄉㄚˋ]大[ㄉㄚˋ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "13 － 4", value: 9 },
+        { text: "3 ＋ 3", value: 6 },
+        { text: "7 ＋ 8", value: 15 }
+      ]
+    },
+    {
+      id: "q_ma_order_7", subject: "math", type: "order_sort", order: "desc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "6 ＋ 7", value: 13 },
+        { text: "10 － 6", value: 4 },
+        { text: "5 ＋ 6", value: 11 }
+      ]
+    },
+    {
+      id: "q_ma_order_8", subject: "math", type: "order_sort", order: "asc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「小[ㄒㄧㄠˇ]到[ㄉㄠˋ]大[ㄉㄚˋ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "12 － 5", value: 7 },
+        { text: "2 ＋ 3", value: 5 },
+        { text: "8 ＋ 3", value: 11 }
+      ]
+    },
+    {
+      id: "q_ma_order_9", subject: "math", type: "order_sort", order: "desc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "2 × 4", value: 8 },
+        { text: "3 × 5", value: 15 },
+        { text: "3 × 3", value: 9 }
+      ]
+    },
+    {
+      id: "q_ma_order_10", subject: "math", type: "order_sort", order: "asc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「小[ㄒㄧㄠˇ]到[ㄉㄠˋ]大[ㄉㄚˋ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "4 × 3", value: 12 },
+        { text: "2 × 3", value: 6 },
+        { text: "5 × 4", value: 20 }
+      ]
+    },
+    {
+      id: "q_ma_order_11", subject: "math", type: "order_sort", order: "desc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "3 × 4", value: 12 },
+        { text: "6 ＋ 3", value: 9 },
+        { text: "2 × 8", value: 16 }
+      ]
+    },
+    {
+      id: "q_ma_order_12", subject: "math", type: "order_sort", order: "asc",
+      qZy: "請[ㄑㄧㄥˇ]將[ㄐㄧㄤ]下[ㄒㄧㄚˋ]列[ㄌㄧㄝˋ]算[ㄙㄨㄢˋ]式[ㄕˋ]，由[ㄧㄡˊ]「小[ㄒㄧㄠˇ]到[ㄉㄠˋ]大[ㄉㄚˋ]」（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）排[ㄆㄞˊ]列[ㄌㄧㄝˋ]！",
+      expressions: [
+        { text: "15 － 6", value: 9 },
+        { text: "2 × 2", value: 4 },
+        { text: "3 × 6", value: 18 }
+      ]
+    },
+    {
+      id: "q_ma_11", subject: "math",
+      qZy: "2 × 5 ＝ ？",
+      optionsZy: ["8", "10", "12"],
+      answer: 1
+    },
+    {
+      id: "q_ma_12", subject: "math",
+      qZy: "3 × 4 ＝ ？",
+      optionsZy: ["12", "7", "14"],
+      answer: 0
+    },
+    {
+      id: "q_ma_13", subject: "math",
+      qZy: "5 × 3 ＝ ？",
+      optionsZy: ["10", "15", "20"],
+      answer: 1
+    },
+    {
+      id: "q_ma_14", subject: "math",
+      qZy: "4 × 4 ＝ ？",
+      optionsZy: ["12", "14", "16"],
+      answer: 2
     },
 
     // 🌿 自然 (science)

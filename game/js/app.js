@@ -1317,6 +1317,14 @@
       if (subPool.length) pool = subPool;
     }
 
+    if (b.stage && b.stage.questionType) {
+      const typePool = pool.filter((q) => q.type === b.stage.questionType);
+      if (typePool.length) pool = typePool;
+    } else {
+      const normalPool = pool.filter((q) => !q.type || q.type === "choice");
+      if (normalPool.length) pool = normalPool;
+    }
+
     // 依怪物強度篩選題目難度（若題庫有設定 difficulty）
     const targetDiff = getTargetDifficultyForBattle(b);
     const diffPool = pool.filter((q) => (q.difficulty || 1) === targetDiff);
@@ -1337,6 +1345,231 @@
     b.usedQuestionIds.add(q.id);
     State.recentQuestionIds.add(q.id);
     return q;
+  }
+
+  function renderOrderSortQuiz(q, optWrap, card) {
+    const items = (q.expressions || []).map((ex, i) => ({ ...ex, id: i }));
+    // 洗牌算式順序
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    const poolIds = items.map((it) => it.id);
+    const slotIds = [null, null, null];
+    let locked = false;
+    let dragPayload = null; // { itemId, fromSlot: number|null }
+
+    const isDesc = q.order !== "asc";
+    const orderLabel = isDesc
+      ? zy("由[ㄧㄡˊ]大[ㄉㄚˋ]到[ㄉㄠˋ]小[ㄒㄧㄠˇ]（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）")
+      : zy("由[ㄧㄡˊ]小[ㄒㄧㄠˇ]到[ㄉㄚˋ]大[ㄉㄚˋ]（上[ㄕㄤˋ]到[ㄉㄠˋ]下[ㄒㄧㄚˋ]）");
+
+    const container = document.createElement("div");
+    container.className = "order-quiz-wrap";
+
+    const hint = document.createElement("div");
+    hint.className = "order-quiz-hint";
+    hint.innerHTML = `${isDesc ? "🔽" : "🔼"} ${orderLabel} ｜ ${zy("拖[ㄊㄨㄛ]曳[ㄧˋ]或[ㄏㄨㄛˋ]點[ㄉㄧㄢˇ]擊[ㄐㄧˊ]放[ㄈㄤˋ]入[ㄖㄨˋ]答[ㄉㄚˊ]案[ㄢˋ]區[ㄑㄩ]")}`;
+    container.appendChild(hint);
+
+    const board = document.createElement("div");
+    board.className = "order-quiz-board";
+
+    const poolCol = document.createElement("div");
+    poolCol.className = "order-pool-col";
+    poolCol.innerHTML = `<div class="order-col-title">${zy("算[ㄙㄨㄢˋ]式[ㄕˋ]區[ㄑㄩ]")}</div>`;
+    const poolZone = document.createElement("div");
+    poolZone.className = "order-pool-zone";
+    poolCol.appendChild(poolZone);
+
+    const ansCol = document.createElement("div");
+    ansCol.className = "order-ans-col";
+    ansCol.innerHTML = `<div class="order-col-title">${zy("答[ㄉㄚˊ]案[ㄢˋ]區[ㄑㄩ]")}</div>`;
+    const slotsWrap = document.createElement("div");
+    slotsWrap.className = "order-slots-wrap";
+    ansCol.appendChild(slotsWrap);
+
+    board.appendChild(poolCol);
+    board.appendChild(ansCol);
+    container.appendChild(board);
+
+    const submitBtn = document.createElement("button");
+    submitBtn.type = "button";
+    submitBtn.className = "px-btn green order-submit-btn";
+    submitBtn.innerHTML = `✔ ${zy("確[ㄑㄩㄝˋ]定[ㄉㄧㄥˋ]送[ㄙㄨㄥˋ]出[ㄔㄨ]")}`;
+    submitBtn.disabled = true;
+    container.appendChild(submitBtn);
+
+    optWrap.appendChild(container);
+
+    function makeCardEl(item, fromSlot) {
+      const el = document.createElement("div");
+      el.className = "order-expr-card";
+      el.draggable = !locked;
+      el.textContent = item.text;
+
+      el.addEventListener("dragstart", (e) => {
+        if (locked) {
+          e.preventDefault();
+          return;
+        }
+        dragPayload = { itemId: item.id, fromSlot };
+        el.classList.add("dragging");
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(item.id));
+        }
+      });
+
+      el.addEventListener("dragend", () => {
+        el.classList.remove("dragging");
+        dragPayload = null;
+      });
+
+      el.addEventListener("click", () => {
+        if (locked) return;
+        if (fromSlot === null) {
+          const emptyIdx = slotIds.indexOf(null);
+          if (emptyIdx !== -1) {
+            const pIdx = poolIds.indexOf(item.id);
+            if (pIdx !== -1) poolIds.splice(pIdx, 1);
+            slotIds[emptyIdx] = item.id;
+            render();
+          }
+        } else {
+          slotIds[fromSlot] = null;
+          poolIds.push(item.id);
+          render();
+        }
+      });
+
+      return el;
+    }
+
+    poolZone.addEventListener("dragover", (e) => {
+      if (locked) return;
+      e.preventDefault();
+      poolZone.classList.add("drag-over");
+    });
+    poolZone.addEventListener("dragleave", () => {
+      poolZone.classList.remove("drag-over");
+    });
+    poolZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      poolZone.classList.remove("drag-over");
+      if (locked || !dragPayload) return;
+      const { itemId, fromSlot } = dragPayload;
+      if (fromSlot !== null) {
+        slotIds[fromSlot] = null;
+        if (!poolIds.includes(itemId)) poolIds.push(itemId);
+        render();
+      }
+    });
+
+    function render() {
+      poolZone.innerHTML = "";
+      poolIds.forEach((id) => {
+        const item = items.find((it) => it.id === id);
+        if (item) poolZone.appendChild(makeCardEl(item, null));
+      });
+
+      slotsWrap.innerHTML = "";
+      const slotLabels = ["1 (上)", "2 (中)", "3 (下)"];
+      slotIds.forEach((id, sIdx) => {
+        const slot = document.createElement("div");
+        slot.className = "order-slot";
+        slot.dataset.slotIndex = String(sIdx);
+
+        const badge = document.createElement("span");
+        badge.className = "order-slot-badge";
+        badge.textContent = slotLabels[sIdx];
+        slot.appendChild(badge);
+
+        const body = document.createElement("div");
+        body.className = "order-slot-body";
+        if (id !== null) {
+          const item = items.find((it) => it.id === id);
+          if (item) body.appendChild(makeCardEl(item, sIdx));
+        } else {
+          const ph = document.createElement("span");
+          ph.className = "order-slot-placeholder";
+          ph.textContent = "拖曳至此";
+          body.appendChild(ph);
+        }
+        slot.appendChild(body);
+
+        slot.addEventListener("dragover", (e) => {
+          if (locked) return;
+          e.preventDefault();
+          slot.classList.add("drag-over");
+        });
+        slot.addEventListener("dragleave", () => {
+          slot.classList.remove("drag-over");
+        });
+        slot.addEventListener("drop", (e) => {
+          e.preventDefault();
+          slot.classList.remove("drag-over");
+          if (locked || !dragPayload) return;
+          const { itemId, fromSlot } = dragPayload;
+          if (fromSlot === sIdx) return;
+
+          const existingId = slotIds[sIdx];
+          if (fromSlot === null) {
+            const pIdx = poolIds.indexOf(itemId);
+            if (pIdx !== -1) poolIds.splice(pIdx, 1);
+            if (existingId !== null) poolIds.push(existingId);
+            slotIds[sIdx] = itemId;
+          } else {
+            slotIds[fromSlot] = existingId;
+            slotIds[sIdx] = itemId;
+          }
+          render();
+        });
+
+        slotsWrap.appendChild(slot);
+      });
+
+      submitBtn.disabled = locked || slotIds.some((id) => id === null);
+    }
+
+    submitBtn.addEventListener("click", () => {
+      if (locked || slotIds.some((id) => id === null)) return;
+      locked = true;
+      submitBtn.disabled = true;
+
+      const chosen = slotIds.map((id) => items.find((it) => it.id === id));
+      const vals = chosen.map((it) => it.value);
+      const isCorrect = isDesc
+        ? vals[0] > vals[1] && vals[1] > vals[2]
+        : vals[0] < vals[1] && vals[1] < vals[2];
+
+      const sorted = [...items].sort((a, b) => (isDesc ? b.value - a.value : a.value - b.value));
+      const slotEls = slotsWrap.querySelectorAll(".order-slot");
+      slotEls.forEach((slotEl, idx) => {
+        if (chosen[idx].value === sorted[idx].value) {
+          slotEl.classList.add("correct");
+        } else {
+          slotEl.classList.add("wrong");
+        }
+      });
+
+      if (isCorrect) {
+        Audio.playSfx("correct");
+        $("quiz-feedback").innerHTML = `<span style="color:#8ce99a;">⭕ ${zy("答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！全[ㄑㄩㄢˊ]力[ㄌㄧˋ]出[ㄔㄨ]招[ㄓㄠ]！")}</span>`;
+      } else {
+        Audio.playSfx("wrong");
+        const ansText = sorted.map((it) => `${it.text}(${it.value})`).join(" → ");
+        $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("正[ㄓㄥˋ]確[ㄑㄩㄝˋ]順[ㄕㄨㄣˋ]序[ㄒㄩˋ]")}：${ansText}</span>`;
+      }
+
+      setTimeout(() => {
+        closeModal("modal-quiz");
+        resolvePlayerCard(card, isCorrect);
+      }, isCorrect ? 800 : 1550);
+    });
+
+    render();
   }
 
   function openQuizForCard(card) {
@@ -1367,34 +1600,38 @@
 
     const optWrap = $("quiz-options");
     optWrap.innerHTML = "";
-    (q.optionsZy || []).forEach((optZy, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "quiz-opt-btn";
-      btn.innerHTML = zy(optZy);
-      btn.addEventListener("click", () => {
-        // 鎖定選項避免重複點擊
-        optWrap.querySelectorAll("button").forEach((el) => { el.disabled = true; });
-        const isCorrect = idx === Number(q.answer);
-        if (isCorrect) {
-          btn.classList.add("correct");
-          Audio.playSfx("correct");
-          $("quiz-feedback").innerHTML = `<span style="color:#8ce99a;">⭕ ${zy("答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！全[ㄑㄩㄢˊ]力[ㄌㄧˋ]出[ㄔㄨ]招[ㄓㄠ]！")}</span>`;
-        } else {
-          btn.classList.add("wrong");
-          const rightBtn = optWrap.querySelectorAll("button")[Number(q.answer)];
-          if (rightBtn) rightBtn.classList.add("correct");
-          Audio.playSfx("wrong");
-          $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("正[ㄓㄥˋ]確[ㄑㄩㄝˋ]答[ㄉㄚˊ]案[ㄢˋ]是[ㄕˋ]綠[ㄌㄩˋ]色[ㄙㄜˋ]！答[ㄉㄚˊ]錯[ㄘㄨㄛˋ]無[ㄨˊ]法[ㄈㄚˇ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！")}</span>`;
-        }
+    if (q.type === "order_sort") {
+      renderOrderSortQuiz(q, optWrap, card);
+    } else {
+      (q.optionsZy || []).forEach((optZy, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn";
+        btn.innerHTML = zy(optZy);
+        btn.addEventListener("click", () => {
+          // 鎖定選項避免重複點擊
+          optWrap.querySelectorAll("button").forEach((el) => { el.disabled = true; });
+          const isCorrect = idx === Number(q.answer);
+          if (isCorrect) {
+            btn.classList.add("correct");
+            Audio.playSfx("correct");
+            $("quiz-feedback").innerHTML = `<span style="color:#8ce99a;">⭕ ${zy("答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！全[ㄑㄩㄢˊ]力[ㄌㄧˋ]出[ㄔㄨ]招[ㄓㄠ]！")}</span>`;
+          } else {
+            btn.classList.add("wrong");
+            const rightBtn = optWrap.querySelectorAll("button")[Number(q.answer)];
+            if (rightBtn) rightBtn.classList.add("correct");
+            Audio.playSfx("wrong");
+            $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("正[ㄓㄥˋ]確[ㄑㄩㄝˋ]答[ㄉㄚˊ]案[ㄢˋ]是[ㄕˋ]綠[ㄌㄩˋ]色[ㄙㄜˋ]！答[ㄉㄚˊ]錯[ㄘㄨㄛˋ]無[ㄨˊ]法[ㄈㄚˇ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！")}</span>`;
+          }
 
-        setTimeout(() => {
-          closeModal("modal-quiz");
-          resolvePlayerCard(card, isCorrect);
-        }, isCorrect ? 800 : 1550);
+          setTimeout(() => {
+            closeModal("modal-quiz");
+            resolvePlayerCard(card, isCorrect);
+          }, isCorrect ? 800 : 1550);
+        });
+        optWrap.appendChild(btn);
       });
-      optWrap.appendChild(btn);
-    });
+    }
 
     openModal("modal-quiz");
     if (q.speakEn) {
