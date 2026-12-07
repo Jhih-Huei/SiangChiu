@@ -220,6 +220,37 @@
       return { ok: true, latencyMs: 0 };
     }
 
+    savePlayerKeepalive(seatId, pin, playerData) {
+      if (!playerData) return;
+      playerData.updatedAt = new Date().toISOString();
+      if (this.isCloudMode()) {
+        const url = this.getScriptUrl();
+        if (!url) return;
+        try {
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "savePlayer",
+              seatId: Number(seatId),
+              pin: String(pin),
+              player: playerData
+            }),
+            redirect: "follow",
+            keepalive: true
+          }).catch(() => {});
+        } catch (e) {}
+        return;
+      }
+      const players = this._getLocalPlayers();
+      const idx = players.findIndex((p) => Number(p.seatId) === Number(seatId));
+      if (idx >= 0) {
+        const keptPin = players[idx].pin;
+        players[idx] = { ...playerData, pin: keptPin };
+        this._setLocalPlayers(players);
+      }
+    }
+
     // ---- GM 最高權限 API ----
     async gmLogin(gmPin) {
       if (this.isCloudMode()) {

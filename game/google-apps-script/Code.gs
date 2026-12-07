@@ -113,14 +113,20 @@ function doPost(e) {
       var sId = Number(body.seatId);
       var sPin = String(body.pin || "");
       var incoming = body.player;
-      var currentList = readAllPlayers();
-      var existing = findPlayer(currentList, sId);
-      if (!existing) return jsonResponse({ ok: false, error: "找不到此座號" });
-      if (String(existing.pin) !== sPin) {
+      var sheet = getSS().getSheetByName("Players");
+      var rowNum = sId + 1;
+      if (rowNum < 2 || rowNum > sheet.getLastRow()) {
+        return jsonResponse({ ok: false, error: "找不到此座號" });
+      }
+      var rowHead = sheet.getRange(rowNum, 1, 1, 3).getValues()[0];
+      if (Number(rowHead[0]) !== sId) {
+        return jsonResponse({ ok: false, error: "找不到此座號" });
+      }
+      if (String(rowHead[2]) !== sPin) {
         return jsonResponse({ ok: false, error: "密碼驗證失敗，無法存檔" });
       }
       incoming.seatId = sId;
-      incoming.pin = existing.pin;
+      incoming.pin = String(rowHead[2]);
       incoming.updatedAt = new Date().toISOString();
       writeSinglePlayer(sId, incoming);
       return jsonResponse({ ok: true, player: incoming });
@@ -656,7 +662,6 @@ function writeSinglePlayer(seatId, player) {
   var sheet = getSS().getSheetByName("Players");
   var rowNum = Number(seatId) + 1;
   sheet.getRange(rowNum, 1, 1, 15).setValues([playerToRow(player)]);
-  sheet.getRange(rowNum, 3, 1, 1).setNumberFormat("@");
 }
 
 function findPlayer(players, seatId) {

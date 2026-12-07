@@ -200,6 +200,10 @@
 
     $("btn-town-back").addEventListener("click", () => {
       Audio.playSfx("click");
+      if (State.townDirty) {
+        State.townDirty = false;
+        syncCurrentPlayer(false);
+      }
       renderHubScreen();
       showScreen("screen-hub");
     });
@@ -484,20 +488,52 @@
     State.pinBusy = false;
   }
 
-  async function syncCurrentPlayer(quiet) {
-    if (!State.player || State.player.isSuperAccount || !State.currentSeatId) return;
-    try {
-      const res = await Storage.savePlayer(State.currentSeatId, State.currentPin, State.player);
-      if (Storage.isCloudMode()) {
-        updateSyncBadge("cloud", res.latencyMs);
-        if (!quiet) showToast(`☁️ 進度已存到雲端 (${res.latencyMs} ms)`);
-      } else if (!quiet) {
-        showToast("💾 進度已儲存！");
-      }
-    } catch (err) {
-      showToast("⚠️ 存檔失敗：" + err.message);
+  let _saveInFlight = false;
+  let _saveQueued = false;
+  let _saveQueuedQuiet = true;
+
+  function syncCurrentPlayer(quiet) {
+    if (!State.player || State.player.isSuperAccount || !State.currentSeatId) return Promise.resolve();
+    if (_saveInFlight) {
+      _saveQueued = true;
+      if (!quiet) _saveQueuedQuiet = false;
+      return Promise.resolve();
     }
+    _saveInFlight = true;
+    _saveQueued = false;
+    _saveQueuedQuiet = true;
+
+    return Storage.savePlayer(State.currentSeatId, State.currentPin, State.player)
+      .then((res) => {
+        if (Storage.isCloudMode()) {
+          updateSyncBadge("cloud", res.latencyMs);
+          if (!quiet) showToast(`☁️ 進度已存到雲端 (${res.latencyMs} ms)`);
+        } else if (!quiet) {
+          showToast("💾 進度已儲存！");
+        }
+      })
+      .catch((err) => {
+        showToast("⚠️ 存檔失敗：" + err.message);
+      })
+      .finally(() => {
+        _saveInFlight = false;
+        if (_saveQueued) {
+          const nextQuiet = _saveQueuedQuiet;
+          _saveQueued = false;
+          _saveQueuedQuiet = true;
+          syncCurrentPlayer(nextQuiet);
+        }
+      });
   }
+
+  window.addEventListener("pagehide", () => {
+    if (!State.player || State.player.isSuperAccount || !State.currentSeatId) return;
+    if (State.townDirty || _saveQueued) {
+      State.townDirty = false;
+      _saveQueued = false;
+      Storage.savePlayerKeepalive(State.currentSeatId, State.currentPin, State.player);
+    }
+  });
 
   // ============================================================
   // 畫面 2：勇者主城與五大關卡地圖
@@ -1977,7 +2013,7 @@
         newSkill = stageSkill;
       }
 
-      await syncCurrentPlayer(false);
+      State.townDirty = true;
 
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.2rem;font-weight:900;">
@@ -2012,7 +2048,7 @@
         }
       }
     }
-    await syncCurrentPlayer(false);
+    State.townDirty = true;
 
     panel.innerHTML = `
       <div style="color:#8ce99a;font-size:1.15rem;font-weight:900;">
@@ -2192,7 +2228,7 @@
         newSkill = stageSkill;
       }
 
-      await syncCurrentPlayer(false);
+      State.townDirty = true;
 
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.2rem;font-weight:900;">
@@ -2227,7 +2263,7 @@
         }
       }
     }
-    await syncCurrentPlayer(false);
+    State.townDirty = true;
 
     panel.innerHTML = `
       <div style="color:#8ce99a;font-size:1.15rem;font-weight:900;">
@@ -2585,7 +2621,7 @@
         newSkill = stageSkill;
       }
 
-      await syncCurrentPlayer(false);
+      State.townDirty = true;
 
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.2rem;">
@@ -2617,7 +2653,7 @@
         p.statPoints = (p.statPoints || 0) + pLevels;
         setTimeout(() => Audio.playSfx("levelup"), 450);
       }
-      await syncCurrentPlayer(true);
+      State.townDirty = true;
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.18rem;margin-bottom:4px;">
           ${stars} ${score} 分！過關！
@@ -2625,7 +2661,7 @@
         <div style="color:#d6e4ff;font-size:0.94rem;">✨ 經驗值 +${pExp}${pLevels > 0 ? ` ｜ 🆙 升級 Lv.${p.level} (+${pLevels} 能力點數)` : ""}</div>
       `;
     } else {
-      await syncCurrentPlayer(true);
+      State.townDirty = true;
       const remain = req - nextCount;
       panel.innerHTML = `
         <div style="color:#8ce99a;font-size:1.18rem;margin-bottom:4px;">
