@@ -1136,7 +1136,8 @@
   }
 
   function setBattleLog(zyText) {
-    $("battle-log-box").innerHTML = `💬 <span>${zy(zyText)}</span>`;
+    // 不顯示戰鬥訊息框
+    $("battle-log-box").innerHTML = "";
   }
 
   function calcCardEffectValues(card, customStats) {
@@ -1325,7 +1326,7 @@
           const rightBtn = optWrap.querySelectorAll("button")[Number(q.answer)];
           if (rightBtn) rightBtn.classList.add("correct");
           Audio.playSfx("wrong");
-          $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("正[ㄓㄥˋ]確[ㄑㄩㄝˋ]答[ㄉㄚˊ]案[ㄢˋ]是[ㄕˋ]綠[ㄌㄩˋ]色[ㄙㄜˋ]！發[ㄈㄚ]動[ㄉㄨㄥˋ]一[ㄧ]半[ㄅㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]！")}</span>`;
+          $("quiz-feedback").innerHTML = `<span style="color:#ffd8a8;">💡 ${zy("正[ㄓㄥˋ]確[ㄑㄩㄝˋ]答[ㄉㄚˊ]案[ㄢˋ]是[ㄕˋ]綠[ㄌㄩˋ]色[ㄙㄜˋ]！答[ㄉㄚˊ]錯[ㄘㄨㄛˋ]無[ㄨˊ]法[ㄈㄚˇ]攻[ㄍㄨㄥ]擊[ㄐㄧˊ]！")}</span>`;
         }
 
         setTimeout(() => {
@@ -1365,7 +1366,13 @@
     // 使用卡片後立刻整手重抽
     drawHand();
     renderBattleHand();
-    const mult = isCorrect ? 1 : 0.5;
+    if (!isCorrect) {
+      spawnFloatText("hero-sprite-slot", "❌ 沒命中");
+      setTimeout(() => afterPlayerAction(), 450);
+      return;
+    }
+
+    const mult = 1;
     const val = calcCardEffectValues(card);
 
     // 施放技能時扣除魔力 MP
