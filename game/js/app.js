@@ -2021,7 +2021,7 @@
         <div class="town-stage-icon">${st.icon || "🏮"}</div>
         <div class="town-stage-title">${escapeHtml(stageName)}</div>
         <div class="town-stage-desc">${escapeHtml(stageDesc)}</div>
-        ${isAvailable && (st.minigameType === "handwriting" || st.minigameType === "typo_choice" || st.minigameType === "zhuyin_choice" || st.minigameType === "polyphone_choice") ? `
+        ${isAvailable && (st.minigameType === "handwriting" || st.minigameType === "typo_choice" || st.minigameType === "fill_blank_choice" || st.minigameType === "zhuyin_choice" || st.minigameType === "polyphone_choice") ? `
           <div class="town-progress-pill ${isRewardClaimed ? "done" : ""}">
             🏆 破關進度：${clearCount} / ${reqClears}
           </div>
@@ -2036,11 +2036,13 @@
           ${isAvailable
             ? (st.minigameType === "typo_choice"
                 ? (isRewardClaimed ? "🔍 繼續練習" : "🔍 開始挑戰！")
-                : st.minigameType === "zhuyin_choice"
-                  ? (isRewardClaimed ? "🎯 繼續練習" : "🎯 開始挑戰！")
-                  : st.minigameType === "polyphone_choice"
-                    ? (isRewardClaimed ? "🗣️ 繼續練習" : "🗣️ 開始挑戰！")
-                    : (isRewardClaimed ? "✍️ 繼續練習" : "✍️ 開始寫字！"))
+                : st.minigameType === "fill_blank_choice"
+                  ? (isRewardClaimed ? "📝 繼續練習" : "📝 開始挑戰！")
+                  : st.minigameType === "zhuyin_choice"
+                    ? (isRewardClaimed ? "🎯 繼續練習" : "🎯 開始挑戰！")
+                    : st.minigameType === "polyphone_choice"
+                      ? (isRewardClaimed ? "🗣️ 繼續練習" : "🗣️ 開始挑戰！")
+                      : (isRewardClaimed ? "✍️ 繼續練習" : "✍️ 開始寫字！"))
             : "🔒 敬請期待"}
         </button>
       `;
@@ -2071,7 +2073,10 @@
         startHandwritingStage(stage);
         break;
       case "typo_choice":
-        startTypoStage(stage);
+        startTypoStage(stage, Data.TYPO_QUESTIONS, "🔍 選出正確的國字");
+        break;
+      case "fill_blank_choice":
+        startTypoStage(stage, Data.FILL_BLANK_QUESTIONS, "📝 選出正確的國字（三選一）");
         break;
       case "zhuyin_choice":
         startZhuyinStage(stage, Data.ZHUYIN_CHOICE_QUESTIONS, "🎯 圈出正確的注音");
@@ -2300,15 +2305,20 @@
   // ============================================================
   // 畫面 8：火眼辨字館（一句話 + 兩個相像錯別字選擇）
   // ============================================================
-  function startTypoStage(stage) {
+  function startTypoStage(stage, questionBank, badgeText) {
     const req = Math.max(1, Number(stage.requiredClears) || 5);
     State.typo = {
       stage,
+      questionBank: questionBank || Data.TYPO_QUESTIONS || [],
       requiredClears: req,
       usedIds: [],
       current: null,
       answered: false
     };
+
+    if ($("typo-prompt-badge")) {
+      $("typo-prompt-badge").textContent = badgeText || "🔍 選出正確的國字";
+    }
 
     $("btn-typo-back").onclick = () => {
       Audio.playSfx("card");
@@ -2344,8 +2354,9 @@
   function loadNextTypoQuestion() {
     const tp = State.typo;
     if (!tp) return;
-    const pool = (Data.TYPO_QUESTIONS || []).filter((q) => !tp.usedIds.includes(q.id));
-    const candidates = pool.length ? pool : (Data.TYPO_QUESTIONS || []);
+    const bank = tp.questionBank || Data.TYPO_QUESTIONS || [];
+    const pool = bank.filter((q) => !tp.usedIds.includes(q.id));
+    const candidates = pool.length ? pool : bank;
     if (!pool.length) tp.usedIds = [];
     if (!candidates.length) return;
 
@@ -2362,8 +2373,19 @@
       box.textContent = q.sentence;
     }
 
-    const options = Math.random() < 0.5 ? [q.correct, q.wrong] : [q.wrong, q.correct];
+    let options;
+    if (Array.isArray(q.options) && q.options.length > 0) {
+      options = [...q.options];
+      for (let i = options.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+    } else {
+      options = Math.random() < 0.5 ? [q.correct, q.wrong] : [q.wrong, q.correct];
+    }
+
     const grid = $("typo-choices-grid");
+    grid.classList.toggle("cols-3", options.length === 3);
     grid.innerHTML = "";
     options.forEach((ch) => {
       const btn = document.createElement("button");

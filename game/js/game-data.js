@@ -899,6 +899,18 @@
         available: true
       },
       {
+        id: "town_fill_blank_1",
+        minigameType: "fill_blank_choice",
+        icon: "📝",
+        nameZy: "詞[ㄘˊ]語[ㄩˇ]填[ㄊㄧㄢˊ]空[ㄎㄨㄥ]屋[ㄨ]",
+        namePlain: "詞語填空屋",
+        desc: "看句子選出正確的國字（三選一），累積 5 次領技能",
+        requiredClears: 5,
+        exp: 35,
+        practiceExp: 5,
+        available: true
+      },
+      {
         id: "town_listening_soon",
         minigameType: "coming_soon",
         icon: "🎵",
@@ -920,6 +932,170 @@
       }
     ]
   };
+
+  // ---- 詞語填空屋題庫（一句話挖空一個字 + 三個選項） ----
+  const FILL_BLANK_QUESTIONS = [
+    {
+      id: "fb_1",
+      sentence: "小鳥在樹上（　）歌。",
+      speakText: "小鳥在樹上唱歌。",
+      correct: "唱",
+      options: ["唱", "吃", "睡"],
+      hint: "「唱歌」的「唱」，要用嘴巴發出聲音。"
+    },
+    {
+      id: "fb_2",
+      sentence: "媽媽在廚房（　）飯。",
+      speakText: "媽媽在廚房煮飯。",
+      correct: "煮",
+      options: ["煮", "洗", "穿"],
+      hint: "「煮飯」的「煮」，是用火把食物弄熟。"
+    },
+    {
+      id: "fb_3",
+      sentence: "天空下起（　）來了。",
+      speakText: "天空下起雨來了。",
+      correct: "雨",
+      options: ["雨", "風", "雲"],
+      hint: "「下雨」的「雨」，是從天上掉下來的水滴。"
+    },
+    {
+      id: "fb_4",
+      sentence: "我每天早上都（　）牙。",
+      speakText: "我每天早上都刷牙。",
+      correct: "刷",
+      options: ["刷", "梳", "擦"],
+      hint: "「刷牙」的「刷」，是用牙刷把牙齒清乾淨。"
+    },
+    {
+      id: "fb_5",
+      sentence: "小狗在草地上（　）步。",
+      speakText: "小狗在草地上跑步。",
+      correct: "跑",
+      options: ["跑", "飛", "游"],
+      hint: "「跑步」的「跑」，是用腳快速移動。"
+    },
+    {
+      id: "fb_6",
+      sentence: "哥哥喜歡看（　）事書。",
+      speakText: "哥哥喜歡看故事書。",
+      correct: "故",
+      options: ["故", "畫", "字"],
+      hint: "「故事書」的「故」，指寫有故事的書。"
+    },
+    {
+      id: "fb_7",
+      sentence: "太陽從東邊（　）起來了。",
+      speakText: "太陽從東邊升起來了。",
+      correct: "升",
+      options: ["升", "掉", "跳"],
+      hint: "「升起」的「升」，是往上升高的意思。"
+    },
+    {
+      id: "fb_8",
+      sentence: "妹妹用蠟筆（　）圖。",
+      speakText: "妹妹用蠟筆畫圖。",
+      correct: "畫",
+      options: ["畫", "寫", "看"],
+      hint: "「畫圖」的「畫」，是用筆描繪圖案。"
+    },
+    {
+      id: "fb_9",
+      sentence: "魚兒在水裡（　）來游去。",
+      speakText: "魚兒在水裡游來游去。",
+      correct: "游",
+      options: ["游", "走", "爬"],
+      hint: "「游來游去」的「游」，是在水裡移動。"
+    },
+    {
+      id: "fb_10",
+      sentence: "秋天到了，樹葉（　）黃了。",
+      speakText: "秋天到了，樹葉變黃了。",
+      correct: "變",
+      options: ["變", "開", "長"],
+      hint: "「變黃」的「變」，是顏色發生改變。"
+    },
+    {
+      id: "fb_11",
+      sentence: "上課時要專心（　）講。",
+      speakText: "上課時要專心聽講。",
+      correct: "聽",
+      options: ["聽", "說", "笑"],
+      hint: "「聽講」的「聽」，是用耳朵仔細聽老師說話。"
+    },
+    {
+      id: "fb_12",
+      sentence: "風（　）得樹枝搖來搖去。",
+      speakText: "風吹得樹枝搖來搖去。",
+      correct: "吹",
+      options: ["吹", "推", "拉"],
+      hint: "「風吹」的「吹」，是風流動時帶動樹枝。"
+    },
+    {
+      id: "fb_13",
+      sentence: "花園裡開滿了（　）麗的花。",
+      speakText: "花園裡開滿了美麗的花。",
+      correct: "美",
+      options: ["美", "大", "香"],
+      hint: "「美麗」的「美」，形容花朵很好看。"
+    },
+    {
+      id: "fb_14",
+      sentence: "我幫爸爸（　）了一杯茶。",
+      speakText: "我幫爸爸倒了一杯茶。",
+      correct: "倒",
+      options: ["倒", "吃", "咬"],
+      hint: "「倒茶」的「倒」，是把茶水倒進杯子裡。"
+    },
+    {
+      id: "fb_15",
+      sentence: "晚上天上有閃亮的星（　）。",
+      speakText: "晚上天上有閃亮的星星。",
+      correct: "星",
+      options: ["星", "月", "雲"],
+      hint: "「星星」是夜空中一閃一閃發亮的天體。"
+    },
+    {
+      id: "fb_16",
+      sentence: "過馬路時要（　）看左右來車。",
+      speakText: "過馬路時要小心看左右來車。",
+      correct: "小",
+      options: ["小", "大", "多"],
+      hint: "「小心」就是注意安全，不能大意。"
+    },
+    {
+      id: "fb_17",
+      sentence: "同學們一起在操場（　）球。",
+      speakText: "同學們一起在操場打球。",
+      correct: "打",
+      options: ["打", "抱", "拿"],
+      hint: "「打球」的「打」，是進行球類運動。"
+    },
+    {
+      id: "fb_18",
+      sentence: "蝴蝶在花朵上（　）舞。",
+      speakText: "蝴蝶在花朵上飛舞。",
+      correct: "飛",
+      options: ["飛", "跑", "坐"],
+      hint: "「飛舞」的「飛」，是蝴蝶拍動翅膀在空中移動。"
+    },
+    {
+      id: "fb_19",
+      sentence: "冬天的時候天氣很（　）冷。",
+      speakText: "冬天的時候天氣很寒冷。",
+      correct: "寒",
+      options: ["寒", "溫", "熱"],
+      hint: "「寒冷」形容冬天的氣溫很低。"
+    },
+    {
+      id: "fb_20",
+      sentence: "我們要愛護（　）邊的小動物。",
+      speakText: "我們要愛護身邊的小動物。",
+      correct: "身",
+      options: ["身", "手", "腳"],
+      hint: "「身邊」指的是我們周圍、旁邊。"
+    }
+  ];
 
   // ---- 火眼辨字館題庫（一句話 + 兩個相像的錯別字選擇） ----
   const TYPO_QUESTIONS = [
@@ -2563,6 +2739,7 @@
     CARDS,
     WORLDS,
     TOWN_HUB,
+    FILL_BLANK_QUESTIONS,
     TYPO_QUESTIONS,
     ZHUYIN_CHOICE_QUESTIONS,
     POLYPHONE_QUESTIONS,

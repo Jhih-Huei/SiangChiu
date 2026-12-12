@@ -2542,6 +2542,10 @@ canvas.pixel-canvas {
   width: 100%;
 }
 
+.typo-choices-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(90px, 180px));
+}
+
 .typo-choice-btn {
   display: flex;
   align-items: center;
