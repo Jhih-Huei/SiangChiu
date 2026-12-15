@@ -73,6 +73,23 @@
         "oooobbbbbboooo",
         "...oooooooo..."
       ], { o: OUTLINE, b: "#264694", Y: "#ffe066" });
+    } else if (capeId === "invisibility_cloak") {
+      drawGrid(ctx, 5, 13, [
+        "..oooooooooo..",
+        ".oCCCCCCCCCCo.",
+        ".ocWccccccWco.",
+        "occcvccccvccco",
+        "occcccWWccccco",
+        "ocvccccccccvco",
+        "oooccccccccooo",
+        "...oooooooo..."
+      ], {
+        o: "rgba(76, 95, 168, 0.72)",
+        c: "rgba(125, 211, 252, 0.35)",
+        C: "rgba(186, 230, 253, 0.58)",
+        v: "rgba(167, 139, 250, 0.45)",
+        W: "#ffffff"
+      });
     } else if (capeId === "gold_wings") {
       drawGrid(ctx, 1, 9, [
         ".ooo................ooo.",
@@ -211,6 +228,15 @@
         "oYYYYYYYYo",
         ".oooooooo."
       ], { o: OUTLINE, P: "#30499b", p: "#5374d6", Y: "#ffe066" });
+    } else if (id === "skull_armor") {
+      drawGrid(ctx, 7, 14, [
+        ".oooooooo.",
+        "oSSWWWWSSo",
+        "oKKoWWoKKo",
+        "oKKWWWWKKo",
+        "oPPKWWKPPo",
+        ".oooooooo."
+      ], { o: OUTLINE, K: "#3b3654", W: "#f8f9fa", S: "#cbd5e1", P: "#a855f7" });
     } else if (id === "dragon_armor") {
       drawGrid(ctx, 7, 14, [
         ".oooooooo.",
@@ -383,6 +409,29 @@
         "oBYYo..",
         ".ooo..."
       ], { o: OUTLINE, C: "#4dabf7", W: "#ffffff", Y: "#ffe066", B: "#228be6" });
+    } else if (id === "diamond_slingshot") {
+      drawGrid(ctx, 16, 7, [
+        "oo...oo",
+        "oWoooWo",
+        "oDYPYDo",
+        ".oDWDo.",
+        "..oDo..",
+        "..oWo..",
+        "..oYo..",
+        "..ooo.."
+      ], { o: OUTLINE, D: "#22d3ee", W: "#e0faff", Y: "#ffd43b", P: "#ff6b9d" });
+    } else if (id === "diamond_bow") {
+      drawGrid(ctx, 17, 6, [
+        "ooo....",
+        "oSWo...",
+        "oSoDo..",
+        "oS.oDo.",
+        "oYWWWDo",
+        "oS.oDo.",
+        "oSoDo..",
+        "oSWo...",
+        "ooo...."
+      ], { o: OUTLINE, D: "#22d3ee", W: "#e0faff", Y: "#ffd43b", S: "#e2e8f0" });
     }
   }
 
@@ -692,6 +741,42 @@
           "ooo............."
         ]
       },
+      diamond_slingshot: {
+        pal: { o: OUTLINE, D: "#22d3ee", W: "#e0faff", d: "#0891b2", Y: "#ffd43b", P: "#ff6b9d" },
+        rows: [
+          "..ooo......ooo..",
+          ".oWWDo....oDWWo.",
+          ".oDWDoo..ooDWDo.",
+          "..oDWDPPPPDWDo..",
+          "...oDWdYYdWDo...",
+          "....oDWWWWDo....",
+          ".....oDddDo.....",
+          "......oDWo......",
+          "......oDdo......",
+          "......oDWo......",
+          "......oDdo......",
+          ".....oYDDYo.....",
+          "......oooo......"
+        ]
+      },
+      diamond_bow: {
+        pal: { o: OUTLINE, D: "#22d3ee", W: "#e0faff", d: "#0891b2", Y: "#ffd43b", S: "#e2e8f0" },
+        rows: [
+          "...oooo.........",
+          "..oSWWDo........",
+          "..oSoDWDo.......",
+          "..oS..oDWo......",
+          "..oS...oDWo.oo..",
+          ".oYYooo.oDWoWDo.",
+          "oYWWWWWWWWWWWDDo",
+          ".oYYooo.oDWoWDo.",
+          "..oS...oDWo.oo..",
+          "..oS..oDWo......",
+          "..oSoDWDo.......",
+          "..oSWWDo........",
+          "...oooo........."
+        ]
+      },
       wood_shield: {
         pal: { o: OUTLINE, b: "#704225", B: "#a6683c", Y: "#ffd43b" },
         rows: [
@@ -828,6 +913,22 @@
           "..oooooooooooo.."
         ]
       },
+      skull_armor: {
+        pal: { o: OUTLINE, K: "#3b3654", k: "#231f36", W: "#f8f9fa", S: "#cbd5e1", P: "#a855f7" },
+        rows: [
+          "....ooo..ooo....",
+          "..ooSSSooSSSoo..",
+          ".oSSKKKKKKKKSSo.",
+          ".oSKKWWWWWWKKSo.",
+          ".ooooWWWWWWoooo.",
+          "....oWoWWoWo....",
+          "....oWWWWWWo....",
+          "....oKWoWoKo....",
+          "....oKkkkkKo....",
+          "...ooPPPPPPoo...",
+          "...oooooooooo..."
+        ]
+      },
       dragon_armor: {
         pal: { o: OUTLINE, R: "#d9383a", r: "#871414", Y: "#ffd43b" },
         rows: [
@@ -937,6 +1038,29 @@
           ".obYbbbbbbbbYbo.",
           "obbbbbYbbYbbbbbo",
           "oooobbbbbbbboooo",
+          "...oooooooooo..."
+        ]
+      },
+      invisibility_cloak: {
+        pal: {
+          o: "rgba(76, 95, 168, 0.72)",
+          c: "rgba(125, 211, 252, 0.35)",
+          C: "rgba(186, 230, 253, 0.58)",
+          v: "rgba(167, 139, 250, 0.45)",
+          W: "#ffffff",
+          Y: "#67e8f9"
+        },
+        rows: [
+          ".....oooooo.....",
+          "....oCCCCCCo....",
+          "...oCccccccCo...",
+          "...oYYccccYYo...",
+          "..ocCCvvvvCCco..",
+          "..ocWccccccWco..",
+          ".occcvccccvccco.",
+          ".occcccWWccccco.",
+          "ocvccccccccccvco",
+          "ooocccWccWcccooo",
           "...oooooooooo..."
         ]
       },

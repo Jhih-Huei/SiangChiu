@@ -30,6 +30,12 @@
       descZy: "帶[ㄉㄞˋ]著[˙ㄓㄜ]火[ㄏㄨㄛˇ]焰[ㄧㄢˋ]力[ㄌㄧˋ]量[ㄌㄧㄤˋ]的[˙ㄉㄜ]神[ㄕㄣˊ]劍[ㄐㄧㄢˋ]"
     },
     {
+      id: "diamond_slingshot", slot: "weapon", reqLevel: 5,
+      nameZy: "鑽[ㄗㄨㄢˋ]石[ㄕˊ]彈[ㄉㄢˋ]弓[ㄍㄨㄥ]",
+      atk: 11, def: 1, hp: 6, mp: 4, str: 2, int: 1, reqVit: 0, reqMp: 0, reqInt: 1, reqStr: 3,
+      descZy: "發[ㄈㄚ]射[ㄕㄜˋ]閃[ㄕㄢˇ]亮[ㄌㄧㄤˋ]鑽[ㄗㄨㄢˋ]石[ㄕˊ]彈[ㄉㄢˋ]珠[ㄓㄨ]的[˙ㄉㄜ]超[ㄔㄠ]酷[ㄎㄨˋ]彈[ㄉㄢˋ]弓[ㄍㄨㄥ]！"
+    },
+    {
       id: "thunder_wand", slot: "weapon", reqLevel: 6,
       nameZy: "閃[ㄕㄢˇ]電[ㄉㄧㄢˋ]魔[ㄇㄛˊ]法[ㄈㄚˇ]杖[ㄓㄤˋ]",
       atk: 10, def: 1, hp: 5, mp: 6, str: 0, int: 2, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0, bonusCard: "thunder",
@@ -40,6 +46,12 @@
       nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]",
       atk: 15, def: 2, hp: 10, mp: 6, str: 3, int: 2, reqVit: 0, reqMp: 0, reqInt: 3, reqStr: 5, bonusCard: "star_burst",
       descZy: "打[ㄉㄚˇ]敗[ㄅㄞˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]聖[ㄕㄥˋ]劍[ㄐㄧㄢˋ]！"
+    },
+    {
+      id: "diamond_bow", slot: "weapon", reqLevel: 8,
+      nameZy: "鑽[ㄗㄨㄢˋ]石[ㄕˊ]弓[ㄍㄨㄥ]箭[ㄐㄧㄢˋ]",
+      atk: 16, def: 1, hp: 8, mp: 6, str: 3, int: 2, reqVit: 0, reqMp: 0, reqInt: 2, reqStr: 5,
+      descZy: "射[ㄕㄜˋ]出[ㄔㄨ]閃[ㄕㄢˇ]耀[ㄧㄠˋ]鑽[ㄗㄨㄢˋ]石[ㄕˊ]光[ㄍㄨㄤ]箭[ㄐㄧㄢˋ]的[˙ㄉㄜ]傳[ㄔㄨㄢˊ]說[ㄕㄨㄛ]神[ㄕㄣˊ]弓[ㄍㄨㄥ]！"
     },
 
     // ---- 盾牌 (shield) ----
@@ -98,6 +110,12 @@
       nameZy: "星[ㄒㄧㄥ]辰[ㄔㄣˊ]魔[ㄇㄛˊ]法[ㄈㄚˇ]袍[ㄆㄠˊ]",
       atk: 2, def: 4, hp: 18, mp: 10, str: 0, int: 3, reqVit: 0, reqMp: 3, reqInt: 3, reqStr: 0,
       descZy: "繡[ㄒㄧㄡˋ]滿[ㄇㄢˇ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]的[˙ㄉㄜ]神[ㄕㄣˊ]奇[ㄑㄧˊ]長[ㄔㄤˊ]袍[ㄆㄠˊ]"
+    },
+    {
+      id: "skull_armor", slot: "armor", reqLevel: 7,
+      nameZy: "骷[ㄎㄨ]髏[ㄌㄡˊ]頭[ㄊㄡˊ]盔[ㄎㄨㄟ]甲[ㄐㄧㄚˇ]",
+      atk: 3, def: 6, hp: 24, mp: 4, str: 2, int: 1, reqVit: 3, reqMp: 0, reqInt: 0, reqStr: 3,
+      descZy: "刻[ㄎㄜˋ]著[˙ㄓㄜ]超[ㄔㄠ]帥[ㄕㄨㄞˋ]骷[ㄎㄨ]髏[ㄌㄡˊ]頭[ㄊㄡˊ]的[˙ㄉㄜ]暗[ㄢˋ]影[ㄧㄥˇ]戰[ㄓㄢˋ]甲[ㄐㄧㄚˇ]！"
     },
     {
       id: "dragon_armor", slot: "armor", reqLevel: 8,
@@ -162,6 +180,12 @@
       nameZy: "星[ㄒㄧㄥ]光[ㄍㄨㄤ]披[ㄆㄧ]風[ㄈㄥ]",
       atk: 2, def: 3, hp: 12, mp: 8, str: 0, int: 2, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0,
       descZy: "夜[ㄧㄝˋ]晚[ㄨㄢˇ]會[ㄏㄨㄟˋ]發[ㄈㄚ]亮[ㄌㄧㄤˋ]的[˙ㄉㄜ]披[ㄆㄧ]風[ㄈㄥ]"
+    },
+    {
+      id: "invisibility_cloak", slot: "cape", reqLevel: 7,
+      nameZy: "隱[ㄧㄣˇ]形[ㄒㄧㄥˊ]斗[ㄉㄡˇ]篷[ㄆㄥˊ]",
+      atk: 3, def: 6, hp: 16, mp: 10, str: 1, int: 3, reqVit: 0, reqMp: 2, reqInt: 3, reqStr: 0,
+      descZy: "披[ㄆㄧ]上[ㄕㄤˋ]就[ㄐㄧㄡˋ]像[ㄒㄧㄤˋ]消[ㄒㄧㄠ]失[ㄕ]在[ㄗㄞˋ]空[ㄎㄨㄥ]氣[ㄑㄧˋ]中[ㄓㄨㄥ]的[˙ㄉㄜ]魔[ㄇㄛˊ]法[ㄈㄚˇ]斗[ㄉㄡˇ]篷[ㄆㄥˊ]！"
     },
     {
       id: "gold_wings", slot: "cape", reqLevel: 8,
@@ -623,7 +647,7 @@
           nameZy: "心[ㄒㄧㄣ]算[ㄙㄨㄢˋ]暗[ㄢˋ]黑[ㄏㄟ]騎[ㄑㄧˊ]士[ㄕˋ]",
           monsterId: "knight_boss",
           hp: 55, atk: 10, exp: 52,
-          dropItem: "flame_sword",
+          dropItem: "diamond_slingshot",
           introZy: "快[ㄎㄨㄞˋ]速[ㄙㄨˋ]心[ㄒㄧㄣ]算[ㄙㄨㄢˋ]的[˙ㄉㄜ]騎[ㄑㄧˊ]士[ㄕˋ]擋[ㄉㄤˇ]住[ㄓㄨˋ]去[ㄑㄩˋ]路[ㄌㄨˋ]！"
         },
         {
@@ -633,6 +657,7 @@
           monsterId: "lava_math",
           hp: 60, atk: 10, exp: 58,
           dropItem: "flame_sword",
+          extraDrops: ["diamond_slingshot"],
           introZy: "數[ㄕㄨˋ]學[ㄒㄩㄝˊ]火[ㄏㄨㄛˇ]山[ㄕㄢ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！"
         },
         {
@@ -726,6 +751,7 @@
           monsterId: "lava_math",
           hp: 58, atk: 10, exp: 56,
           dropItem: "thunder_wand",
+          extraDrops: ["invisibility_cloak"],
           introZy: "地[ㄉㄧˋ]球[ㄑㄧㄡˊ]與[ㄩˇ]星[ㄒㄧㄥ]星[˙ㄒㄧㄥ]的[˙ㄉㄜ]奧[ㄠˋ]秘[ㄇㄧˋ]考[ㄎㄠˇ]驗[ㄧㄢˋ]！"
         },
         {
@@ -735,6 +761,7 @@
           monsterId: "tree_sci",
           hp: 64, atk: 11, exp: 62,
           dropItem: "thunder_wand",
+          extraDrops: ["diamond_bow"],
           introZy: "自[ㄗˋ]然[ㄖㄢˊ]海[ㄏㄞˇ]岸[ㄢˋ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]守[ㄕㄡˇ]護[ㄏㄨˋ]神[ㄕㄣˊ]樹[ㄕㄨˋ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！"
         }
       ]
@@ -772,6 +799,7 @@
           monsterId: "jelly_sci",
           hp: 76, atk: 12, exp: 76,
           dropItem: "star_cape",
+          extraDrops: ["invisibility_cloak"],
           introZy: "散[ㄙㄢˋ]發[ㄈㄚ]紫[ㄗˇ]光[ㄍㄨㄤ]的[˙ㄉㄜ]魔[ㄇㄛˊ]導[ㄉㄠˇ]水[ㄕㄨㄟˇ]母[ㄇㄨˇ]飄[ㄆㄧㄠ]過[ㄍㄨㄛˋ]來[ㄌㄞˊ]了[˙ㄌㄜ]！"
         },
         {
@@ -780,6 +808,7 @@
           monsterId: "golem_zh",
           hp: 82, atk: 12, exp: 82,
           dropItem: "dragon_gauntlets",
+          extraDrops: ["skull_armor"],
           introZy: "巨[ㄐㄩˋ]大[ㄉㄚˋ]的[˙ㄉㄜ]黑[ㄏㄟ]曜[ㄧㄠˋ]石[ㄕˊ]守[ㄕㄡˇ]衛[ㄨㄟˋ]擋[ㄉㄤˇ]在[ㄗㄞˋ]大[ㄉㄚˋ]廳[ㄊㄧㄥ]！"
         },
         {
@@ -787,7 +816,7 @@
           nameZy: "烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]魔[ㄇㄛˊ]龍[ㄌㄨㄥˊ]",
           monsterId: "dragon_math",
           hp: 88, atk: 12, exp: 88,
-          dropItem: "holy_shield",
+          dropItem: "diamond_bow",
           introZy: "城[ㄔㄥˊ]堡[ㄅㄠˇ]飼[ㄙˋ]養[ㄧㄤˇ]的[˙ㄉㄜ]烈[ㄌㄧㄝˋ]焰[ㄧㄢˋ]魔[ㄇㄛˊ]龍[ㄌㄨㄥˊ]咆[ㄆㄠˊ]哮[ㄒㄧㄠ]著[˙ㄓㄜ]！"
         },
         {
@@ -795,7 +824,7 @@
           nameZy: "暗[ㄢˋ]夜[ㄧㄝˋ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]",
           monsterId: "owl_en",
           hp: 94, atk: 13, exp: 95,
-          dropItem: "star_robe",
+          dropItem: "skull_armor",
           introZy: "聰[ㄘㄨㄥ]明[ㄇㄧㄥˊ]的[˙ㄉㄜ]暗[ㄢˋ]夜[ㄧㄝˋ]貓[ㄇㄠ]頭[ㄊㄡˊ]鷹[ㄧㄥ]出[ㄔㄨ]現[ㄒㄧㄢˋ]了[˙ㄌㄜ]！"
         },
         {
@@ -803,7 +832,7 @@
           nameZy: "熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]魔[ㄇㄛˊ]像[ㄒㄧㄤˋ]",
           monsterId: "lava_math",
           hp: 100, atk: 13, exp: 102,
-          dropItem: "star_cape",
+          dropItem: "invisibility_cloak",
           introZy: "熾[ㄔˋ]熱[ㄖㄜˋ]的[˙ㄉㄜ]熔[ㄖㄨㄥˊ]岩[ㄧㄢˊ]魔[ㄇㄛˊ]像[ㄒㄧㄤˋ]從[ㄘㄨㄥˊ]地[ㄉㄧˋ]底[ㄉㄧˇ]升[ㄕㄥ]起[ㄑㄧˇ]！"
         },
         {
@@ -821,7 +850,7 @@
           monsterId: "knight_boss",
           hp: 112, atk: 14, exp: 120,
           dropItem: "holy_shield",
-          extraDrops: ["star_blade", "dragon_armor"],
+          extraDrops: ["star_blade", "diamond_bow", "skull_armor", "dragon_armor"],
           introZy: "大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]的[˙ㄉㄜ]最[ㄗㄨㄟˋ]強[ㄑㄧㄤˊ]親[ㄑㄧㄣ]衛[ㄨㄟˋ]騎[ㄑㄧˊ]士[ㄕˋ]！"
         },
         {
@@ -832,7 +861,7 @@
           monsterId: "demon_king",
           hp: 120, atk: 15, exp: 140,
           dropItem: "gold_crown",
-          extraDrops: ["star_blade", "dragon_armor", "rainbow_shield", "gold_wings", "dragon_boots"],
+          extraDrops: ["star_blade", "diamond_bow", "skull_armor", "dragon_armor", "rainbow_shield", "invisibility_cloak", "gold_wings", "dragon_boots"],
           introZy: "最[ㄗㄨㄟˋ]終[ㄓㄨㄥ]大[ㄉㄚˋ]魔[ㄇㄛˊ]王[ㄨㄤˊ]現[ㄒㄧㄢˋ]身[ㄕㄣ]！小[ㄒㄧㄠˇ]勇[ㄩㄥˇ]者[ㄓㄜˇ]，用[ㄩㄥˋ]智[ㄓˋ]慧[ㄏㄨㄟˋ]打[ㄉㄚˇ]敗[ㄅㄞˋ]牠[ㄊㄚ]吧[˙ㄅㄚ]！"
         }
       ]
