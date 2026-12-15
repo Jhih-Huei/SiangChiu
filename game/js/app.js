@@ -217,7 +217,7 @@
     if ($("btn-shop-close")) {
       $("btn-shop-close").addEventListener("click", () => {
         Audio.playSfx("click");
-        $("modal-shop").classList.remove("active");
+        closeModal("modal-shop");
       });
     }
     if ($("btn-shop-tab-weapons")) {
@@ -2121,7 +2121,7 @@
 
   function openShopModal(tab) {
     renderShop(tab || "weapons");
-    $("modal-shop").classList.add("active");
+    openModal("modal-shop");
   }
 
   function renderShop(tab) {
