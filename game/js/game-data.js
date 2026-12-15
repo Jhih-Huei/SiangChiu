@@ -2389,6 +2389,7 @@
         p.statPoints = Math.max(0, ((Number(p.level) || 1) - 1) - invested);
       }
     }
+    p.gold = Math.max(0, Number(p.gold) || 0);
     return p;
   }
 
@@ -2512,6 +2513,7 @@
       disabledSkills: [],
       clearedStages: [],
       wins: 0,
+      gold: 0,
       updatedAt: ""
     };
   }
@@ -2546,6 +2548,7 @@
       disabledSkills: [],
       clearedStages: [],
       wins: 99,
+      gold: 99999,
       updatedAt: ""
     };
   }
@@ -2762,6 +2765,27 @@
     }
   }
 
+  function getStageGoldReward(stage) {
+    if (!stage) return 10;
+    if (typeof stage.gold === "number") return Math.max(0, stage.gold);
+    const exp = Number(stage.exp) || 0;
+    return Math.max(10, Math.round(exp * 0.5));
+  }
+
+  function getItemPrice(item) {
+    if (!item || item.id === "none") return 0;
+    if (typeof item.price === "number") return Math.max(0, item.price);
+    const lv = Math.max(1, Number(item.reqLevel) || 1);
+    return lv * 35;
+  }
+
+  function getSkillPrice(skill) {
+    if (!skill) return 0;
+    if (typeof skill.price === "number") return Math.max(0, skill.price);
+    const lv = Math.max(1, Number(skill.reqLevel) || 1);
+    return lv * 40;
+  }
+
   window.GameData = {
     ALL_SLOTS,
     EQUIPMENT,
@@ -2793,6 +2817,9 @@
     calcHeroStats,
     getHeroDeck,
     getDropRate,
+    getStageGoldReward,
+    getItemPrice,
+    getSkillPrice,
     createDefaultPlayer,
     createSuperAccount,
     applyRemoteCatalog

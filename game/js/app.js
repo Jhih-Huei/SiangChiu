@@ -208,6 +208,31 @@
       showScreen("screen-hub");
     });
 
+    if ($("btn-open-shop")) {
+      $("btn-open-shop").addEventListener("click", () => {
+        Audio.playSfx("click");
+        openShopModal("weapons");
+      });
+    }
+    if ($("btn-shop-close")) {
+      $("btn-shop-close").addEventListener("click", () => {
+        Audio.playSfx("click");
+        $("modal-shop").classList.remove("active");
+      });
+    }
+    if ($("btn-shop-tab-weapons")) {
+      $("btn-shop-tab-weapons").addEventListener("click", () => {
+        Audio.playSfx("click");
+        renderShop("weapons");
+      });
+    }
+    if ($("btn-shop-tab-skills")) {
+      $("btn-shop-tab-skills").addEventListener("click", () => {
+        Audio.playSfx("click");
+        renderShop("skills");
+      });
+    }
+
     $("btn-hw-back").addEventListener("click", () => {
       Audio.playSfx("click");
       cleanupHandwritingPads();
@@ -548,6 +573,7 @@
     $("hub-seat-badge").textContent = p.isSuperAccount ? "👑 SUPER" : `${p.seatId} 號`;
     $("hub-hero-name").textContent = p.name;
     $("hub-hero-lv").textContent = `Lv. ${p.level}`;
+    if ($("hub-hero-gold")) $("hub-hero-gold").textContent = `🪙 ${p.gold || 0}`;
     $("hub-exp-label").innerHTML = zy("經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]");
     $("hub-exp-num").textContent = p.isSuperAccount ? "MAX" : `${p.exp} / ${needExp}`;
     $("hub-exp-fill").style.width = p.isSuperAccount ? "100%" : `${Math.min(100, Math.round((p.exp / needExp) * 100))}%`;
@@ -1785,7 +1811,9 @@
 
     // 計算經驗值與升級（每次升級獲得 +1 能力點數！）
     const oldLv = p.level;
+    const goldReward = Data.getStageGoldReward(b.stage);
     if (!p.isSuperAccount) {
+      p.gold = (p.gold || 0) + goldReward;
       p.exp += b.stage.exp;
       while (p.exp >= Data.expForNextLevel(p.level)) {
         p.exp -= Data.expForNextLevel(p.level);
@@ -1829,7 +1857,7 @@
     let bodyHtml = `
       <div class="parchment-box" style="padding:14px;margin-bottom:12px;">
         <div style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">
-          ✨ ${zy("經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${b.stage.exp}
+          ✨ ${zy("經[ㄐㄧㄥ]驗[ㄧㄢˋ]值[ㄓˊ]")} +${b.stage.exp}　🪙 ${zy("金[ㄐㄧㄣ]幣[ㄅㄧˋ]")} +${goldReward}
         </div>
         ${leveledUp ? `
           <div style="font-size:1.25rem;font-weight:900;color:#d9480f;margin-bottom:4px;">
@@ -1994,6 +2022,7 @@
     $("town-title").textContent = `${town.icon} ${town.namePlain || stripZy(town.nameZy)}`;
     $("town-banner-name").textContent = `${town.icon} ${town.namePlain || stripZy(town.nameZy)}`;
     $("town-banner-sub").textContent = town.subtitle || stripZy(town.subtitleZy || "");
+    if ($("town-hero-gold")) $("town-hero-gold").textContent = `🪙 ${(p && p.gold) || 0}`;
 
     const list = $("town-stage-list");
     list.innerHTML = "";
@@ -2087,6 +2116,117 @@
       default:
         showToast("這個小關卡還在籌備中喔！");
         break;
+    }
+  }
+
+  function openShopModal(tab) {
+    renderShop(tab || "weapons");
+    $("modal-shop").classList.add("active");
+  }
+
+  function renderShop(tab) {
+    const activeTab = tab === "skills" ? "skills" : "weapons";
+    const p = Data.normalizePlayer(State.player);
+    const gold = p.gold || 0;
+
+    if ($("shop-hero-gold")) $("shop-hero-gold").textContent = `🪙 ${gold}`;
+    if ($("town-hero-gold")) $("town-hero-gold").textContent = `🪙 ${gold}`;
+    if ($("hub-hero-gold")) $("hub-hero-gold").textContent = `🪙 ${gold}`;
+
+    $("btn-shop-tab-weapons").className = "px-btn sm " + (activeTab === "weapons" ? "gold" : "ghost");
+    $("btn-shop-tab-skills").className = "px-btn sm " + (activeTab === "skills" ? "gold" : "ghost");
+
+    const list = $("shop-list");
+    list.innerHTML = "";
+
+    if (activeTab === "weapons") {
+      const weapons = Data.EQUIPMENT.filter((e) => e.slot === "weapon" && e.id !== "none");
+      weapons.forEach((item) => {
+        const owned = (p.ownedItems || []).includes(item.id);
+        const price = Data.getItemPrice(item);
+        const canAfford = gold >= price;
+        const statsParts = [];
+        if (item.atk) statsParts.push(`攻擊 +${item.atk}`);
+        if (item.str) statsParts.push(`力量 +${item.str}`);
+        if (item.int) statsParts.push(`智力 +${item.int}`);
+        if (item.hp) statsParts.push(`生命 +${item.hp}`);
+        if (item.mp) statsParts.push(`魔力 +${item.mp}`);
+
+        const card = document.createElement("div");
+        card.className = "parchment-box";
+        card.style.cssText = "padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:space-between;";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong style="font-size:1rem;">⚔️ ${escapeHtml(stripZy(item.nameZy))}</strong>
+              <span class="seat-num-pill">Lv.${item.reqLevel || 1}</span>
+            </div>
+            <div style="font-size:0.82rem;color:#6c757d;margin-top:4px;">${escapeHtml(stripZy(item.descZy || ""))}</div>
+            ${statsParts.length ? `<div style="font-size:0.82rem;font-weight:800;color:#2b8a3e;margin-top:4px;">${escapeHtml(statsParts.join("・"))}</div>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
+            <span style="font-weight:900;color:#d9480f;">🪙 ${price}</span>
+            ${owned
+              ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ 已擁有</span>`
+              : `<button class="px-btn ${canAfford ? "gold" : "ghost"} sm btn-buy-weapon" type="button" ${canAfford ? "" : "disabled"}>${canAfford ? "購買" : "金幣不足"}</button>`}
+          </div>
+        `;
+        const buyBtn = card.querySelector(".btn-buy-weapon");
+        if (buyBtn) {
+          buyBtn.addEventListener("click", async () => {
+            if ((p.gold || 0) < price || (p.ownedItems || []).includes(item.id)) return;
+            p.gold -= price;
+            p.ownedItems.push(item.id);
+            Audio.playSfx("victory");
+            await syncCurrentPlayer(false);
+            renderHubScreen();
+            renderShop("weapons");
+          });
+        }
+        list.appendChild(card);
+      });
+    } else {
+      const skills = Data.getSkills();
+      const learned = new Set(Data.getLearnedSkillIds(p));
+      skills.forEach((sk) => {
+        const isLearned = learned.has(sk.id);
+        const price = Data.getSkillPrice(sk);
+        const canAfford = gold >= price;
+
+        const card = document.createElement("div");
+        card.className = "parchment-box";
+        card.style.cssText = "padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:space-between;";
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong style="font-size:1rem;">⚡ ${escapeHtml(stripZy(sk.nameZy))}</strong>
+              <span class="seat-num-pill">MP ${sk.mpCost || 0}</span>
+            </div>
+            <div style="font-size:0.82rem;color:#6c757d;margin-top:4px;">${escapeHtml(stripZy(sk.descZy || ""))}</div>
+            <div style="font-size:0.82rem;font-weight:800;color:#1971c2;margin-top:4px;">威力：${sk.power || 0}・需求 Lv.${sk.reqLevel || 1}</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
+            <span style="font-weight:900;color:#d9480f;">🪙 ${price}</span>
+            ${isLearned
+              ? `<span class="seat-num-pill" style="background:var(--emerald);">✅ 已習得</span>`
+              : `<button class="px-btn ${canAfford ? "gold" : "ghost"} sm btn-buy-skill" type="button" ${canAfford ? "" : "disabled"}>${canAfford ? "購買" : "金幣不足"}</button>`}
+          </div>
+        `;
+        const buyBtn = card.querySelector(".btn-buy-skill");
+        if (buyBtn) {
+          buyBtn.addEventListener("click", async () => {
+            if ((p.gold || 0) < price || Data.getLearnedSkillIds(p).includes(sk.id)) return;
+            p.gold -= price;
+            if (!Array.isArray(p.learnedSkills)) p.learnedSkills = [];
+            p.learnedSkills.push(sk.id);
+            Audio.playSfx("victory");
+            await syncCurrentPlayer(false);
+            renderHubScreen();
+            renderShop("skills");
+          });
+        }
+        list.appendChild(card);
+      });
     }
   }
 

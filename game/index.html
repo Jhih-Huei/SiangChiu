@@ -59,6 +59,7 @@
             <span class="seat-num-pill" id="hub-seat-badge">1 號</span>
             <span class="hub-hero-name" id="hub-hero-name">1 號勇者</span>
             <span class="lv-badge" id="hub-hero-lv">Lv. 1</span>
+            <span class="lv-badge" id="hub-hero-gold" style="background:linear-gradient(180deg,#ffd43b,#f08c00);color:#2b1900;border-color:#fff3bf;">🪙 0</span>
           </div>
           <div class="stat-chips" id="hub-stat-chips"></div>
           <div class="bar-wrap">
@@ -235,13 +236,15 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
         <button class="px-btn ghost" id="btn-town-back" type="button"></button>
         <h2 class="section-heading" id="town-title" style="margin:0;"></h2>
+        <span class="lv-badge" id="town-hero-gold" style="background:linear-gradient(180deg,#ffd43b,#f08c00);color:#2b1900;border-color:#fff3bf;">🪙 0</span>
       </div>
       <div class="jrpg-box town-banner" id="town-banner">
         <div class="town-banner-icon">🏮</div>
-        <div class="town-banner-copy">
+        <div class="town-banner-copy" style="flex:1;">
           <div class="town-banner-name" id="town-banner-name"></div>
           <div class="town-banner-sub" id="town-banner-sub"></div>
         </div>
+        <button class="px-btn gold lg" id="btn-open-shop" type="button">🛒 勇者商店</button>
       </div>
       <div class="town-stage-list" id="town-stage-list"></div>
     </section>
@@ -383,6 +386,26 @@
       <h3 class="modal-title" id="result-title">🎉 戰鬥勝利！</h3>
       <div id="result-body" style="margin-bottom:16px;"></div>
       <div id="result-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       彈窗 3.5：新竹市勇者商店（販賣所有技能與武器）
+       ===================================================== -->
+  <div class="modal-backdrop" id="modal-shop">
+    <div class="jrpg-box modal-card wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h3 class="modal-title" style="margin:0;">🛒 新竹市勇者商店</h3>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="lv-badge" id="shop-hero-gold" style="background:linear-gradient(180deg,#ffd43b,#f08c00);color:#2b1900;border-color:#fff3bf;">🪙 0</span>
+          <button class="px-btn ghost sm" id="btn-shop-close" type="button">✖ 關閉</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <button class="px-btn gold sm" id="btn-shop-tab-weapons" type="button">⚔️ 武器</button>
+        <button class="px-btn ghost sm" id="btn-shop-tab-skills" type="button">⚡ 技能</button>
+      </div>
+      <div id="shop-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-height:58vh;overflow-y:auto;padding-right:4px;"></div>
     </div>
   </div>
 
